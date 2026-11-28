@@ -144,13 +144,8 @@ test.describe('M2 PII First Name — Redis key APIs', () => {
         const res = await redisCall(fx, op, auth, key, fx.scope(), { label });
         expect.soft(res.status, `${op.toUpperCase()} with ${label}: HTTP ${res.status}`).toBe(401);
         expect.soft(hasValue(res), `${op.toUpperCase()} with ${label}: no value in the body`).toBe(false);
-        if (label === 'admin, OTP not verified')
-          expect
-            .soft(
-              cacheControl(res).includes('no-store'),
-              `${op.toUpperCase()} with ${label}: Cache-Control no-store`,
-            )
-            .toBe(true);
+        // Since 2026-11-27 every 401 carries a generic no-store header: recorded only (M2FNQ-01 note).
+        noteEvidence(`${op.toUpperCase()} with ${label}: Cache-Control "${cacheControl(res)}"`);
       }
     };
     await refused(AUTH.none, 'no Authorization header');
@@ -166,12 +161,8 @@ test.describe('M2 PII First Name — Redis key APIs', () => {
       const what = `${op.toUpperCase()} with the associate`;
       expect.soft(res.status, `${what}: HTTP ${res.status}`).toBe(401);
       expect.soft(hasValue(res), `${what}: no value in the body`).toBe(false);
-      expect
-        .soft(
-          cacheControl(res).includes('no-store'),
-          `${what}: stopped before the response headers (no no-store)`,
-        )
-        .toBe(false);
+      expect.soft(res.rawText().trim() === '', `${what}: empty body`).toBe(true);
+      // The generic no-store header (2026-11-27) no longer shows where the request stopped: recorded only.
       noteEvidence(
         `${what}: body ${res.rawText().trim() ? 'not empty' : 'empty'}; Cache-Control "${cacheControl(res)}"`,
       );

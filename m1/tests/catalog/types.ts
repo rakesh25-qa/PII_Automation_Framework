@@ -23,7 +23,7 @@ export interface TestCaseInfo {
   expected: string;
   /**
    * The request(s) sent, as a short example with placeholders instead of real values, e.g.
-   * `POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User"}`.
+   * `POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>"}`.
    * Never a real token, never real personal data.
    */
   request: string;

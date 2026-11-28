@@ -238,6 +238,7 @@ const ENDPOINT_OVERRIDES: Record<string, string[]> = {
   'AISLE-FT-008': [K.r, K.c],
   'AISLE-SEC-003': ['writePii', 'readPii'],
   'AISLE-SEC-007': ['writePii', 'readPii', 'batchReadPii'],
+  'AISLE-RD-010': ['readPii', 'batchReadPii'],
   'AISLE-DB-001': ['writePii'],
   'AISLE-DB-002': ['writePii'],
   'AISLE-DB-004': ['writePii'],
@@ -383,6 +384,9 @@ const req = (
 const OBS = 'Staging, observed 2026-09-29';
 const OBS2 = 'Staging, observed 2026-10-01';
 const OBS3 = 'Staging, observed 2026-11-19, and Dev answers in ClickUp';
+const NAME_REVERT =
+  'Dev / product decision 2026-11-26 (letters-only NAME rule reverted), and staging observed 2026-11-27';
+const OBS_P1 = 'Staging, observed 2026-11-27 (probe P-1)';
 const ALL_FACADE = ['healthReady', ...ALL_AUTHENTICATED];
 const TR = [T.c, T.r, T.p];
 const FT = [K.c, K.r, K.v];
@@ -460,7 +464,15 @@ export const REQUIREMENTS: Requirement[] = [
     'Derived',
     OBS,
     ['writePii'],
-    ['AISLE-WR-004', 'AISLE-WR-005', 'AISLE-WR-006', 'AISLE-WR-015', 'AISLE-WR-016'],
+    [
+      'AISLE-WR-004',
+      'AISLE-WR-005',
+      'AISLE-WR-006',
+      'AISLE-WR-015',
+      'AISLE-WR-016',
+      'AISLE-WR-035',
+      'AISLE-WR-037',
+    ],
   ),
   req(
     'FR-WR-04',
@@ -474,12 +486,11 @@ export const REQUIREMENTS: Requirement[] = [
   req(
     'FR-WR-05',
     'PII Save',
-    'Text is stored exactly as sent: any alphabet or emoji, and attack-looking text is never run as code; field names are not case-sensitive',
+    'Text is stored exactly as sent — any alphabet, emoji or attack-looking text — and is never run as code; field names are not case-sensitive',
     'Derived',
-    OBS2,
+    OBS_P1,
     ['writePii', 'readPii'],
-    ['AISLE-WR-013', 'AISLE-WR-014', 'AISLE-WR-018'],
-    'BQ-35',
+    ['AISLE-WR-013', 'AISLE-WR-014', 'AISLE-WR-018', 'AISLE-WR-038', 'AISLE-WR-039'],
   ),
   req(
     'FR-WR-06',
@@ -491,13 +502,31 @@ export const REQUIREMENTS: Requirement[] = [
     ['AISLE-WR-021', 'AISLE-WR-029'],
   ),
   req(
+    'FR-WR-07',
+    'PII Save',
+    'NAME has no character rule: spaces, hyphens, apostrophes, digits, symbols and emoji are accepted and returned exactly as sent, also when a name is replaced',
+    'Policy',
+    NAME_REVERT,
+    ['writePii', 'readPii'],
+    [
+      'AISLE-WR-030',
+      'AISLE-WR-031',
+      'AISLE-WR-032',
+      'AISLE-WR-033',
+      'AISLE-WR-034',
+      'AISLE-WR-035',
+      'AISLE-WR-036',
+      'AISLE-WR-037',
+    ],
+  ),
+  req(
     'FR-RD-01',
     'PII Read',
-    'Reading returns exactly the saved value for that user and field, for every requested field',
+    'Reading returns exactly the saved value for that user and field, for every requested field (also names saved earlier, e.g. on 23 Nov 2026)',
     'Derived',
     OBS,
     ['readPii'],
-    ['AISLE-RD-001', 'AISLE-RD-006'],
+    ['AISLE-RD-001', 'AISLE-RD-006', 'POC-002', 'AISLE-RD-010'],
   ),
   req(
     'FR-RD-02',
@@ -577,11 +606,11 @@ export const REQUIREMENTS: Requirement[] = [
   req(
     'FR-NRM-01',
     'Normalization',
-    'Names are trimmed and runs of spaces collapsed (tabs and line breaks become spaces); capitals are kept; otherwise values are stored and searched exactly as sent (no Unicode conversion)',
+    'Names: one space before or after is removed before saving; capitals, runs of inner spaces, hidden characters and the way an accented letter is written are kept exactly as sent',
     'Derived',
-    OBS,
+    'Staging, observed 2026-11-26 and 2026-11-27 (probe P-1), and user decision 2026-11-27',
     ['writePii', 'readPii'],
-    ['AISLE-NRM-001', 'AISLE-NRM-004', 'AISLE-NRM-005', 'POC-002'],
+    ['AISLE-NRM-001', 'AISLE-NRM-004', 'AISLE-NRM-005', 'AISLE-NRM-006'],
   ),
   req(
     'FR-NRM-02',
@@ -657,11 +686,11 @@ export const REQUIREMENTS: Requirement[] = [
   req(
     'FR-SR-04',
     'Search',
-    'NAME, EMAIL and PHONE are searchable by exact value (Dev / user decision 2026-11-19): an exact name finds its user; PHONE refuses non-phone values; unknown fields are refused',
+    'NAME, EMAIL and PHONE are searchable by exact value (Dev / user decision 2026-11-19): an exact name finds its user, also with spaces, digits or symbols, and either way of writing an accented letter; a never-saved value finds nobody; PHONE refuses non-phone values; unknown fields are refused',
     'Derived',
-    OBS3,
+    'Staging, observed 2026-11-19 and 2026-11-27; Dev / user decisions 2026-11-19 and 2026-11-27',
     ['searchPii'],
-    ['AISLE-SR-015'],
+    ['AISLE-SR-015', 'AISLE-SR-017', 'AISLE-NRM-005'],
   ),
   req(
     'FR-TR-01',

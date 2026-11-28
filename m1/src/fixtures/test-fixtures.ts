@@ -20,7 +20,7 @@ import type { AislePiiClient } from '../clients/aisle-pii-client';
 import { createAisleClient } from '../clients/client-factory';
 import type { EndpointKey } from '../clients/endpoints';
 import { assertIntegrationConfig, isDbConfigured, loadConfig, type FrameworkConfig } from '../config/config';
-import { TestDataFactory } from '../data/test-data-factory';
+import { TestDataFactory, testScopeOf } from '../data/test-data-factory';
 import { generateRunId } from '../data/test-identifiers';
 import { AUDIT_BLOCKER, type AuditRepository } from '../db/audit-repository';
 import { createDbAdapter } from '../../../core/db/db-client';
@@ -198,7 +198,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
 
   data: async ({ config }, use, testInfo) => {
     const runId = config.testData.runId ?? generateRunId(config.testData.runPrefix);
-    await use(new TestDataFactory(config, runId, testInfo.workerIndex));
+    await use(new TestDataFactory(config, runId, testInfo.workerIndex, testScopeOf(testInfo)));
   },
 
   cleanup: async ({}, use, testInfo) => {

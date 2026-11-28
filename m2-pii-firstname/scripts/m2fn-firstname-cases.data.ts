@@ -10,7 +10,8 @@
  *
  * Two synthetic fixtures (src/first-name.ts):
  *  - D, the divergent user: Aisle-DB name X, PII name Y (written with the test aid profile_first_name_source).
- *  - N, the no-PII user: a throwaway account after reset_profile (Aisle-DB name copied, no PII name).
+ *  - N, the no-PII user: no longer exists (Dev 24-Nov: members without a PII name do not exist on Aisle; reset_profile
+ *    copies the PII name since ticket nge8). Its cases are NOT APPLICABLE.
  */
 import type { M2fnCase, Priority, Status, Mode } from './m2fn-test-cases.data';
 import type { Category } from '../../m2/scripts/m2-grouping';
@@ -34,6 +35,16 @@ const REDIS = 'Redis key API (GET / DELETE /admin/redis-keys, key guard: only th
 const API_ONLY = 'API-level only.';
 const DB_NAME =
   'Aisle DB (aisleweb, read-only, suite accounts only): profiles.first_name compared as a boolean (m2-pii-firstname/config/db-queries.json).';
+/** Out-of-scope reasons (NOT APPLICABLE rows, no test). */
+export const HIDE_OUT_OF_SCOPE = 'Hide first name is not part of PII scope (user decision 27-Nov)';
+const NO_PII_OUT_OF_SCOPE =
+  'Members without a PII name do not exist on Aisle (Dev decision 24-Nov: 1 of 11.57M, a Dev test record) — M2FNQ-13 answered';
+const R4 = 'seen on staging (testa2) 2026-11-27';
+const REVERT =
+  'Dev / product decision 26-Nov: the letters-only rule is reverted to the pre-PII rules (signup removes characters other than A–Z and keeps the name as typed if nothing is left; edits are saved as typed; the PII service has no NAME validation; more than 1,024 characters → 422)';
+/** The three name-write paths of the length / null-byte cases (member edit, CMS update_profile, CMS approve_and_edit). */
+const WRITE_PATHS =
+  'POST /V1/user/edit (the member, API-058), POST /admin/update_profile (CMS admin, API-140) and POST /admin/approve_and_edit (CMS admin, API-139)';
 
 interface Spec {
   id: string;
@@ -54,6 +65,8 @@ interface Spec {
   status?: Status;
   mode?: Mode;
   evidence: string;
+  /** Out of scope (user / Dev decision): NOT APPLICABLE, no test. */
+  outOfScope?: string;
 }
 
 const fc = (s: Spec): M2fnCase => ({
@@ -191,6 +204,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'Users missing in the PII service must not break profile pages or silently show stale data.',
     expected: `200 with first_name null (${CODE}: Pii::Client#get_field rescues NotFound → nil, client.rb:29-30; create_profile_response uses select_first_name; apply_first_name! keeps nil). Whether a DB fallback is planned is M2FNQ-13.`,
     deps: ['M2FNQ-13'],
+    outOfScope: NO_PII_OUT_OF_SCOPE,
     evidence: `${REF}: pii/client.rb:16-31; profile.rb:780-784, 814-816; user.rb:618-635.`,
   }),
   fc({
@@ -213,21 +227,21 @@ export const FN_CASES: M2fnCase[] = [
     id: 'M2FN-LST-001',
     module: M.lst,
     apis: ['FN-AIS-015', 'API-213', 'API-214'],
-    name: 'Batch hydration gives each user their own PII name (cache hit, miss, no PII, unknown)',
+    name: 'Batch hydration gives each user their own PII name (cache miss, cache hit, unknown ref)',
     category: 'Integration & consistency',
     priority: 'Critical',
     pre: `${GATE_ON} ${ADMIN} ${REDIS}`,
-    data: `${D_DEF} Also: a second suite user B (its PII name cached), the no-PII fake user N (a throwaway account after reset_profile) and a ref that cannot exist.`,
+    data: `${D_DEF} Also: a second suite user B (its PII name cached) and a ref that cannot exist.`,
     steps: [
       'Make D divergent and DELETE D’s PII field cache key (a cache miss); read B’s name once (a cache hit).',
-      'POST /V1/pii_integration/profile_first_names {refs: [D, B, N, unknown]} (TEST_TOKEN).',
+      'POST /V1/pii_integration/profile_first_names {refs: [D, B, unknown]} (TEST_TOKEN).',
       'Check each entry.',
     ],
     validate:
-      'D → Y (not X); B → B’s PII name; N → first_name null; unknown → null entry; requested_ref_count 4, returned_ref_count 3.',
+      'D → Y (not X); B → B’s PII name; unknown → null entry; requested_ref_count 3, returned_ref_count 2.',
     why: 'Every list in the app (discover, likes, invites) uses this batch path; one wrong name in a batch shows another member the wrong person.',
-    expected: `200 {status:true, requested_ref_count, returned_ref_count, profiles:{ref: {user_id, first_name} | null}} (${CODE}: profile_first_names → get_multiple_cache_data → hydrate_first_names!, pii_integration_controller.rb, profile.rb:618-632, 758-769).`,
-    evidence: `${REF}: pii_integration_controller.rb#profile_first_names; profile.rb:618-632, 758-769; field_store.rb:94-112.`,
+    expected: `200 {status:true, requested_ref_count, returned_ref_count, profiles:{ref: {user_id, first_name} | null}} (${CODE}: profile_first_names → get_multiple_cache_data → hydrate_first_names!, pii_integration_controller.rb, profile.rb:618-632, 758-769). The no-PII user N was dropped: such members do not exist (Dev 24-Nov).`,
+    evidence: `${REF}: pii_integration_controller.rb#profile_first_names; profile.rb:618-632, 758-769; field_store.rb:94-112. R4 2026-11-27: only the N part failed (the reset account now has a PII name).`,
   }),
   fc({
     id: 'M2FN-LST-002',
@@ -288,6 +302,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'A member who hid the name must never be shown in full in any list.',
     expected: `Y[0] capitalised (${CODE}: select_first_name / apply_first_name!, profile.rb:3145-3150, 814-832; M2Q answer on hidden names).`,
     deps: ['M2FNQ-06', 'M2FNQ-07'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:814-832, 3145-3150, 4743-4751.`,
   }),
   fc({
@@ -309,6 +324,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'Real 1-letter names and hidden initials cannot be told apart by the display rule.',
     expected: `${CODE}: hidden_first_name_value? (cached value 1 character, PII value longer) → initial, profile.rb:830-832. Recorded until Dev answers M2FNQ-14.`,
     deps: ['M2FNQ-07', 'M2FNQ-24', 'M2FNQ-14'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:814-832.`,
   }),
   // ---- A-R5 own / instance -----------------------------------------------------------------------------------
@@ -316,15 +332,15 @@ export const FN_CASES: M2fnCase[] = [
     id: 'M2FN-OWN-001',
     module: M.own,
     apis: ['FN-AIS-035'],
-    name: 'The own profile shows the full PII name and hide flag false',
+    name: 'The own profile shows the full PII name',
     category: 'Integration & consistency',
     priority: 'Critical',
     pre: GATE_ON,
     data: D_DEF,
     steps: ['Make D divergent.', 'As D, call GET /V1/users/:ref (the own profile).'],
-    validate: '200; first_name is Y (full, not X); hide_first_name is false.',
+    validate: '200; first_name is Y (full, not X).',
     why: 'Members must see their own name as stored in the PII service, otherwise an edit seems lost.',
-    expected: `first_name = Y, hide_first_name false (${CODE}: own_detailed_v1 → own_general_information overrides first_name with get_first_name, profile.rb:6208, 3985).`,
+    expected: `first_name = Y (${CODE}: own_detailed_v1 → own_general_information overrides first_name with get_first_name, profile.rb:6208, 3985). The hide-flag check was dropped: ${HIDE_OUT_OF_SCOPE}.`,
     evidence: `${REF}: profile.rb:3985, 6208; users_controller.rb#show.`,
   }),
   fc({
@@ -346,6 +362,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'The owner should get one consistent form of the own name everywhere.',
     expected: `${CODE}: login = select_first_name (initial), app-launch / own info = get_first_name (full), web own = initial (authenticatable.rb:203, banned_version.rb:135, own_detailed_web). Forms recorded until M2FNQ-16 is answered.`,
     deps: ['M2FNQ-06', 'M2FNQ-16'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: concerns/authenticatable.rb:203; device_info/banned_version.rb:135.`,
   }),
   fc({
@@ -365,6 +382,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'Members missing in PII must still be able to open the app.',
     expected: `200 with first_name null (${CODE}: get_first_name → nil, profile.rb:780-784, 3153-3155).`,
     deps: ['M2FNQ-13'],
+    outOfScope: NO_PII_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:780-784, 3153-3155; pii/client.rb:29-30.`,
   }),
   fc({
@@ -419,6 +437,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'A member who hid the name may not expect it in a link sent outside the app.',
     expected: `${CODE}: get_first_name (full) is used, profile_share_links.rb:43. Recorded until M2FNQ-15 is answered.`,
     deps: ['M2FNQ-06', 'M2FNQ-15'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile_share_links.rb:43.`,
   }),
   fc({
@@ -436,6 +455,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'Members missing in PII must not crash a feature.',
     expected: `${CODE}: link_preview_text.gsub('RECOMMENDER', nil) raises TypeError → 500 (profile_share_links.rb:43). Recorded until M2FNQ-13 is answered.`,
     deps: ['M2FNQ-13'],
+    outOfScope: NO_PII_OUT_OF_SCOPE,
     evidence: `${REF}: profile_share_links.rb:43.`,
   }),
   fc({
@@ -457,6 +477,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'The chat list shows the initial; the history should not reveal the full name.',
     expected: `${CODE}: sender_name = profile_sender.get_first_name (chat/message.rb:95). Recorded until M2FNQ-15 is answered.`,
     deps: ['M2FNQ-06', 'M2FNQ-07', 'M2FNQ-15'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: chat/message.rb:95.`,
   }),
   // ---- A-H1 hide ---------------------------------------------------------------------------------------------
@@ -478,6 +499,7 @@ export const FN_CASES: M2fnCase[] = [
       '200 {status:true, first_name: Y}; hide_first_name stays false in the settings and the own profile.',
     why: 'Only verified members may hide their name; a silent change would hide unverified members.',
     expected: `200 {status:true, first_name: select_first_name = Y}; nothing toggled (${CODE}: toggle_hide_name! needs a verified selfie, profile.rb:4743-4751; users_controller.rb:255-258).`,
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:4743-4751; users_controller.rb:255-258.`,
   }),
   fc({
@@ -500,6 +522,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'Hiding the name is a privacy promise; the initial must also come from the PII name.',
     expected: `Others Y[0] capitalised; owner Y (${CODE}: apply_first_name! / select_first_name, profile.rb:814-832, 3145-3150; own_general_information, profile.rb:6208).`,
     deps: ['M2FNQ-06'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:814-832, 3145-3150, 4743-4751, 6208.`,
   }),
   fc({
@@ -521,6 +544,7 @@ export const FN_CASES: M2fnCase[] = [
     why: 'A chat list that keeps an old name form for a month confuses members.',
     expected: `${CODE}: toggle refills the profile cache only (profile.rb:4743-4751); conversation_<id> is not cleared (conversation.rb:706-847).`,
     deps: ['M2FNQ-10'],
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:4743-4751; chat/conversation.rb:706-847.`,
   }),
   // ---- A-R8 chat list ------------------------------------------------------------------------------------------
@@ -583,6 +607,7 @@ export const FN_CASES: M2fnCase[] = [
       expected,
       deps: ['M2FNQ-07', ...deps],
       evidence: `${REF}: chat/conversation.rb:706-847; inventory path A-R8.`,
+      ...(id === 'M2FN-CHT-004' ? { outOfScope: HIDE_OUT_OF_SCOPE } : {}),
     }),
   ),
   // ---- A-R9 live audio ----------------------------------------------------------------------------------------
@@ -632,22 +657,23 @@ export const FN_CASES: M2fnCase[] = [
     id: 'M2FN-WRT-002',
     module: M.wrt,
     apis: ['FN-AIS-070', 'FN-AIS-108'],
-    name: 'Name clean-up rules are the same in PII and the Aisle DB',
+    name: 'A member’s name edit is saved exactly as typed, the same in PII and the Aisle DB',
     category: 'Validation',
     priority: 'High',
     pre: GATE_ON,
-    data: 'Fake names: "Anne-Marie", "José" (é as one character), "Jose" + combining accent, " Ravi ", "O’Neil", "Mary Ann", "Ravi2", "123", "देवी", "李", "😀", "Q".',
+    data: 'Fake names: "Anne-Marie", "José" (é as one character), "Jose" + combining accent, " Ravi " (outer spaces), "O’Neil", "Mary Ann", "Dr. Ravi" (a dot), "Ravi2", "123", "देवी", "李", "😀", "Ra\\u200Bvi" (a hidden zero-width space), "Q".',
     steps: [
-      'For each fake name, rename the throwaway account with POST /V1/user/edit.',
-      'Read the PII name (read route) and the Aisle-DB name (read-only).',
+      'For each fake name, rename the fake throwaway account with POST /V1/user/edit (the member’s own name edit).',
+      'Read the PII name (PII read route, TEST_TOKEN) and compare it with the Aisle-DB name (read-only, yes / no).',
     ],
-    validate: 'PII = Aisle DB for every value; whether each equals the code rule is recorded (M2FNQ-17).',
-    why: 'If the two stores clean names differently, members get different names in different places.',
-    expected: `${CODE}: normalize_first_name = strip, remove non A-Z / a-z, keep the stripped original only when nothing is left (profile.rb:6560-6564): AnneMarie, Jos, Jose, Ravi, ONeil, MaryAnn, Ravi, 123, देवी, 李, 😀, Q.`,
+    validate:
+      'Every edit answers 200; the PII name is exactly the value sent (outer spaces of " Ravi " kept, nothing removed); the Aisle DB holds the same value.',
+    why: 'Members type names with spaces, dots, digits, emoji and Indian scripts; an edit must keep exactly what they typed, and both stores must agree.',
+    expected: `200; PII = Aisle DB = the value as sent (${REVERT}; ${R4}: the member edit accepts spaces, dots, digits, emoji, any script and hidden characters as sent and keeps outer spaces).`,
     db: DB_NAME,
     dbCheck: true,
     deps: ['M2FNQ-17'],
-    evidence: `${REF}: profile.rb:3157-3163, 6560-6564.`,
+    evidence: `${REVERT}. ${R4}. M2FNQ-17 answered.`,
   }),
   fc({
     id: 'M2FN-WRT-003',
@@ -657,12 +683,13 @@ export const FN_CASES: M2fnCase[] = [
     category: 'Negative & edge case',
     priority: 'Medium',
     pre: GATE_ON,
-    data: 'A throwaway account with a known fake name; first_name "", "   " and the same name.',
+    data: 'A fake throwaway account with a known fake name; first_name "", "   " and the same name.',
     steps: ['Send POST /V1/user/edit with each value.', 'Read the PII name after each edit.'],
-    validate: 'The PII name stays the known name after every edit.',
+    validate:
+      'The blank edit answers 200 (ignored); the PII name stays the known name after every edit. The status of the spaces-only and unchanged edits is recorded.',
     why: 'An empty edit must never wipe a member’s name.',
-    expected: `${CODE}: assign_first_name returns on blank (profile.rb:3157-3158); the edit only writes when the name differs from get_first_name (profile.rb:3506).`,
-    evidence: `${REF}: profile.rb:3157-3158, 3506.`,
+    expected: `Blank: 200 and nothing written (${R4}). ${CODE}: assign_first_name returns on blank (profile.rb:3157-3158); the edit only writes when the name differs from get_first_name (profile.rb:3506).`,
+    evidence: `${REF}: profile.rb:3157-3158, 3506. ${R4}.`,
   }),
   fc({
     id: 'M2FN-WRT-004',
@@ -672,13 +699,13 @@ export const FN_CASES: M2fnCase[] = [
     category: 'State & idempotency',
     priority: 'Medium',
     pre: GATE_ON,
-    data: 'An onboarded throwaway account; a second POST /V1/user/submit_profile with another fake name.',
+    data: 'An onboarded fake throwaway account; a second POST /V1/user/submit_profile with another fake name.',
     steps: ['Re-submit the onboarding form with another fake name.', 'Read the PII name.'],
     validate:
-      'The PII name is unchanged; a refusal (e.g. 406) is recorded. Seen on staging 2026-11-11: the second submit returned 200 and the PII name CHANGED — possible defect M2FNQ-31 (the case keeps failing until Dev decides).',
+      'The PII name is unchanged; a refusal (e.g. 406) is recorded. Seen on staging 2026-11-11 and 2026-11-27: the second submit returned 200 and the PII name CHANGED — possible defect M2FNQ-31 (ClickUp 14zmk4dpjpa point 12). The case keeps failing until Dev decides.',
     why: 'A repeated onboarding request must not rename a member.',
     expected: `${CODE}: the name is assigned only when get_first_name is nil (profile.rb:3364-3367). Staging: submit_profile {} → 406 (M2 observation 2026-10-23).`,
-    evidence: `${REF}: profile.rb:3363-3376.`,
+    evidence: `${REF}: profile.rb:3363-3376. Open Dev question M2FNQ-31 = ClickUp 14zmk4dpjpa point 12.`,
   }),
   fc({
     id: 'M2FN-WRT-005',
@@ -724,48 +751,115 @@ export const FN_CASES: M2fnCase[] = [
     mode: 'Dev-assisted',
     evidence: `${REF}: profile.rb:796-802.`,
   }),
+  fc({
+    id: 'M2FN-WRT-007',
+    module: M.wrt,
+    apis: ['FN-AIS-070', 'FN-CMS-049', 'FN-CMS-047', 'FN-AIS-108'],
+    name: 'A 256- or 1,024-character name must not half-save: no server error, PII and the Aisle DB agree',
+    category: 'Validation',
+    priority: 'High',
+    pre: `${GATE_ON} ${ADMIN}`,
+    data: 'A fake throwaway account; fake names made only of letters, 256 and 1,024 characters long (255 characters is recorded only, on the member edit).',
+    steps: [
+      `Send each long fake name through each write path: ${WRITE_PATHS}.`,
+      'After each request, read the PII name (PII read route) and compare it with the Aisle-DB name (read-only, yes / no).',
+      'Before the next variant, rename the account to a new short fake name so both stores agree again.',
+    ],
+    validate:
+      'No 5xx (server error); afterwards the PII name equals the Aisle-DB name (nothing half-saved). Fails today: 500 with the long name saved in PII and the Aisle DB unchanged — bug ClickUp 14zmk4dp3m8 (re-opened).',
+    why: 'A half-saved name shows the member one name in some places and another elsewhere, and a server error gives no useful message.',
+    expected: `Not 500 and PII = Aisle DB (${REVERT} — up to 1,024 characters is a valid PII value). ${R4}: 500 with PII saved and the Aisle DB unchanged on all three paths (bug 14zmk4dp3m8).`,
+    db: DB_NAME,
+    dbCheck: true,
+    evidence: `${R4} (member edit, CMS update_profile API-140, CMS approve_and_edit API-139); ClickUp 14zmk4dp3m8.`,
+  }),
+  fc({
+    id: 'M2FN-WRT-008',
+    module: M.wrt,
+    apis: ['FN-AIS-070', 'FN-CMS-049', 'FN-CMS-047', 'FN-AIS-108'],
+    name: 'A name with a null byte must not half-save: no server error, PII and the Aisle DB agree',
+    category: 'Validation',
+    priority: 'High',
+    pre: `${GATE_ON} ${ADMIN}`,
+    data: 'A fake throwaway account; the fake name "Qa<run>" + a null byte (an invisible "nothing" character, \\u0000) + "Zy<run>".',
+    steps: [
+      `Send the fake name through each write path: ${WRITE_PATHS}.`,
+      'After each request, read the PII name and compare it with the Aisle-DB name (read-only, yes / no).',
+      'Before the next path, rename the account to a new short fake name so both stores agree again.',
+    ],
+    validate:
+      'No 5xx; afterwards the PII name equals the Aisle-DB name. Fails today: 500 with the PII name changed and the Aisle DB not — bug ClickUp 14zmk4dphky (on hold).',
+    why: 'The PII service saves the name before the app database; if the database then refuses it, the two stores disagree.',
+    expected: `Not 500 and PII = Aisle DB. ${R4}: 500 with PII changed on all three paths (ClickUp 14zmk4dphky: "the first name is saved to PII before the Aisle / Vernacs DB save; if the DB save then fails, PII keeps the new name and the DB keeps the old one").`,
+    db: DB_NAME,
+    dbCheck: true,
+    evidence: `${R4} (member edit, API-140, API-139); ClickUp 14zmk4dphky (on hold).`,
+  }),
+  fc({
+    id: 'M2FN-WRT-009',
+    module: M.wrt,
+    apis: ['FN-AIS-070', 'FN-CMS-049', 'FN-CMS-047', 'FN-AIS-108'],
+    name: 'A name over 1,024 characters is refused with 422 and nothing changes',
+    category: 'Validation',
+    priority: 'High',
+    pre: `${GATE_ON} ${ADMIN}`,
+    data: 'A fake throwaway account with a known fake name; fake names made only of letters, 1,025 and 5,000 characters long.',
+    steps: [
+      `Send each long fake name through each write path: ${WRITE_PATHS}.`,
+      'After each request, read the PII name and check the Aisle-DB name (read-only, yes / no).',
+    ],
+    validate:
+      '422 (refused: the value is too long) for every path and length; the PII name and the Aisle-DB name are still the known name. The reply body is recorded.',
+    why: 'Over-long input must be refused cleanly, without changing the stored name.',
+    expected: `422 and nothing changed (${REVERT}; ${R4} on all three paths).`,
+    db: DB_NAME,
+    dbCheck: true,
+    evidence: `${REVERT}. ${R4} (member edit, API-140, API-139).`,
+  }),
   // ---- A-W2 reset ------------------------------------------------------------------------------------------------
   fc({
     id: 'M2FN-RST-001',
     module: M.rst,
     apis: ['FN-AIS-074', 'FN-AIS-108', 'FN-AIS-035'],
-    name: 'Reset profile: the new account has an Aisle-DB name but no PII name',
-    category: 'Unmigrated data',
+    name: 'Reset profile: the new account keeps the member’s name in PII, the Aisle DB and every view',
+    category: 'Integration & consistency',
     priority: 'High',
     pre: `${GATE_ON} ${A_DEF}`,
-    data: 'A throwaway account with a known fake name, reset with POST /V1/user/reset_profile.',
+    data: 'A fake throwaway account with a known fake name, reset with POST /V1/user/reset_profile.',
     steps: [
-      'Reset the throwaway account.',
-      'Log in again (same number) to get the new account.',
-      'Read its PII name, its own profile, A’s view of it and its Aisle-DB name.',
+      'Reset the fake throwaway account (POST /V1/user/reset_profile).',
+      'Log in again with the same fake number to get the new account.',
+      'Read its PII name (PII read route), its own profile, A’s view of it and its Aisle-DB name.',
     ],
     validate:
-      'The new account has a new user id; the Aisle DB holds the copied name; the PII read has no name; the views show null (recorded, possible finding M2FNQ-12).',
-    why: 'After a reset the member must keep a working name; a null name breaks texts and lists.',
-    expected: `${CODE}: copy_attributes copies profiles.first_name without a PII write (user.rb:618-635); get_first_name → nil with the read gate ON.`,
+      'The new account has a new user id; the PII read returns the old fake name; the Aisle DB holds the same name; the own profile and A’s view show it.',
+    why: 'After a reset the member must keep a working name; a missing name breaks texts and lists.',
+    expected: `New user id; PII = Aisle DB = the old name; every view shows it (Dev 24-Nov: reset_profile copies the PII name to the new account, ticket nge8 fixed and verified on staging — M2FNQ-12 answered).`,
     db: DB_NAME,
     dbCheck: true,
     deps: ['M2FNQ-12'],
-    evidence: `${REF}: user.rb:556-635.`,
+    evidence: `Dev 24-Nov (ticket nge8). ${R4}: the reset account had a PII name. ${REF}: user.rb:556-635.`,
   }),
   fc({
     id: 'M2FN-RST-002',
     module: M.rst,
     apis: ['FN-AIS-074', 'FN-AIS-070', 'FN-AIS-108'],
-    name: 'After a reset, editing the name restores PII and every view',
+    name: 'After a reset, a name edit updates PII, the Aisle DB and every view',
     category: 'Integration & consistency',
     priority: 'Medium',
     pre: `${GATE_ON} ${A_DEF}`,
-    data: `${N_DEF} A new fake name Z.`,
+    data: 'A fake throwaway account after POST /V1/user/reset_profile (the new account has the copied PII name); a new fake name Z.',
     steps: [
-      'Make the no-PII fake user N.',
-      'As N, rename to Z with POST /V1/user/edit.',
-      'Read the PII name, the own profile and A’s view.',
+      'Reset the fake throwaway account and log in again.',
+      'As the new account, rename to Z with POST /V1/user/edit.',
+      'Read the PII name, the own profile, A’s view and the Aisle DB.',
     ],
-    validate: 'PII, own profile and A’s view all show Z.',
-    why: 'A member hit by the reset gap must be able to repair the name with a normal edit.',
-    expected: `All Z (${CODE}: the edit writes when the name differs from get_first_name = nil, profile.rb:3506, 3157-3163).`,
-    evidence: `${REF}: profile.rb:3157-3163, 3506.`,
+    validate: 'PII, the Aisle DB, the own profile and A’s view all show Z.',
+    why: 'A reset account is a new account record; its name edits must still reach every store.',
+    expected: `All Z (${CODE}: the edit writes when the name differs from get_first_name, profile.rb:3506, 3157-3163; reset copies the PII name, Dev 24-Nov).`,
+    db: DB_NAME,
+    dbCheck: true,
+    evidence: `${REF}: profile.rb:3157-3163, 3506. Dev 24-Nov (ticket nge8).`,
   }),
   // ---- Gates / errors -----------------------------------------------------------------------------------------------
   fc({
@@ -1166,6 +1260,27 @@ export const FN_CASES: M2fnCase[] = [
     deps: ['M2FNQ-22'],
     evidence: `${REF}: admin/members_controller.rb#autofeed_update; inventory FN-CMS-048.`,
   }),
+  fc({
+    id: 'M2FN-CMW-007',
+    module: M.cmw,
+    apis: ['FN-CMS-049', 'FN-AIS-108', 'FN-AIS-035'],
+    name: 'A CMS rename trims outer spaces and keeps every other character as sent',
+    category: 'Validation',
+    priority: 'Medium',
+    pre: `${GATE_ON} ${ADMIN}`,
+    data: 'A fake throwaway account; the fake name " Qa<run> Zy<run>. 😀 " (outer spaces, an inner space, a dot and an emoji).',
+    steps: [
+      'As the CMS admin, POST /admin/update_profile for the account with the fake name (and its own gender, date of birth and phone).',
+      'Read the PII name, the account’s own profile and the Aisle-DB name (read-only, yes / no).',
+    ],
+    validate:
+      '200 {status: true}; PII, the own profile and the Aisle DB hold the name without the outer spaces; the inner space, the dot and the emoji are kept.',
+    why: 'Support staff paste names with stray spaces; the CMS must store a clean but otherwise unchanged name in both stores.',
+    expected: `200; PII = Aisle DB = the trimmed value (${REVERT}; ${R4}: the CMS trims outer spaces, the member edit keeps them).`,
+    db: DB_NAME,
+    dbCheck: true,
+    evidence: `${R4} (CMS update_profile API-140).`,
+  }),
   // ---- Sweep ------------------------------------------------------------------------------------------------------------
   fc({
     id: 'M2FN-SWP-001',
@@ -1212,6 +1327,8 @@ export const EDGES = [
 ] as const;
 
 const NA = (why: string) => `N/A – ${why}`;
+const HIDE_NA = NA(HIDE_OUT_OF_SCOPE);
+const NO_PII_NA = NA('members without a PII name do not exist on Aisle (Dev decision 24-Nov)');
 type Row = Record<(typeof EDGES)[number], string>;
 const row = (cells: string[]): Row => Object.fromEntries(EDGES.map((e, i) => [e, cells[i]!])) as Row;
 
@@ -1222,10 +1339,10 @@ export const MATRIX: Record<string, Row> = {
     'PRF-001',
     'PRF-002',
     'PRF-003, PRF-004',
-    'HID-002',
-    'PRF-005',
+    HIDE_NA,
+    NO_PII_NA,
     'ERR-001',
-    'HID-002',
+    HIDE_NA,
     NA('single read'),
     'WRT-001',
     'WRT-002',
@@ -1237,11 +1354,11 @@ export const MATRIX: Record<string, Row> = {
     'FLG-001',
     'LST-001',
     'LST-001',
-    'LST-005',
-    'LST-004',
-    'LST-001',
+    'Gap – no in-scope case (the 1-letter initial case LST-005 is hide-related, out of scope 27-Nov)',
+    HIDE_NA,
+    NO_PII_NA,
     'ERR-001',
-    'LST-004',
+    HIDE_NA,
     'LST-002',
     'WRT-001',
     'WRT-002',
@@ -1286,10 +1403,10 @@ export const MATRIX: Record<string, Row> = {
     'OWN-001',
     'SWP-001',
     'WRT-001',
-    'OWN-002',
-    'OWN-003',
+    HIDE_NA,
+    NO_PII_NA,
     'ERR-001',
-    'OWN-002, OWN-004',
+    HIDE_NA,
     NA('single reads'),
     'WRT-001, CMW-001',
     'WRT-002',
@@ -1319,10 +1436,10 @@ export const MATRIX: Record<string, Row> = {
     'CHT-003',
     'CHT-001',
     'CHT-002',
-    'CHT-004',
-    'Blocked – needs N connected (M2FNQ-10)',
+    HIDE_NA,
+    NO_PII_NA,
     'ERR-001',
-    'CHT-004',
+    HIDE_NA,
     NA('one conversation per entry'),
     'CHT-002',
     NA('display only'),
@@ -1340,32 +1457,17 @@ export const MATRIX: Record<string, Row> = {
     'FUL-001',
     'SWP-001',
     'WRT-001',
-    'FUL-002',
-    'FUL-003',
+    HIDE_NA,
+    NO_PII_NA,
     'ERR-001',
-    'FUL-002, FUL-004',
+    HIDE_NA,
     NA('single read'),
     'WRT-001',
     NA('display only'),
     NA('app route'),
     'FUL-001',
   ]),
-  'A-H1': row([
-    'HID-002',
-    NA('hide flag is Aisle-DB only'),
-    'HID-002',
-    'HID-002',
-    NA('no name cached by this path'),
-    'HID-003',
-    NA('no name involved'),
-    NA('no PII call'),
-    'HID-001, HID-002',
-    NA('single user'),
-    'HID-003',
-    NA('flag only'),
-    NA('app route'),
-    'HID-001',
-  ]),
+  'A-H1': row(Array(14).fill(HIDE_NA) as string[]),
   'A-W1': row([
     'WRT-001',
     'WRT-005',
@@ -1373,14 +1475,14 @@ export const MATRIX: Record<string, Row> = {
     'WRT-001',
     'WRT-001',
     NA('write path'),
-    'RST-002',
+    NO_PII_NA,
     'WRT-006',
     NA('write path'),
     NA('single write'),
     'WRT-001, CMW-001',
-    'WRT-002',
+    'WRT-002, CMW-007',
     'CMW-001, CMW-002',
-    'WRT-003, WRT-004',
+    'WRT-003, WRT-004, WRT-007, WRT-008, WRT-009',
   ]),
   'A-W2': row([
     'RST-001',
@@ -1389,7 +1491,7 @@ export const MATRIX: Record<string, Row> = {
     NA('new user, nothing cached'),
     'RST-002',
     NA('write path'),
-    'RST-001',
+    NO_PII_NA,
     NA('no PII call'),
     NA('write path'),
     NA('single user'),

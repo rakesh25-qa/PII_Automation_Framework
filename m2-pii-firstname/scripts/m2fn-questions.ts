@@ -32,7 +32,7 @@ export const QUESTIONS: M2fnQuestion[] = [
       'For GET/DELETE /admin/redis-keys on testa2: is the route deployed, does QA’s CMS admin have the Redis permission (and is the associate refused), how does a scripted client pass the CMS OTP, and which device headers are needed?',
     why: 'Every Redis key case needs a working admin token for this route.',
     evidence:
-      'Quick reference: "Use an Admin token with registered Redis permissions and completed CMS OTP verification"; 401 covers token, permission, device and OTP checks. Code: Admin::ApiController before_action order — device, token, verify_access_level, standardize_params, set_header, OTP.',
+      'Quick reference: "Use an Admin token with registered Redis permissions and completed CMS OTP verification"; 401 covers token, permission, device and OTP checks. Code: Admin::ApiController before_action order — device, token, verify_access_level, standardize_params, set_header, OTP. Note 2026-11-27: the associate’s 401 now also carries a generic Cache-Control "no-store, no-cache, must-revalidate, max-age=0", so the header no longer tells the permission refusal from the OTP refusal; M2FN-RDK-006 / RDK-007 only record it.',
     decision: 'Deployment, permission for QA’s admin, OTP + device setup for scripted calls.',
     kind: 'Access / environment',
     apis: ['API-213', 'API-214'],
@@ -188,6 +188,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected behaviour after a reset.',
     kind: 'Possible defect — confirm',
     apis: ['FN-AIS-074'],
+    answer: {
+      text: 'reset_profile now copies the PII name to the new account (ticket nge8 fixed and verified on staging). M2FN-RST-001 / RST-002 expect the copied name in PII, the Aisle DB and every view.',
+      by: 'Dev decision (reported by the user) + staging',
+      on: '2026-11-24',
+    },
   },
   {
     id: 'M2FNQ-13',
@@ -200,6 +205,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected behaviour for users without a PII name.',
     kind: 'Possible defect — confirm',
     apis: ['FN-AIS-002', 'FN-AIS-065'],
+    answer: {
+      text: 'Members without a PII name will not exist on Aisle (Dev checked: 1 of 11.57M, a Dev test record). M2FN-PRF-005, OWN-003 and FUL-003 are NOT APPLICABLE.',
+      by: 'Dev decision (reported by the user)',
+      on: '2026-11-24',
+    },
   },
   {
     id: 'M2FNQ-14',
@@ -211,6 +221,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected display rule.',
     kind: 'Possible defect — confirm',
     apis: ['FN-AIS-015'],
+    answer: {
+      text: 'Out of PII scope: Hide first name is not part of PII scope (user decision 27-Nov; the hide tickets moved to a non-PII tracker). The cases that cite this question are NOT APPLICABLE. (the 1-letter initial rule is part of the hide display logic — M2FN-LST-005.)',
+      by: 'User decision',
+      on: '2026-11-27',
+    },
   },
   {
     id: 'M2FNQ-15',
@@ -222,6 +237,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected display rule.',
     kind: 'Possible defect — confirm',
     apis: ['FN-AIS-065', 'FN-AIS-063'],
+    answer: {
+      text: 'Out of PII scope: Hide first name is not part of PII scope (user decision 27-Nov; the hide tickets moved to a non-PII tracker). The cases that cite this question are NOT APPLICABLE.',
+      by: 'User decision',
+      on: '2026-11-27',
+    },
   },
   {
     id: 'M2FNQ-16',
@@ -234,6 +254,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected own-name form when hidden.',
     kind: 'Contract / expected behaviour',
     apis: ['FN-AIS-031', 'FN-AIS-033', 'FN-AIS-050'],
+    answer: {
+      text: 'Out of PII scope: Hide first name is not part of PII scope (user decision 27-Nov; the hide tickets moved to a non-PII tracker). The cases that cite this question are NOT APPLICABLE.',
+      by: 'User decision',
+      on: '2026-11-27',
+    },
   },
   {
     id: 'M2FNQ-17',
@@ -245,6 +270,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected clean-up rules.',
     kind: 'Contract / expected behaviour',
     apis: ['FN-AIS-070'],
+    answer: {
+      text: 'The letters-only rule is reverted to the pre-PII rules: signup removes characters other than A–Z and keeps the name as typed if nothing is left; edits are saved as typed; the PII service has no NAME validation; more than 1,024 characters → 422. Staging 2026-11-27: the member edit and the CMS accept spaces, dots, digits, emoji, any script and hidden characters as sent; the member edit keeps outer spaces, the CMS trims them.',
+      by: 'Dev / product decision (reported by the user) + staging (testa2) 2026-11-27',
+      on: '2026-11-26',
+    },
   },
   {
     id: 'M2FNQ-18',
@@ -410,7 +440,7 @@ export const QUESTIONS: M2fnQuestion[] = [
       'A second POST /V1/user/submit_profile on an already onboarded account (application_stage completed) answered 200 and changed the PII first name to the newly posted name. The code assigns the name only when get_first_name is nil (profile.rb:3364-3367). Is the re-submit expected to rename, or is this a defect?',
     why: 'A repeated onboarding request (app retry, old client) would silently rename the member.',
     evidence:
-      'Seen on staging 2026-11-11 (run of M2FN-WRT-004): PII read before = the onboarding name, submit_profile 200 with a new name, PII read after = the new name. Code: develop_new bd85044 profile.rb:3363-3376.',
+      'Seen on staging 2026-11-11 (run of M2FN-WRT-004): PII read before = the onboarding name, submit_profile 200 with a new name, PII read after = the new name. Code: develop_new bd85044 profile.rb:3363-3376. Seen again on staging 2026-11-27 (R4). Raised with Dev as ClickUp 14zmk4dpjpa point 12 (open); M2FN-WRT-004 keeps failing with a possible-finding note until Dev decides.',
     decision: 'Expected behaviour of a re-submit.',
     kind: 'Possible defect — confirm',
     apis: ['FN-AIS-071'],
@@ -490,6 +520,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected stored values in Postgres and PII.',
     kind: 'Possible defect — confirm',
     apis: ['FN-VCM-043', 'FN-VCM-045'],
+    answer: {
+      text: 'No longer different: since the 26-Nov revert the PII service keeps the name as sent, so Postgres and PII both keep the double inner space (seen on staging, testapp 2026-11-27: the CMS view showed the double-space form). M2FN-VCMW-002 now asserts that both stores agree.',
+      by: 'Dev / product decision 26-Nov + staging (testapp) 2026-11-27',
+      on: '2026-11-27',
+    },
   },
   {
     id: 'M2FNQ-37',
@@ -514,6 +549,11 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Masked or full name.',
     kind: 'Possible defect — confirm',
     apis: ['FN-VRN-018'],
+    answer: {
+      text: 'Out of PII scope: Hide first name is not part of PII scope (user decision 27-Nov; the hide tickets moved to a non-PII tracker). The cases that cite this question are NOT APPLICABLE.',
+      by: 'User decision',
+      on: '2026-11-27',
+    },
   },
   {
     id: 'M2FNQ-39',
@@ -606,12 +646,17 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Fallback or null.',
     kind: 'Contract / expected behaviour',
     apis: ['FN-VRN-022'],
+    answer: {
+      text: 'From code — confirm with Dev: there is no Postgres fallback any more; a member without a PII name gets a null name (commit bbc3e753c "no legacy fallback"). Whether such members can exist on Vernacs is M2FNQ-58.',
+      by: 'Vernacs codebase (desiapp develop @ 420bd336c, app/services/pii/direct_fields.rb; profile_hydrator.rb) — from code, confirm with Dev',
+      on: '2026-11-27',
+    },
   },
   {
     id: 'M2FNQ-47',
     topic: 'Vernac flag-off and PII-outage windows',
     question:
-      'Can Dev switch pii_name_read or pii_name_write off for ONE vernac app (e.g. Neetho) for a short window, and make the PII service unavailable for testapp for a short window, so QA can run the gate-off and outage cases? QA never changes app_features.',
+      'Can Dev switch pii_name_read or pii_name_write off for ONE vernac app (e.g. Neetho) for a short window, and make the PII service unavailable for testapp for a short window, so QA can run the gate-off and outage cases? QA never changes app_features. Since the 26-Nov revert a write-flag-off window is also the only way (without a DB write) to make a member whose Postgres name differs from PII, which M2FN-VFLG-001 needs: please switch the write flag off first, then the read flag.',
     why: 'Fallback and failure behaviour can only be seen in such a window.',
     evidence:
       'services/pii/config.rb (enabled? reads app_features per call); direct_fields.rb:11-13; application_controller.rb:11-14.',
@@ -746,6 +791,35 @@ export const QUESTIONS: M2fnQuestion[] = [
     decision: 'Expected status and body.',
     kind: 'Possible defect — confirm',
     apis: ['FN-VCM-043'],
+    answer: {
+      text: 'A blank or spaces-only first name on the Vernacs CMS update_profile answering HTTP 500 is EXPECTED, and nothing changes. M2FN-VCMW-003 asserts 500 and that the CMS view, Postgres and the PII row are unchanged.',
+      by: 'User decision',
+      on: '2026-11-27',
+    },
+  },
+  {
+    id: 'M2FNQ-58',
+    topic: 'Vernacs members without a PII name',
+    question:
+      'Dev decided on 24-Nov that members without a PII name will not exist on Aisle. Does the same hold for the Vernacs apps (Anbe, Arike, Neene, Neetho)? Since commit bbc3e753c such a member would get a null first name (no Postgres fallback).',
+    why: 'If such members can exist on Vernacs, every app screen would show them without a name; if not, the case is not applicable.',
+    evidence:
+      'Vernacs code desiapp develop @ 420bd336c: app/services/pii/direct_fields.rb (read returns FieldStore.fetch only), profile_hydrator.rb (names_for keeps the fetched value, also nil) — from code, confirm with Dev. Every approved Vernacs team user has a PII name (read-only DB, 2026-11-27).',
+    decision: 'Can a Vernacs member exist without a PII name (and is a null name then expected)?',
+    kind: 'Contract / expected behaviour',
+    apis: ['FN-VRN-022', 'FN-VRN-002'],
+  },
+  {
+    id: 'M2FNQ-59',
+    topic: 'Vernacs CMS name search through PII',
+    question:
+      'The Vernacs CMS member search (/admin/member/search) and profile search (/admin/members/search_profiles) now look the name up through the PII NAME search (by_pii_first_name, commit 7116b15cf) instead of a Postgres partial match. Is the search exact-match only (part of a name finds nobody), and is it case-sensitive?',
+    why: 'Staff used to find members by part of a name; QA needs to know what a partial search should return.',
+    evidence:
+      'Vernacs code desiapp develop @ 420bd336c: app/models/account/profile.rb:772-790, 1022-1029 — from code, confirm with Dev. Manual DB-marker check 2026-11-27: search_profiles found the member by the PII name, not by the Postgres marker. The PII NAME search itself is exact (M1, seen on staging 2026-11-27).',
+    decision: 'Expected result of a partial-name and a different-case search.',
+    kind: 'Contract / expected behaviour',
+    apis: ['FN-VCM-045', 'FN-VCM-046'],
   },
 ];
 
@@ -769,61 +843,13 @@ export function statusFromDeps(deps: string[]): 'NEED DEV CLARIFICATION' | 'BLOC
 
 /** Possible findings a runnable case records (not asserted until Dev decides). */
 export const KNOWN_FINDINGS: Record<string, { question: string; text: string }> = {
-  'M2FN-VCMW-002': {
-    question: 'M2FNQ-36',
-    text: 'a CMS rename keeps the double inner space in Postgres while PII collapses it (Postgres and PII differ)',
-  },
-  'M2FN-VSRC-001': {
-    question: 'M2FNQ-36',
-    text: 'the CMS member search matches the Postgres form of the name, not the PII form',
-  },
-  'M2FN-VSRC-002': {
-    question: 'M2FNQ-36',
-    text: 'the CMS profile search matches the Postgres form of the name, not the PII form',
-  },
   'M2FN-VOWN-002': {
     question: 'M2FNQ-40',
     text: 'fetch_login_response fails (undefined create_login_response_v1, from code)',
   },
-  'M2FN-VHID-003': {
-    question: 'M2FNQ-38',
-    text: 'chat history shows a hidden sender’s full name (vernac)',
-  },
-  'M2FN-VOWN-004': {
-    question: 'M2FNQ-46',
-    text: 'a member without a PII name is shown with the Postgres name (fallback; Aisle shows null)',
-  },
   'M2FN-VRDK-003': {
     question: 'M2FNQ-05',
     text: 'a permitted vernac CMS admin can read a member’s decrypted first name through the Redis key API',
-  },
-  'M2FN-PRF-005': {
-    question: 'M2FNQ-13',
-    text: 'a user without a PII name is shown with a null name although the Aisle DB has one',
-  },
-  'M2FN-OWN-003': {
-    question: 'M2FNQ-13',
-    text: 'a user without a PII name gets a null own name although the Aisle DB has one',
-  },
-  'M2FN-FUL-002': {
-    question: 'M2FNQ-15',
-    text: 'the share-link preview shows a hidden sharer’s full name',
-  },
-  'M2FN-FUL-003': {
-    question: 'M2FNQ-13',
-    text: 'the share link fails for a sharer without a PII name (gsub with nil, from code)',
-  },
-  'M2FN-FUL-004': {
-    question: 'M2FNQ-15',
-    text: 'chat history sender_name shows a hidden sender’s full name',
-  },
-  'M2FN-LST-005': {
-    question: 'M2FNQ-14',
-    text: 'a 1-letter cached name is shown as an initial for a user who is not hidden',
-  },
-  'M2FN-RST-001': {
-    question: 'M2FNQ-12',
-    text: 'reset_profile leaves the new account without a PII first name (name null everywhere)',
   },
   'M2FN-SRC-002': {
     question: 'M2FNQ-18',
@@ -841,13 +867,9 @@ export const KNOWN_FINDINGS: Record<string, { question: string; text: string }> 
     question: 'M2FNQ-11',
     text: 'the chat list keeps the old name after a name edit',
   },
-  'M2FN-CHT-004': {
-    question: 'M2FNQ-11',
-    text: 'the chat list keeps the old name form after a hide toggle',
-  },
-  'M2FN-HID-003': {
-    question: 'M2FNQ-11',
-    text: 'the chat list keeps the hidden form after unhide',
+  'M2FN-WRT-004': {
+    question: 'M2FNQ-31',
+    text: 'a second submit_profile renames the member (ClickUp 14zmk4dpjpa point 12, open) — the strict check keeps failing until Dev decides',
   },
   'M2FN-WRT-005': {
     question: 'M2FNQ-25',

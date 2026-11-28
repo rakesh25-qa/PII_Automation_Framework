@@ -45,6 +45,11 @@ export interface M2fnCase {
    * block reason; the case is never run while it is set.
    */
   blockedReason?: string;
+  /**
+   * Why the case is out of scope (a user / Dev decision, e.g. "Hide first name is not part of PII scope"). The row
+   * stays in the workbook as NOT APPLICABLE with this reason; it has no test.
+   */
+  outOfScope?: string;
 }
 
 // ---- Shared wording ---------------------------------------------------------------------------------------
@@ -192,9 +197,9 @@ export const RDK_CASES: M2fnCase[] = [
       'Log the admin out, log in again (OTP not verified), GET and DELETE, then verify the OTP again.',
     ],
     validate:
-      '401 for every variant; no value in the body. The no-OTP admin’s 401 carries Cache-Control: no-store (it passed the permission check and failed the OTP check).',
+      '401 for every variant; no value in the body. The Cache-Control header of each 401 is recorded only (since 2026-11-27 every 401 carries a generic no-store header, so it no longer shows which check refused the call).',
     why: 'This API can read and delete any Redis key, so authentication is the main control.',
-    expected: `401 "Admin token, permissions, device, or OTP check failed" (quick reference error table); admin without OTP: 401 with Cache-Control no-store (${SEEN}).`,
+    expected: `401 "Admin token, permissions, device, or OTP check failed" (quick reference error table, ${SEEN}). Seen on staging 2026-11-27: the 401s carry the generic Cache-Control "no-store, no-cache, must-revalidate, max-age=0".`,
     db: API_ONLY,
     deps: ['M2FNQ-01'],
     status: 'NOT RUN',
@@ -213,9 +218,9 @@ export const RDK_CASES: M2fnCase[] = [
     data: 'A key that cannot exist.',
     steps: ['GET and DELETE with the associate admin’s token.'],
     validate:
-      '401; no value returned, nothing deleted; Cache-Control is not no-store (the request stopped at the permission check, before the response headers are set).',
+      '401 with an empty body; no value returned, nothing deleted. The Cache-Control header is recorded only.',
     why: 'Only admins with the registered Redis permission may use it (quick reference: Postman setup).',
-    expected: `401 "permissions … check failed" (quick reference error table); empty body with Cache-Control no-cache (${SEEN}).`,
+    expected: `401 "permissions … check failed" (quick reference error table); empty body (${SEEN}). Seen on staging 2026-11-27: the 401 now carries the generic Cache-Control "no-store, no-cache, must-revalidate, max-age=0", so the old header check (no no-store = stopped at the permission check) was dropped.`,
     db: API_ONLY,
     deps: ['M2FNQ-01'],
     status: 'NOT RUN',

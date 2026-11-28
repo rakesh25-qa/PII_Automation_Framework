@@ -1,7 +1,7 @@
 /** Value clean-up (normalization) through the Aisle facade: save a messy value, read the clean one back. */
 import { expectError, expectNoData, expectSuccess } from '../../src/assertions/response.assertions';
 import { expectSecretEquals } from '../../src/assertions/security.assertions';
-import { formattedPhone, messyText } from '../../src/data/test-data-factory';
+import { formattedPhone, withOuterSpace } from '../../src/data/test-data-factory';
 import { expectNotPersisted, readValue, seedField } from '../../src/fixtures/steps';
 import {
   expect,
@@ -16,16 +16,26 @@ import { PII_FIELDS, searchIdsOnlyDataSchema } from '../../src/models/pii.models
 test.describe('Aisle facade — normalization', () => {
   onlyIfInScope('writePii', 'readPii');
 
-  test('AISLE-NRM-001 Names are trimmed and repeated spaces collapsed; upper/lower case is kept', async ({
+  test('AISLE-NRM-001 A fake name sent with one space before it or one space after it is saved without that space', async ({
     aisle,
     data,
     cleanup,
   }) => {
-    const userId = data.userId('nrm1');
-    const clean = data.name(); // e.g. "Qa Auto Bcde" — single spaces, capitals
-    await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: messyText(clean) });
-
-    expectSecretEquals(await readValue(aisle, { userId, field: PII_FIELDS.NAME }), clean, 'cleaned NAME');
+    noteObserved(
+      '2026-11-26',
+      'NAME " Qaprobelead" and "Qaprobetrail " → 201; read returns "Qaprobelead" and "Qaprobetrail" (outer spaces trimmed)',
+    );
+    const name = data.name();
+    const { leading, trailing } = withOuterSpace(name);
+    for (const sent of [leading, trailing]) {
+      const userId = data.userId('nrm1');
+      await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: sent });
+      expectSecretEquals(
+        await readValue(aisle, { userId, field: PII_FIELDS.NAME }),
+        name,
+        'NAME saved without the outer space',
+      );
+    }
   });
 
   test('AISLE-NRM-002 An approved test phone written with “+”, spaces, brackets and dashes is saved as digits only', async ({
@@ -63,49 +73,39 @@ test.describe('Aisle facade — normalization', () => {
     }
   });
 
-  test('AISLE-NRM-004 Hidden characters in a name: tab, line break, carriage return and non-breaking space become a normal space; a zero-width space is kept', async ({
+  test('AISLE-NRM-004 A fake name with a hidden character between two words (tab, line break, carriage return, non-breaking space, zero-width space) is accepted (201) and read back exactly as sent', async ({
     aisle,
     data,
     cleanup,
   }) => {
     noteObserved(
-      '2026-10-01',
-      '\t \n \r and U+00A0 → space; U+200B (zero-width) kept unchanged (no Unicode normalisation — Dev / user decision 2026-11-19)',
+      '2026-11-27',
+      'NAME with \\t, \\n, \\r, U+00A0 or U+200B between two words → 201, read back unchanged (probe P-1, e.g. requestId 2147d0eb-44a3-42cd-8a91-9f93c0f8493c). Before the rule (2026-10-01 … 11-23) the first four became a normal space; kept exactly as sent — intended (user decision for Dev/product, 2026-11-27)',
     );
-    const cases: [string, 'space' | 'kept'][] = [
-      ['\t', 'space'],
-      ['\n', 'space'],
-      ['\r', 'space'],
-      [' ', 'space'],
-      ['​', 'kept'],
-    ];
-    for (const [hidden, outcome] of cases) {
+    for (const hidden of ['\t', '\n', '\r', '\u00a0', '\u200b']) {
       const userId = data.userId('nrm4');
-      const [first, ...rest] = data.name().split(' ');
-      const sent = `${first}${hidden}${rest.join(' ')}`;
-      const expected = outcome === 'space' ? `${first} ${rest.join(' ')}` : sent;
+      const sent = `${data.name()}${hidden}Qaword`;
       await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: sent });
       expectSecretEquals(
         await readValue(aisle, { userId, field: PII_FIELDS.NAME }),
-        expected,
+        sent,
         `NAME with hidden U+${hidden.codePointAt(0)?.toString(16).padStart(4, '0')}`,
       );
     }
   });
 
-  test('AISLE-NRM-005 Names are stored and searched exactly as sent: é as one character and e + accent mark are different text', async ({
+  test('AISLE-NRM-005 A fake name with é is read back exactly as sent, and a NAME search finds it whether é is typed as one character or as e plus a separate accent mark', async ({
     aisle,
     data,
     cleanup,
   }) => {
     noteObserved(
-      '2026-11-19',
-      'no Unicode normalisation (Dev / user decision, not a bug): NAME with U+00E9 → exact search with U+00E9 finds the user (count 1); search with U+0065 U+0301 → 200, count 0; read back returns the one-character form unchanged',
+      '2026-11-27',
+      'NAME with U+00E9 → 201, read back unchanged; exact NAME search with U+00E9 → 200 count 1; with U+0065 U+0301 → 200 count 1, the same user (probe P-1, requestIds c7e82195-2f42-42d5-b5ae-369f9897351e, dcf4c1d7-f184-420c-b81f-e4a47c709c70, f2de43bf-957f-4352-812e-3351d7550292). On 2026-11-19 the second search found nobody; both forms finding the user is intended (user decision for Dev/product, 2026-11-27)',
     );
     const userId = data.userId('nrm5');
-    const base = data.name();
-    const composed = `${base} Jos\u00e9`;
-    const decomposed = `${base} Jose\u0301`;
+    const composed = `${data.name()}Jos\u00e9`;
+    const decomposed = composed.replace('\u00e9', 'e\u0301');
     expect(composed === decomposed, 'the two forms are different strings').toBe(false);
     await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: composed });
 
@@ -114,18 +114,40 @@ test.describe('Aisle facade — normalization', () => {
       composed,
       'NAME read back in the one-character form',
     );
-    const search = (value: string) =>
-      aisle.call(
-        'searchPii',
-        { value, limit: 10, include_values: false },
-        { pathParams: { field: PII_FIELDS.NAME } },
+    for (const [form, value] of [
+      ['same one-character form', composed],
+      ['e + accent mark', decomposed],
+    ] as const) {
+      const found = expectSuccess(
+        await aisle.call(
+          'searchPii',
+          { value, limit: 10, include_values: false },
+          { pathParams: { field: PII_FIELDS.NAME } },
+        ),
+        200,
+        searchIdsOnlyDataSchema,
       );
-    const same = expectSuccess(await search(composed), 200, searchIdsOnlyDataSchema);
-    expect(same.count, 'exact search with the same form').toBe(1);
-    expect(same.matches.map((m) => m.user_id)).toEqual([userId]);
+      expect(found.count, `NAME search with the ${form}`).toBe(1);
+      expect(found.matches.map((m) => m.user_id)).toEqual([userId]);
+    }
+  });
 
-    const other = expectSuccess(await search(decomposed), 200, searchIdsOnlyDataSchema);
-    expect(other.count, 'search with e + accent mark finds nothing').toBe(0);
-    expect(other.matches).toEqual([]);
+  test('AISLE-NRM-006 Several spaces between the words of a fake name are kept exactly as sent (not merged into one)', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'NAME "<letters>   Qaword" (three spaces) → 201, read back unchanged (probe P-1, requestId dbd7c4c6-d0b1-4e50-9558-1ecf5c03e992). Before the rule (2026-11-23) runs of spaces became one space; intended (user decision for Dev/product, 2026-11-27)',
+    );
+    const userId = data.userId('nrm6');
+    const sent = `${data.name()}   Qaword`;
+    await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: sent });
+    expectSecretEquals(
+      await readValue(aisle, { userId, field: PII_FIELDS.NAME }),
+      sent,
+      'NAME with three inner spaces',
+    );
   });
 });

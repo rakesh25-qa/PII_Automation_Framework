@@ -4,7 +4,8 @@
  * Worker scope: settings, the read-only vernac DB, the team discovery (once), the team user sessions and the vernac
  * CMS admin / associate sessions. Test scope: `vn` — a recording client (exact requests / responses in the report,
  * tokens as placeholders) and the save-and-restore registry. Its teardown restores every saved original, even when
- * the test failed, verifies it, and fails the test loudly when a restore does not hold.
+ * the test failed, verifies it with a FRESH PII read (src/vn/restore.ts: restoreName — two-step rename when Postgres
+ * already holds the original but PII does not), and fails the test loudly when a restore does not hold.
  */
 import { test as base, expect } from '@playwright/test';
 import type { ApiResponse } from '../../../core/http/api-response';
@@ -21,11 +22,20 @@ import { VnDb } from './db';
 import { assertVnHost, type VnApp } from './guard';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { editBody, JOURNAL, journalAdd, journalDone, type Original } from './restore';
+import {
+  editBody,
+  freshPiiName,
+  JOURNAL,
+  journalAdd,
+  journalDone,
+  restoreName,
+  type Original,
+  type VnRestoreEnv,
+} from './restore';
 
 /** Written when a restore fails: every later vernac test of the run then stops before touching anything. */
 export const RESTORE_FAILED = path.join(path.dirname(JOURNAL), 'RESTORE-FAILED');
-import type { VnKeyScope } from './redis';
+import { vnPiiNameKey, type VnKeyScope } from './redis';
 import { discoverTeam, TeamSessions, writable, type Team, type TeamUser } from './team';
 
 const VN_CMS: CmsTarget = {
@@ -152,6 +162,22 @@ export class VnCtx {
     return r[0]?.not_plaintext === true;
   }
 
+  /** D’s PII name cache key (pii:v1:…:NAME) in its app’s tenant. */
+  piiNameKey(u: TeamUser): string {
+    const tenant = this.team.tenants[u.app];
+    if (!tenant) throw new Error(`No PII tenant for ${u.app}`);
+    return vnPiiNameKey(this.cfg.redisEnv, this.cfg.piiCallerId, tenant, u.userId);
+  }
+
+  restoreEnv(): VnRestoreEnv {
+    return { client: this.client, admin: this.admin, db: this.db, team: this.team, scope: this.keyScope() };
+  }
+
+  /** The PII name read fresh (PII name cache key deleted, then the CMS view through the PII getter). */
+  freshName(u: TeamUser): Promise<string | undefined> {
+    return freshPiiName(this.restoreEnv(), u);
+  }
+
   keyScope(): VnKeyScope {
     return {
       runId: this.runId,
@@ -183,10 +209,13 @@ export class VnCtx {
         VN_BLOCK.state,
         `Team user ${u.label} (${u.app}) is not writable: it needs a PII name already and no hive review`,
       );
+    // The original name comes from a FRESH PII read, never from a cached value (restore gap of 27-Nov).
+    const name = (await this.freshName(u)) ?? '';
     const { status, user } = await this.cmsUser(u);
-    const name = typeof user.first_name === 'string' ? user.first_name : '';
     if (status !== 200 || !name)
-      throw new Error(`CMS view of team user ${u.label} (${u.app}): HTTP ${status}, no name`);
+      throw new Error(
+        `Fresh PII read / CMS view of team user ${u.label} (${u.app}): HTTP ${status}, no name`,
+      );
     const db = await this.dbName(u, name);
     if (!db.isValue)
       blockPrereq(
@@ -299,23 +328,13 @@ export class VnCtx {
           });
           this.observe(`restore hide ${u.label}`, r);
         }
-        const cms = await this.cmsName(u);
-        const db = await this.dbName(u, o.firstName);
-        if (cms !== o.firstName || !db.isValue) {
-          const r = await this.client.call(VN.cmsUpdateProfile, {
-            app: u.app,
-            auth: await this.admin(),
-            body: editBody(o, o.firstName),
-          });
-          this.observe(`restore name ${u.label}`, r);
-        }
-        const okName = (await this.cmsName(u)) === o.firstName;
-        const okDb = (await this.dbName(u, o.firstName)).isValue;
+        const name = await restoreName(this.restoreEnv(), u, o);
+        base.info().annotations.push({ type: 'restore', description: `${u.app} ${u.label}: ${name.detail}` });
         const okHide = (await this.dbHide(u)).hide === o.hide;
-        if (okName && okDb && okHide) journalDone(o.key);
+        if (name.ok && okHide) journalDone(o.key);
         else
           problems.push(
-            `RESTORE FAILED for team user ${u.label} (${u.app}, ref ${o.ref}): name ${okName ? 'ok' : 'NOT restored'}, Postgres ${okDb ? 'ok' : 'NOT restored'}, hide ${okHide ? 'ok' : 'NOT restored'} — run npm run m2fn:vn:restore`,
+            `RESTORE FAILED for team user ${u.label} (${u.app}, ref ${o.ref}): name ${name.ok ? 'ok' : `NOT restored / verified (${name.detail})`}, hide ${okHide ? 'ok' : 'NOT restored'} — run npm run m2fn:vn:restore`,
           );
       } catch (e) {
         problems.push(

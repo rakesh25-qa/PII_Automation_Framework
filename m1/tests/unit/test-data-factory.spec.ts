@@ -6,10 +6,11 @@ import {
   formattedPhone,
   isValidNormalizedPhone,
   messyEmail,
-  messyText,
   normalizeEmail,
   normalizePhone,
-  normalizeText,
+  testScopeOf,
+  toLetters,
+  withOuterSpace,
 } from '../../src/data/test-data-factory';
 import { generateRunId } from '../../src/data/test-identifiers';
 import { LIMITS } from '../../src/models/pii.models';
@@ -40,11 +41,40 @@ test.describe('UNIT test data factory', () => {
     emails.forEach((e) => expect(e.endsWith('@qa.example')).toBe(true));
   });
 
-  test('UT-DAT-003 Generated names are unique and already in clean form', () => {
-    const f = new TestDataFactory(config, generateRunId('qa-auto'), 0);
-    const names = [f.name(), f.name(), f.name()];
-    names.forEach((n) => expect(normalizeText(n)).toBe(n));
-    expect(new Set(names).size).toBe(3);
+  test('UT-DAT-003 Generated fake names are simple (plain letters, no spaces or symbols) and unique across workers and runs', () => {
+    const runId = 'qa-auto-20261126t041446-8d2e';
+    const w1 = new TestDataFactory(config, runId, 1);
+    const w11 = new TestDataFactory(config, runId, 11);
+    const names = [
+      ...Array.from({ length: 30 }, () => w1.name()),
+      ...Array.from({ length: 30 }, () => w11.name()),
+    ];
+    names.forEach((n) => expect(n).toMatch(/^[A-Za-z]+$/));
+    // worker 1 / name 12 and worker 11 / name 2 must differ (the old generator mixed them up)
+    expect(new Set(names).size).toBe(60);
+    const otherRun = new TestDataFactory(config, 'qa-auto-20261126t041446-8d2f', 1);
+    expect(names).not.toContain(otherRun.name());
+    // digits never turn into a lower-case letter, so "0" and "a" stay different
+    expect(toLetters('qa-0a.9')).toBe('qaAaJ');
+  });
+
+  test('UT-DAT-009 Two tests on the same worker get different names, even with the same counter, and a retry gets new names', () => {
+    const runId = 'qa-auto-20261126t050214-1d51';
+    const scope = (title: string, retry = 0) =>
+      testScopeOf({ title, testId: 'abc123-def', retry, repeatEachIndex: 0 });
+    expect(scope('AISLE-SR-015 Search on other fields')).toBe('AISLE-SR-015 r0 p0');
+    expect(scope('a title without an ID')).toBe('abc123-def r0 p0');
+
+    const sr15 = new TestDataFactory(config, runId, 1, scope('AISLE-SR-015 Search on other fields'));
+    const db2 = new TestDataFactory(config, runId, 1, scope('AISLE-DB-002 Replacing a name'));
+    const sr15retry = new TestDataFactory(config, runId, 1, scope('AISLE-SR-015 Search on other fields', 1));
+    const [a, b, c] = [sr15.name(), db2.name(), sr15retry.name()]; // all "counter 1" on worker 1
+    expect(new Set([a, b, c]).size).toBe(3);
+    [a, b, c].forEach((n) => expect(n).toMatch(/^[A-Za-z]+$/));
+    // the bulk 1,024 / 1,025 boundary values stay letters only and carry the test too
+    expect(sr15.textOfLength(1024)).toMatch(/^[A-Za-z]{1024}$/);
+    expect(sr15.textOfLength(1025)).toHaveLength(1025);
+    expect(sr15.textOfLength(1024)).not.toBe(db2.textOfLength(1024));
   });
 
   test('UT-DAT-004 Approved test phones are cleaned up, and invalid ones in .env are rejected', () => {
@@ -62,7 +92,6 @@ test.describe('UNIT test data factory', () => {
   test('UT-DAT-005 Expected clean-up results match the guide’s rules', () => {
     expect(normalizeEmail('  Person@Example.COM ')).toBe('person@example.com');
     expect(normalizePhone('+91 98765 43210')).toBe('919876543210');
-    expect(normalizeText('   Qa    Auto   User  ')).toBe('Qa Auto User');
     expect(isValidNormalizedPhone('1234567')).toBe(false);
     expect(isValidNormalizedPhone('12345678')).toBe(true);
     expect(isValidNormalizedPhone('123456789012345')).toBe(true);
@@ -74,13 +103,14 @@ test.describe('UNIT test data factory', () => {
     expect(messyEmail('abc@qa.example')).not.toBe('abc@qa.example');
     expect(normalizePhone(formattedPhone('919876543210'))).toBe('919876543210');
     expect(formattedPhone('919876543210')).toMatch(/[^\d]/);
-    expect(normalizeText(messyText('Qa Auto User'))).toBe('Qa Auto User');
+    expect(withOuterSpace('Qaname')).toEqual({ leading: ' Qaname', trailing: 'Qaname ' });
   });
 
-  test('UT-DAT-007 Text of an exact length is generated correctly', () => {
+  test('UT-DAT-007 Text of an exact length is generated correctly, made of plain letters so every character counts once', () => {
     const f = new TestDataFactory(config, generateRunId('qa-auto'), 0);
     expect(f.textOfLength(1024)).toHaveLength(1024);
     expect(f.textOfLength(1025)).toHaveLength(1025);
+    expect(f.textOfLength(1024)).toMatch(/^[A-Za-z]+$/);
   });
 
   test('UT-DAT-008 User IDs of an exact length can be made for the 1–128 character boundary tests', () => {

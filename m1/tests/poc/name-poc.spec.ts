@@ -2,7 +2,7 @@
  * NAME proof of concept through the Aisle PII facade (first priority).
  *
  *   POC-001  save a fake NAME          -> 201, saved field details, no echo of the name
- *   POC-002  read a messy fake NAME    -> 200, cleaned-up value (trim + collapse spaces — observed)
+ *   POC-002  read a saved fake NAME    -> 200, exactly the saved name
  *   POC-003  database check            -> one record, name not readable (encryption format pending BQ-04)
  *
  * NAME is the field the Aisle caller can use today. POC-003 is BLOCKED by the `db` fixture until read-only DB
@@ -14,7 +14,6 @@ import {
   expectResponseDoesNotEcho,
   expectSecretEquals,
 } from '../../src/assertions/security.assertions';
-import { messyText } from '../../src/data/test-data-factory';
 import { seedField } from '../../src/fixtures/steps';
 import { expect, noteAssumption, onlyIfInScope, test } from '../../src/fixtures/test-fixtures';
 import { PII_FIELDS, readPiiDataSchema, writePiiDataSchema } from '../../src/models/pii.models';
@@ -40,12 +39,12 @@ test.describe('POC — NAME through the Aisle facade', { tag: ['@poc', '@phase1'
   );
 
   test(
-    'POC-002 Reading a saved messy fake name returns it cleaned up: trimmed, single spaces',
+    'POC-002 Reading a saved fake name returns exactly the name that was saved',
     { tag: ['@smoke'] },
     async ({ aisle, data, cleanup }) => {
       const userId = data.userId('poc2');
-      const clean = data.name();
-      await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: messyText(clean) });
+      const name = data.name();
+      await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: name });
 
       const res = await aisle.readPii({ user_id: userId, field_names: [PII_FIELDS.NAME] });
       const read = expectSuccess(res, 200, readPiiDataSchema);
@@ -54,7 +53,7 @@ test.describe('POC — NAME through the Aisle facade', { tag: ['@poc', '@phase1'
         user_id: userId,
         field: PII_FIELDS.NAME,
       });
-      expectSecretEquals(read.items[0]?.value, clean, 'cleaned-up NAME');
+      expectSecretEquals(read.items[0]?.value, name, 'saved NAME');
     },
   );
 
@@ -63,9 +62,8 @@ test.describe('POC — NAME through the Aisle facade', { tag: ['@poc', '@phase1'
     { tag: ['@smoke', '@db', '@security'] },
     async ({ db, aisle, data, cleanup }) => {
       const userId = data.userId('poc3');
-      const clean = data.name();
-      const submitted = messyText(clean);
-      const saved = await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: submitted });
+      const name = data.name();
+      const saved = await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: name });
 
       const rows = await db.findPiiRecords(saved.tenant_id, userId, PII_FIELDS.NAME);
       expect(rows, 'exactly one stored record for this user and field').toHaveLength(1);
@@ -80,8 +78,7 @@ test.describe('POC — NAME through the Aisle facade', { tag: ['@poc', '@phase1'
       }
       // Necessary, not sufficient: "not readable" does not prove encryption (format pending BQ-04).
       noteAssumption('BQ-04', 'encryption format not confirmed — only "not stored readable" is checked');
-      expectNotStoredAsPlaintext(row.encrypted_value, clean, 'NAME stored value (cleaned form)');
-      expectNotStoredAsPlaintext(row.encrypted_value, submitted.trim(), 'NAME stored value (typed form)');
+      expectNotStoredAsPlaintext(row.encrypted_value, name, 'NAME stored value');
     },
   );
 });

@@ -1,7 +1,9 @@
 /**
- * M2 PII First Name — vernac backend paths (V1 single profile, V2 lists, V3 conversations, V4 own name, V5 / VX7 hide,
- * VW1 app write, VX2 PII field cache, per-app check, flag / outage windows). Design:
- * m2-pii-firstname/scripts/m2fn-vernac-cases.data.ts (approved 2026-11-11).
+ * M2 PII First Name — vernac backend paths (V1 single profile, V2 lists, V3 conversations, V4 own name, VW1 app
+ * write, VX2 PII field cache, per-app check, flag / outage windows). Design:
+ * m2-pii-firstname/scripts/m2fn-vernac-cases.data.ts (approved 2026-11-11; R4 2026-11-27: the hide cases are NOT
+ * APPLICABLE, and since Postgres = PII after the 26-Nov revert every view is checked "through PII" — D’s PII name cache
+ * key is deleted before the view and must be filled again with the name afterwards).
  *
  * Team accounts only (the nine team numbers, testapp.koode.co); every change is restored in teardown (src/vn/fixtures).
  * Relations that already exist among the team users are used first (M2FNQ-34). Since 2026-11-12 (QA lead) the list
@@ -10,12 +12,13 @@
  */
 import { blockPrereq } from '../../../m2/src/prereq';
 import { record } from '../../src/first-name';
+import { INTERNALS } from '../../../m2/src/scenarios/helpers';
 import {
   byId,
+  expectThroughPii,
   firstNames,
-  initial,
   mainPair,
-  makeDivergent,
+  renameKnown,
   VN,
   vnName,
   vnNameOf,
@@ -24,8 +27,8 @@ import {
 } from '../../src/vn/define';
 import { expect, VN_BLOCK, type VnCtx } from '../../src/vn/fixtures';
 import { VN_APP_NAMES, type VnApp } from '../../src/vn/guard';
-import { vnConversationKey, vnPiiNameKey, vnProfileKey, vnRedis } from '../../src/vn/redis';
-import { createTeamLike, ensureMessageFrom, readChat } from '../../src/vn/setup';
+import { vnPiiNameKey, vnProfileKey, vnRedis } from '../../src/vn/redis';
+import { createTeamLike } from '../../src/vn/setup';
 import { usable, writable, type TeamUser } from '../../src/vn/team';
 
 const bodyName = (b: unknown): unknown => {
@@ -92,25 +95,25 @@ vnScenario('M2FN-VSET-001', async (vn) => {
 // ---- V1 ------------------------------------------------------------------------------------------------------------------
 vnScenario('M2FN-VPRF-001', async (vn) => {
   const { d, a } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
-  const name = await profileOf(vn, a, d);
-  expect(name, 'another member sees the PII form').toBe(div.pii);
-  expect(name === div.db, 'never the Postgres double-space form').toBe(false);
-  expect((await vn.dbName(d, div.db)).isValue, 'Postgres keeps the double-space form').toBe(true);
+  const name = await renameKnown(vn, d);
+  const shown = await expectThroughPii(vn, d, name, 'fetch_profile', () => profileOf(vn, a, d));
+  expect(shown, 'another member sees the new name').toBe(name);
+  expect((await vn.dbName(d, name)).isValue, 'Postgres holds the same name').toBe(true);
 });
 
 vnScenario('M2FN-VPRF-002', async (vn) => {
   const { d, a } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
+  const name = await renameKnown(vn, d);
   const admin = await vn.admin();
   const del = await vnRedis(vn.client, 'delete', admin, profileKeyOf(vn, d), vn.keyScope());
   expect(del.status, 'DELETE profile key').toBe(200);
   expect((await cacheName(vn, profileKeyOf(vn, d))).status, 'key gone').toBe(404);
-  expect(await profileOf(vn, a, d), 'cache miss read').toBe(div.pii);
+  const miss = await expectThroughPii(vn, d, name, 'cache miss read', () => profileOf(vn, a, d));
+  expect(miss, 'cache miss read').toBe(name);
   const cached = await cacheName(vn, profileKeyOf(vn, d));
   expect(cached.status, 'key refilled').toBe(200);
-  expect(cached.name, 'refilled cache holds the PII form').toBe(div.pii);
-  expect(await profileOf(vn, a, d), 'cache hit read').toBe(div.pii);
+  expect(cached.name, 'refilled cache holds the new name').toBe(name);
+  expect(await profileOf(vn, a, d), 'cache hit read').toBe(name);
 });
 
 vnScenario('M2FN-VPRF-003', async (vn) => {
@@ -188,32 +191,28 @@ async function firstListed(vn: VnCtx, needVerified = false): Promise<ListCase> {
 vnScenario('M2FN-VLST-001', async (vn) => {
   const lc = await firstListed(vn);
   await vn.setHide(lc.about, false);
-  const div = await makeDivergent(vn, lc.about);
-  const name = await listedName(vn, lc);
-  expect(name, `${lc.what} shows the PII form`).toBe(div.pii);
+  const name = await renameKnown(vn, lc.about);
+  const shown = await expectThroughPii(vn, lc.about, name, lc.what, () => listedName(vn, lc));
+  expect(shown, `${lc.what} shows the new name`).toBe(name);
 });
 
 vnScenario('M2FN-VLST-002', async (vn) => {
   const lc = await firstListed(vn);
   await vn.setHide(lc.about, false);
-  const div = await makeDivergent(vn, lc.about);
+  const name = await renameKnown(vn, lc.about);
   const key = profileKeyOf(vn, lc.about);
   expect(
     (await vnRedis(vn.client, 'delete', await vn.admin(), key, vn.keyScope())).status,
     'DELETE profile key',
   ).toBe(200);
-  expect(await listedName(vn, lc), 'the list reply shows the PII form').toBe(div.pii);
+  const shown = await expectThroughPii(vn, lc.about, name, `${lc.what} (cache miss)`, () =>
+    listedName(vn, lc),
+  );
+  expect(shown, 'the list reply shows the new name').toBe(name);
   const cached = await cacheName(vn, key);
-  expect(cached.status, 'list fill wrote the cache').toBe(200);
-  expect(cached.name, 'the list fill stores the Postgres double-space form (VX1)').toBe(div.db);
-});
-
-vnScenario('M2FN-VLST-004', async (vn) => {
-  const lc = await firstListed(vn, true);
-  const div = await makeDivergent(vn, lc.about);
-  await vn.setHide(lc.about, true);
-  expect((await vn.dbHide(lc.about)).hide, 'hide is on').toBe(true);
-  expect(await listedName(vn, lc), 'the list shows the initial of the PII name').toBe(initial(div.pii));
+  record(
+    `profile cache after the list fill: HTTP ${cached.status}${cached.status === 200 ? `, ${cached.name === name ? 'holds the name' : 'holds another value'}` : ''} (Postgres = PII, so it cannot show the source)`,
+  );
 });
 
 // ---- V3 ------------------------------------------------------------------------------------------------------------------
@@ -248,44 +247,22 @@ vnScenario('M2FN-VCHT-001', async (vn) => {
   const before = await chatName(vn, a, d);
   if (before === undefined)
     blockPrereq('M2FNQ-34', 'The existing conversation is not in the partner’s combined chat list');
-  const div = await makeDivergent(vn, d);
-  const after = await chatName(vn, a, d);
-  expect(after, 'the chat list shows the new PII form').toBe(div.pii);
-});
-
-vnScenario('M2FN-VCHT-002', async (vn) => {
-  const { d, a, conv } = conversationPair(vn, true);
-  const key = vnConversationKey(vn.cfg.redisEnv, conv.id);
-  const div = await makeDivergent(vn, d);
-  if ((await chatName(vn, a, d)) === undefined)
-    blockPrereq('M2FNQ-34', 'The existing conversation is not in the partner’s combined chat list');
-  const admin = await vn.admin();
-  const before = await vnRedis(vn.client, 'get', admin, key, vn.keyScope());
-  record(`conversation cache key before the toggle: HTTP ${before.status}`);
-  expect(before.status, 'conversation cache present after the list read').toBe(200);
-  expect((await vn.toggleHide(d)).status, 'toggle_hide_name').toBe(200);
-  expect(
-    (await vnRedis(vn.client, 'get', admin, key, vn.keyScope())).status,
-    'the toggle cleared the conversation cache',
-  ).toBe(404);
-  expect(await chatName(vn, a, d), 'the chat list shows the initial').toBe(initial(div.pii));
+  const name = await renameKnown(vn, d);
+  const after = await expectThroughPii(vn, d, name, 'combined_messages_list', () => chatName(vn, a, d));
+  expect(after, 'the chat list shows the new name').toBe(name);
 });
 
 // ---- V4 ------------------------------------------------------------------------------------------------------------------
 vnScenario('M2FN-VOWN-001', async (vn) => {
   const { d } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
-  const launch = await vn.asUser(d, VN.appLaunch);
+  const name = await renameKnown(vn, d);
+  const launch = await expectThroughPii(vn, d, name, 'app_launch', () => vn.asUser(d, VN.appLaunch));
   expect(launch.status).toBe(200);
-  expect((launch.json() as Record<string, unknown>).first_name, 'app_launch first_name').toBe(div.pii);
-  const own = await vn.asUser(d, VN.ownProfile);
+  expect((launch.json() as Record<string, unknown>).first_name, 'app_launch first_name').toBe(name);
+  const own = await expectThroughPii(vn, d, name, 'fetch_own_profile', () => vn.asUser(d, VN.ownProfile));
   expect(own.status).toBe(200);
-  expect(bodyName(own.json()), 'fetch_own_profile first_name').toBe(div.pii);
-  expect(
-    typeof (own.json() as Record<string, unknown>).hide_first_name,
-    'hide_first_name returned as a flag',
-  ).toBe('boolean');
-  expect((await vn.dbName(d, div.db)).isValue, 'Postgres keeps the double-space form').toBe(true);
+  expect(bodyName(own.json()), 'fetch_own_profile first_name').toBe(name);
+  expect((await vn.dbName(d, name)).isValue, 'Postgres holds the same name').toBe(true);
 });
 
 vnScenario('M2FN-VOWN-002', async (vn) => {
@@ -320,78 +297,17 @@ vnScenario('M2FN-VOWN-004', async (vn) => {
     }
   }
   if (!pick)
-    return blockPrereq(VN_BLOCK.state, 'Every approved team user already has a PII name (no fallback case)');
+    return blockPrereq(
+      VN_BLOCK.state,
+      'Every approved team user has a PII name — no member without one to test (M2FNQ-58)',
+    );
   const launch = await vn.asUser(pick.u, VN.appLaunch);
-  expect(launch.status).toBe(200);
-  const own = (launch.json() as Record<string, unknown>).first_name;
-  expect(typeof own, 'own name present').toBe('string');
-  expect((await vn.dbName(pick.u, String(own))).isValue, 'own name = Postgres value (fallback)').toBe(true);
-  expect(await profileOf(vn, pick.viewer, pick.u), 'others see the same Postgres value').toBe(own);
-});
-
-// ---- V5 / VX7 ---------------------------------------------------------------------------------------------------------------
-vnScenario('M2FN-VHID-001', async (vn) => {
-  const u =
-    vn.team.users.find((x) => usable(x) && !x.selfieVerified && x.state === 'approved' && writable(x)) ??
-    vn.team.users.find((x) => usable(x) && !x.selfieVerified && x.state === 'approved');
-  if (!u) return blockPrereq(VN_BLOCK.state, 'No approved team user without a verified selfie');
-  const before = (await vn.dbHide(u)).hide;
-  // Saved for the restore of the hide flag; the name is never changed here (users without a PII name are not renamed).
-  if (writable(u)) await vn.save(u);
-  else if (!vn.cfg.run) blockPrereq(VN_BLOCK.run, 'Runs only with M2FN_VN_RUN=true');
-  const res = await vn.asUser(u, VN.toggleHide, { body: {} });
-  expect(res.status).toBe(200);
-  expect((res.json() as Record<string, unknown>).status, 'status true').toBe(true);
-  const after = (await vn.dbHide(u)).hide;
-  if (after !== before && !writable(u)) {
-    // Not expected from code; put the flag back at once (the user is not in the restore registry).
-    await vn.asUser(u, VN.toggleHide, { body: {} });
-  }
-  expect(after, 'hide flag unchanged').toBe(before);
-  const info = await vn.asUser(u, VN.ownInfo);
-  expect((info.json() as Record<string, unknown>).hide_first_name, 'fetch_own_info hide flag unchanged').toBe(
-    before,
-  );
-});
-
-vnScenario('M2FN-VHID-002', async (vn) => {
-  const { d, a } = mainPair(vn, { dVerified: true });
-  const div = await makeDivergent(vn, d);
-  const t = await vn.toggleHide(d);
-  expect(t.status).toBe(200);
-  expect((t.json() as Record<string, unknown>).first_name, 'toggle reply: the initial').toBe(
-    initial(div.pii),
-  );
-  expect(await profileOf(vn, a, d), 'another member sees the initial').toBe(initial(div.pii));
-  const launch = await vn.asUser(d, VN.appLaunch);
-  expect((launch.json() as Record<string, unknown>).first_name, 'owner: full PII name').toBe(div.pii);
-  const info = (await vn.asUser(d, VN.ownInfo)).json() as Record<string, unknown>;
-  expect(info.first_name, 'fetch_own_info: full name').toBe(div.pii);
-  expect(info.hide_first_name, 'fetch_own_info: hide on').toBe(true);
-  const cached = await cacheName(vn, profileKeyOf(vn, d));
-  expect(cached.name, 'profile cache holds the initial').toBe(initial(div.pii));
-  const h = await vn.dbHide(d);
-  expect(h.hide, 'DB hide on').toBe(true);
-  expect(h.timeSet, 'DB hide update time set').toBe(true);
-});
-
-vnScenario('M2FN-VHID-003', async (vn) => {
-  // A full (active) conversation first: a message there needs no change of the conversation state.
-  const { d, a, conv } = conversationPair(vn, true, true);
-  await vn.save(d);
-  const name = await vn.cmsName(d);
-  await ensureMessageFrom(vn, d, a, conv);
-  await vn.setHide(d, true);
-  const { status, messages } = await readChat(vn, a, conv.id);
-  record(`chat_messages answered HTTP ${status} (route defined without an action, M2FNQ-54)`);
-  if (status !== 200) return blockPrereq('M2FNQ-54', `POST /v1/chat/chat_messages answered HTTP ${status}`);
-  const fromD = messages.filter((m) => m.sender_ref_id === d.ref);
-  if (!fromD.length) return blockPrereq(VN_BLOCK.state, `No message from ${d.label} in the conversation`);
-  const full = fromD.some((m) => m.sender_name === name);
-  const masked = fromD.some((m) => name !== undefined && m.sender_name === initial(name));
-  record(
-    `hidden sender ${d.label} (${d.app}): ${fromD.length} message(s); shown with the full PII name: ${full}; with the initial: ${masked} (possible defect M2FNQ-38)`,
-  );
+  expect(launch.status, 'app_launch: no server error').toBeLessThan(500);
+  expect(
+    (launch.json() as Record<string, unknown> | undefined)?.first_name ?? null,
+    'own name is null',
+  ).toBeNull();
+  expect((await profileOf(vn, pick.viewer, pick.u)) ?? null, 'others see a null name').toBeNull();
 });
 
 // ---- VW1 (app) -------------------------------------------------------------------------------------------------------------
@@ -442,10 +358,13 @@ for (const app of VN_APP_NAMES)
         `${app}: no approved team user with a PII name plus a second approved user (a rename would create a PII name, which cannot be undone)`,
       );
     await vn.setHide(d, false);
-    const div = await makeDivergent(vn, d);
-    expect(await profileOf(vn, a, d), `${app}: another member sees the PII form`).toBe(div.pii);
-    const launch = await vn.asUser(d, VN.appLaunch);
-    expect((launch.json() as Record<string, unknown>).first_name, `${app}: own name`).toBe(div.pii);
+    const name = await renameKnown(vn, d);
+    expect(
+      await expectThroughPii(vn, d, name, `${app} fetch_profile`, () => profileOf(vn, a, d)),
+      `${app}: another member sees the new name`,
+    ).toBe(name);
+    const launch = await expectThroughPii(vn, d, name, `${app} app_launch`, () => vn.asUser(d, VN.appLaunch));
+    expect((launch.json() as Record<string, unknown>).first_name, `${app}: own name`).toBe(name);
   });
 
 // ---- Flag / outage windows (Dev windows only, M2FNQ-47) -------------------------------------------------------------------
@@ -453,11 +372,12 @@ vnScenario('M2FN-VFLG-001', async (vn) => {
   const w = vn.cfg.flagWindow;
   if (!w || w.mode !== 'read_off')
     return blockPrereq('M2FNQ-47', 'No read-off window (M2FN_VN_FLAG_WINDOW=<App>:read_off)');
-  const d = vn.team.users.find((u) => u.app === w.app && writable(u));
-  const a = d && vn.team.users.find((u) => u.app === w.app && u !== d && usable(u));
-  if (!d || !a) return blockPrereq(VN_BLOCK.state, `${w.app}: no writable team user and viewer`);
-  const div = await makeDivergent(vn, d);
-  expect(await profileOf(vn, a, d), 'Postgres form with the read flag off').toBe(div.db);
+  // Since the 26-Nov revert a CMS rename writes Postgres and PII alike, so only a rename made while the WRITE flag was
+  // off (VFLG-002) leaves a member whose Postgres name differs from PII. That needs both windows in a row (M2FNQ-47).
+  return blockPrereq(
+    'M2FNQ-47',
+    'Needs Dev’s write-flag-off window first (a CMS rename then changes Postgres only), then the read-flag-off window',
+  );
 });
 
 vnScenario('M2FN-VFLG-002', async (vn) => {
@@ -481,11 +401,16 @@ vnScenario('M2FN-VERR-001', async (vn) => {
   const d = vn.team.users.find((u) => u.app === app && writable(u));
   if (!d) return blockPrereq(VN_BLOCK.state, `${app}: no writable team user`);
   const o = await vn.save(d);
+  // No Postgres fallback since bbc3e753c: a read during the outage answers an error or a null name.
   const launch = await vn.asUser(d, VN.appLaunch);
-  expect(
-    (await vn.dbName(d, String((launch.json() as Record<string, unknown>).first_name))).isValue,
-    'read falls back to Postgres',
-  ).toBe(true);
+  const shown = (launch.json() as Record<string, unknown> | undefined)?.first_name;
+  record(
+    `app_launch during the outage: HTTP ${launch.status}, first_name ${shown == null ? 'null' : 'present'}`,
+  );
+  expect.soft(INTERNALS.test(launch.rawText()), 'no stack trace or file path').toBe(false);
+  expect
+    .soft(launch.status >= 400 || shown == null, 'no Postgres fallback: an error or a null name')
+    .toBe(true);
   const res = await vn.rename(d, vnName(vn, 'Qa'));
   expect(res.status, 'rename during the outage').toBe(503);
   expect((await vn.dbName(d, o.firstName)).isValue, 'Postgres unchanged').toBe(true);

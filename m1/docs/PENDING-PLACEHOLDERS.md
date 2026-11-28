@@ -17,7 +17,7 @@ environment), then run `npm run check-env`.
 1. [ ] Temporary-phone access confirmed for the Aisle caller (BQ-02)
 2. [ ] Approved test phone numbers in AISLE_TEST_PHONES (provided 2026-10-01; keep them in .env) — section 1
 3. [ ] Read-only DB access and the PII table/column layout (BQ-04) — sections 1–2 (19 DB placeholders)
-4. [ ] Answers to the open questions behind 31 blockable tests — sections 3–4
+4. [ ] Answers to the open questions behind 30 blockable tests — sections 3–4
 
 ## 1. Settings (`.env.example`)
 
@@ -83,7 +83,7 @@ Blocked only if staging still denies access (403) or the setting is missing — 
 | AISLE-FT-003 | BQ-47 | runtime | `m1/tests/free-text/free-text-keys.spec.ts:67` |
 | AISLE-RD-009 | BQ-38 | runtime | `m1/tests/pii/read-pii.spec.ts:155` |
 | AISLE-SEC-005 | BQ-29 | runtime | `m1/tests/security/response-security.spec.ts:65` |
-| AISLE-SR-013 | BQ-40 | runtime | `m1/tests/pii/search-pii.spec.ts:322` |
+| AISLE-SR-013 | BQ-40 | runtime | `m1/tests/pii/search-pii.spec.ts:325` |
 | AISLE-TR-001 | BQ-02 | runtime | `m1/tests/transient/transient-phone.spec.ts:69` |
 | AISLE-TR-002 | BQ-02 | runtime | `m1/tests/transient/transient-phone.spec.ts:90` |
 | AISLE-TR-003 | BQ-02 | runtime | `m1/tests/transient/transient-phone.spec.ts:110` |
@@ -91,10 +91,9 @@ Blocked only if staging still denies access (403) or the setting is missing — 
 | AISLE-TR-006 | BQ-02, BQ-28 | runtime | `m1/tests/transient/transient-phone.spec.ts:188` |
 | AISLE-TR-008 | BQ-02 | runtime | `m1/tests/transient/transient-phone.spec.ts:248` |
 | AISLE-TR-009 | BQ-02 | runtime | `m1/tests/transient/transient-phone.spec.ts:286` |
-| AISLE-WR-012 | BQ-34 | runtime | `m1/tests/pii/write-pii.spec.ts:249` |
-| AISLE-WR-013 | BQ-35 | runtime | `m1/tests/pii/write-pii.spec.ts:288` |
-| AISLE-WR-020 | BQ-29 | runtime | `m1/tests/pii/write-pii.spec.ts:441` |
-| POC-003 | BQ-04 | runtime | `m1/tests/poc/name-poc.spec.ts:61` |
+| AISLE-WR-012 | BQ-34 | runtime | `m1/tests/pii/write-pii.spec.ts:254` |
+| AISLE-WR-020 | BQ-29 | runtime | `m1/tests/pii/write-pii.spec.ts:429` |
+| POC-003 | BQ-04 | runtime | `m1/tests/poc/name-poc.spec.ts:60` |
 
 ## 4. Open questions
 
@@ -108,7 +107,6 @@ Blocked only if staging still denies access (403) or the setting is missing — 
 | BQ-42 | Open | Bulk read: missing fields are skipped when a user has some of the requested fields (200), but a user with none of them fails the whole request (404… |
 | BQ-44 | Open | Which layer turns field names into capitals: the PII service or the facade? “name” and “Email” are accepted and saved as NAME and EMAIL. |
 | BQ-29 | Open | (Q19) Which internal PII-service details must never reach the QA-facing response? Are `tenant_id` and `key_version` in success responses intended? |
-| BQ-35 | Open | Names containing SQL-like or folder-path-like text (e.g. `'); DROP TABLE`, `../../`) are refused by the edge firewall in front of the facade (403 w… |
 | BQ-43 | Open | Does the PII service limit how many requests one caller may send (HTTP 429)? If so, what is the limit for the QA caller? |
 | BQ-04 | Open | (Q20–Q23) Which DB/table stores the PII? Which columns hold tenant, user, field and stored value (and key version)? What is the encryption / storag… |
 | BQ-30 | Open | (Q24) What DB validation is officially expected from QA (existence, association, protected storage, replacement, audit)? What is recorded in the au… |

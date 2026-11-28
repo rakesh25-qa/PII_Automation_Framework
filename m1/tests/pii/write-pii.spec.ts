@@ -12,6 +12,8 @@ import {
   expectValidationError,
 } from '../../src/assertions/response.assertions';
 import { expectResponseDoesNotEcho, expectSecretEquals } from '../../src/assertions/security.assertions';
+import type { AislePiiClient } from '../../src/clients/aisle-pii-client';
+import type { CleanupRegistry } from '../../../core/utils/cleanup';
 import { messyEmail } from '../../src/data/test-data-factory';
 import { BLOCKERS, expectNotPersisted, readValue, seedField } from '../../src/fixtures/steps';
 import {
@@ -130,7 +132,10 @@ test.describe('Aisle facade — save PII', () => {
     data,
     cleanup,
   }) => {
-    noteObserved('2026-09-29', 'limits user ID 128 and value 1,024 characters');
+    noteObserved(
+      '2026-11-26',
+      'user ID 128 characters (2026-09-29); a NAME of 1,024 plain English letters → 201 and read back with length 1,024',
+    );
     const userId = data.userIdOfLength(LIMITS.userId.max);
     const longName = data.textOfLength(LIMITS.value.max);
     expect(userId).toHaveLength(LIMITS.userId.max);
@@ -291,23 +296,16 @@ test.describe('Aisle facade — save PII', () => {
     cleanup,
   }) => {
     noteObserved(
-      '2026-10-01',
-      'script-, NoSQL-, SQL- and path-like user IDs and script/NoSQL-like names round-trip unchanged',
+      '2026-11-27',
+      'script-, NoSQL-, SQL- and path-like NAMEs and user IDs → 201 and read back unchanged (probe P-1, e.g. requestIds a63f1245-b4b3-47b1-812c-53cc7a2e82e9, 3b941527-05e9-4de5-8fe9-9be326164f17)',
     );
-    noteAssumption(
-      'BQ-35',
-      'names with SQL-like or path-like text cannot be tested: the edge firewall in front of the facade refuses them (403) before they reach the PII service',
-    );
-    for (const value of ['QA <script>alert(1)</script>', 'QA {"$ne":null}']) {
-      const userId = data.userId('wr13');
-      const res = await aisle.writePii({ user_id: userId, field: PII_FIELDS.NAME, value });
-      cleanup.leaveBehind('PII NAME', userId);
-      expectSuccess(res, 201, writePiiDataSchema);
-      expectSecretEquals(
-        await readValue(aisle, { userId, field: PII_FIELDS.NAME }),
-        value,
-        'attack-looking NAME',
-      );
+    for (const value of [
+      'QA <script>alert(1)</script>',
+      'QA {"$ne":null}',
+      "QA '); DROP TABLE",
+      'QA ../../',
+    ]) {
+      await expectNameSavedExactly(aisle, cleanup, data.userId('wr13'), value, 'attack-looking NAME');
     }
     for (const suffix of ["' OR '1'='1", '<script>x</script>', '{"$ne":null}', '/../../x']) {
       const userId = `${data.userId('wr13u')}${suffix}`;
@@ -324,46 +322,36 @@ test.describe('Aisle facade — save PII', () => {
     }
   });
 
-  test('AISLE-WR-014 Names with accents, Chinese characters, emoji and right-to-left script are stored and read back exactly', async ({
+  test('AISLE-WR-014 Fake names with accented letters or in Devanagari (Hindi script) are accepted (201) and read back exactly', async ({
     aisle,
     data,
     cleanup,
   }) => {
-    noteObserved('2026-10-01', 'accents, CJK, emoji and Arabic names round-trip unchanged');
-    const names = ['QA Ünïcödé Ågård', 'QA 测试用户', 'QA Emoji 😀🎉', 'QA مستخدم تجريبي', 'QA Zoë Ørsted'];
-    for (const value of names) {
-      const userId = data.userId('wr14');
-      expectSuccess(
-        await aisle.writePii({ user_id: userId, field: PII_FIELDS.NAME, value }),
-        201,
-        writePiiDataSchema,
-      );
-      cleanup.leaveBehind('PII NAME', userId);
-      expectSecretEquals(await readValue(aisle, { userId, field: PII_FIELDS.NAME }), value, 'unicode NAME');
+    noteObserved(
+      '2026-11-27',
+      'José, Zoë, Müller, Ørsted, Ågård, राहुल → 201 and read back unchanged (probe P-1, e.g. requestId 63a4d038-278f-4683-af88-def0c82c0e5a)',
+    );
+    for (const value of ['José', 'Zoë', 'Müller', 'Ørsted', 'Ågård', 'राहुल']) {
+      await expectNameSavedExactly(aisle, cleanup, data.userId('wr14'), value, 'accented / Devanagari NAME');
     }
   });
 
-  test('AISLE-WR-015 A name of exactly 1,024 Chinese characters or 1,024 emoji is accepted: the limit counts characters, not bytes', async ({
+  test('AISLE-WR-015 A fake name of exactly 1,024 Chinese characters is accepted (201) and read back whole: the limit counts characters, not bytes', async ({
     aisle,
     data,
     cleanup,
   }) => {
-    noteObserved('2026-10-01', '1,024 CJK characters (3,072 bytes) and 1,024 emoji (4,096 bytes) → 201');
-    for (const ch of ['测', '😀']) {
-      const userId = data.userId('wr15');
-      const value = ch.repeat(LIMITS.value.max);
-      expectSuccess(
-        await aisle.writePii({ user_id: userId, field: PII_FIELDS.NAME, value }),
-        201,
-        writePiiDataSchema,
-      );
-      cleanup.leaveBehind('PII NAME', userId);
-      expectSecretEquals(
-        await readValue(aisle, { userId, field: PII_FIELDS.NAME }),
-        value,
-        '1,024-character NAME',
-      );
-    }
+    noteObserved(
+      '2026-11-27',
+      '1,024 "测" (3,072 bytes) → 201 and read back whole (probe P-1, requestId e229e20d-6a78-4e8e-ae6a-6bcbfb820521)',
+    );
+    await expectNameSavedExactly(
+      aisle,
+      cleanup,
+      data.userId('wr15'),
+      '测'.repeat(LIMITS.value.max),
+      '1,024-character NAME',
+    );
   });
 
   test('AISLE-WR-016 A name of 1,025 Chinese characters or 1,025 emoji is rejected (422) and nothing is saved', async ({
@@ -614,11 +602,11 @@ test.describe('Aisle facade — save PII', () => {
     cleanup,
   }) => {
     noteObserved('2026-10-01', 'first EMAIL for a user who has a NAME → 201');
-    const userId = data.userId('wr28');
+    const userId = data.userId('wr27');
     const name = data.name();
     await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: name });
 
-    const res = await aisle.writePii({ user_id: userId, field: PII_FIELDS.EMAIL, value: data.email('wr28') });
+    const res = await aisle.writePii({ user_id: userId, field: PII_FIELDS.EMAIL, value: data.email('wr27') });
     blockIfAccessDenied(res, BLOCKERS.email.id, BLOCKERS.email.reason);
     cleanup.leaveBehind('PII EMAIL', userId);
     expectSuccess(res, 201, writePiiDataSchema);
@@ -715,7 +703,198 @@ test.describe('Aisle facade — save PII', () => {
         'parallel-saved NAME',
       );
   });
+
+  test(
+    'AISLE-WR-030 A fake name with a space between two words is accepted (201) and read back exactly',
+    { tag: ['@smoke'] },
+    async ({ aisle, data, cleanup }) => {
+      noteObserved(
+        '2026-11-27',
+        'NAME "<letters> Qaword" → 201 and read back unchanged (probe P-1, requestId 6e034e7d-3bcd-434d-b2e9-e239dd06e6f9)',
+      );
+      await expectNameSavedExactly(
+        aisle,
+        cleanup,
+        data.userId('wr30'),
+        `${data.name()} Qaword`,
+        'two-word NAME',
+      );
+    },
+  );
+
+  test('AISLE-WR-031 A fake name with a hyphen (as in “Anne-Marie”) is accepted (201) and read back exactly', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'NAME "<letters>-Qaword" → 201 and read back unchanged (probe P-1, requestId b4d08b5b-c0ea-419d-92e7-bf3256327443)',
+    );
+    await expectNameSavedExactly(
+      aisle,
+      cleanup,
+      data.userId('wr31'),
+      `${data.name()}-Qaword`,
+      'hyphenated NAME',
+    );
+  });
+
+  test("AISLE-WR-032 A fake name with an apostrophe, straight (') or curly (’), as in “O’Brien”, is accepted (201) and read back exactly as typed", async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      "NAME with ' and with ’ → 201, each read back with its own apostrophe (probe P-1, requestIds 6b54cdc5-1057-4e68-99d0-dad131029064, 31d587b4-9fb1-4e4c-a213-30bc81092cf0)",
+    );
+    for (const mark of ["'", '’']) {
+      await expectNameSavedExactly(
+        aisle,
+        cleanup,
+        data.userId('wr32'),
+        `${data.name()}${mark}Qaword`,
+        'NAME with an apostrophe',
+      );
+    }
+  });
+
+  test('AISLE-WR-033 A fake name containing numbers is accepted (201) and read back exactly: a digit at the end, only digits, or Hindi digits', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'NAME "<letters>1", "12345", "<letters>१२३" → 201 and read back unchanged (probe P-1, e.g. requestId 47946453-19ad-46ce-9cf4-5e8c687c7ef5)',
+    );
+    for (const value of [`${data.name()}1`, '12345', `${data.name()}१२३`]) {
+      await expectNameSavedExactly(aisle, cleanup, data.userId('wr33'), value, 'NAME with numbers');
+    }
+  });
+
+  test('AISLE-WR-034 A fake name with a special character (@ . _ !) is accepted (201) and read back exactly', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'NAME with @ . _ ! → 201 and read back unchanged (probe P-1, e.g. requestId cfe65257-060c-410d-8648-1aec2353097f)',
+    );
+    for (const ch of ['@', '.', '_', '!']) {
+      await expectNameSavedExactly(
+        aisle,
+        cleanup,
+        data.userId('wr34'),
+        `${data.name()}${ch}Qaword`,
+        'NAME with a special character',
+      );
+    }
+  });
+
+  test('AISLE-WR-035 A fake name with emoji is accepted (201) and read back exactly: one emoji after the letters, and 1,024 emoji', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'NAME "<letters>😀" and 1,024 "😀" (4,096 bytes) → 201 and read back whole (probe P-1, requestIds 6f65d05f-1ba2-4bd7-a337-b74a48f51c6f, f80f70dd-eb42-4d2e-977e-c6ce83b46eae)',
+    );
+    for (const value of [`${data.name()}😀`, '😀'.repeat(LIMITS.value.max)]) {
+      await expectNameSavedExactly(aisle, cleanup, data.userId('wr35'), value, 'NAME with emoji');
+    }
+  });
+
+  test('AISLE-WR-036 Replacing a saved fake name with a two-word name, then with a name ending in a digit, is accepted (200) and the read returns the newest name', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'replace with "<letters> Qaword" → 200, then with "<letters>1" → 200; read returns the last one (probe P-1, requestIds 14a659e2-a702-4308-a5a7-98c84cf80b08, 9245f1be-b5f9-4f4d-ae9a-63faf7dd1511)',
+    );
+    const userId = data.userId('wr36');
+    await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: data.name() });
+
+    const newest = `${data.name()}1`;
+    for (const next of [`${data.name()} Qaword`, newest]) {
+      const res = await aisle.writePii({ user_id: userId, field: PII_FIELDS.NAME, value: next });
+      expectSuccess(res, 200, writePiiDataSchema);
+    }
+    expectSecretEquals(
+      await readValue(aisle, { userId, field: PII_FIELDS.NAME }),
+      newest,
+      'NAME after the last replacement',
+    );
+  });
+
+  test('AISLE-WR-037 The shortest fake names, one and two letters (“A”, “Ab”), are accepted (201) and read back exactly', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved('2026-11-27', 'NAME "A" and "Ab" → 201 and read back unchanged');
+    for (const value of ['A', 'Ab']) {
+      const userId = data.userId('wr37');
+      expectSuccess(
+        await aisle.writePii({ user_id: userId, field: PII_FIELDS.NAME, value }),
+        201,
+        writePiiDataSchema,
+      );
+      cleanup.leaveBehind('PII NAME', userId);
+      expectSecretEquals(await readValue(aisle, { userId, field: PII_FIELDS.NAME }), value, 'short NAME');
+    }
+  });
+
+  test('AISLE-WR-038 Fake names in South Indian scripts (Kannada, Telugu, Tamil, Malayalam) are accepted (201) and read back exactly', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'Kannada, Telugu, Tamil and Malayalam names → 201 and read back unchanged (probe P-1, e.g. requestId 2875ef2b-a9f5-434a-a1db-011bc60a725c)',
+    );
+    for (const value of ['ರಾಹುಲ್', 'రాహుల్', 'ராகுல்', 'രാഹുൽ']) {
+      await expectNameSavedExactly(aisle, cleanup, data.userId('wr38'), value, 'South Indian script NAME');
+    }
+  });
+
+  test('AISLE-WR-039 Fake names in Chinese characters or Arabic letters (written right to left) are accepted (201) and read back exactly', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      '"测试用户" and "مستخدم" → 201 and read back unchanged (probe P-1, requestIds a6b14930-ff80-4e8e-b005-d7ee5802e7fb, 14255e5d-b9d9-4642-bbe5-7762b5b2a5e3)',
+    );
+    for (const value of ['测试用户', 'مستخدم']) {
+      await expectNameSavedExactly(aisle, cleanup, data.userId('wr39'), value, 'Chinese / Arabic NAME');
+    }
+  });
 });
+
+/**
+ * Save a NAME for a brand-new fake user: 201 with the agreed reply fields, recorded as left behind (there is no
+ * delete API), and the read returns exactly the text that was sent. Messages never contain the value.
+ */
+async function expectNameSavedExactly(
+  aisle: AislePiiClient,
+  cleanup: CleanupRegistry,
+  userId: string,
+  value: string,
+  what: string,
+): Promise<void> {
+  const res = await aisle.writePii({ user_id: userId, field: PII_FIELDS.NAME, value });
+  cleanup.leaveBehind('PII NAME', userId);
+  expectSuccess(res, 201, writePiiDataSchema);
+  expectSecretEquals(await readValue(aisle, { userId, field: PII_FIELDS.NAME }), value, what);
+}
 
 /** A fake email of exactly `length` characters: the domain part is padded (still under the test domain). */
 /**

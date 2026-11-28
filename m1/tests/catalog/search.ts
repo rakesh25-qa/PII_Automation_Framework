@@ -155,17 +155,18 @@ export const SEARCH_CASES: TestCaseCatalog = {
     preconditions: SEARCH_ACCESS,
   },
   'AISLE-SR-009': {
-    what: 'Saves an email-looking text as a fake user’s NAME (not EMAIL), then runs an EMAIL search for that text.',
-    why: 'An EMAIL search must only look at emails; mixing fields could expose the wrong data.',
+    what: 'Saves a fake email-looking text as a new fake user’s NAME (not as EMAIL), then runs an EMAIL search for exactly that text.',
+    why: 'An EMAIL search must only look at emails. If it also looked at names, a lookup could expose the wrong field of a user.',
     steps: [
-      'Save an email-looking text as NAME',
-      'Search the EMAIL field for it',
-      'Check the fake user is not found',
+      'Save a fake email-looking text as the NAME of a new fake user',
+      'Search the EMAIL field for the same text',
+      'Check that the fake user is not found',
     ],
-    expected: '200 OK without the fake user. Seen on 2026-10-01.',
+    expected:
+      'The save is 201 Created (NAME accepts any text). The EMAIL search is 200 OK and the fake user is not in the matches. Seen on staging on 2026-11-27 (probe P-1) and earlier from 2026-10-01.',
     request:
-      'POST /api/v1/pii-test {"field":"NAME","value":"<fake email text>"} · POST /api/v1/pii-test/EMAIL/search {"value":"<same text>",…}',
-    validation: ['Status 200', 'The fake user is not in the matches'],
+      'POST /api/v1/pii-test {"field":"NAME","value":"<fake email text>"} · POST /api/v1/pii-test/EMAIL/search {"value":"<same text>","limit":10,"include_values":false}',
+    validation: ['The NAME save succeeds', 'EMAIL search status 200', 'The fake user is not in the matches'],
     type: 'Negative',
     priority: 'High',
     preconditions: SEARCH_ACCESS,
@@ -243,21 +244,22 @@ export const SEARCH_CASES: TestCaseCatalog = {
     preconditions: SEARCH_ACCESS,
   },
   'AISLE-SR-015': {
-    what: 'Saves a fake name for a new fake user and searches the NAME field with exactly that name. Then sends a fake search with a never-saved value to the NAME, PHONE and a made-up field.',
+    what: 'Saves a fake name for a new fake user and searches the NAME field with exactly that name, and with a never-saved fake name. Then sends a never-saved fake email to the PHONE search and to a made-up field.',
     why: 'NAME, EMAIL and PHONE are all searchable by design, exact value only. Apps that look people up by name rely on an exact name finding the person, while other fields must still refuse values that do not fit.',
     steps: [
       'Save a fake name for a new fake user',
       'Search the NAME field with exactly that name',
-      'Search NAME and PHONE with a never-saved fake email',
+      'Search NAME with a never-saved fake name',
+      'Search PHONE with a never-saved fake email',
       'Search a made-up field',
     ],
     expected:
-      'Exact name: 200 OK with field NAME, and the fake user is in the results. Never-saved value on NAME: 200 OK with no matches. PHONE: 400 VALIDATION_ERROR (the value is not a phone) with no data. Made-up field: 403 AUTHORIZATION_DENIED (refused: field not allowed) with no data. NAME search is supported by design (Dev / user decision, 2026-11-19).',
+      'Exact name: 200 OK with field NAME, and the fake user is in the results. Never-saved fake name on NAME: 200 OK with no matches. PHONE: 400 VALIDATION_ERROR (the value is not a phone) with no data. Made-up field: 403 AUTHORIZATION_DENIED (refused: field not allowed) with no data. NAME search is supported by design (Dev / user decision, 2026-11-19).',
     request:
-      'POST /api/v1/pii-test (fake name) · POST /api/v1/pii-test/NAME/search {"value":"<that fake name>","limit":10,"include_values":false} · /NAME/search and /PHONE/search {"value":"<fake email>",…} · /QA_AUTOMATION_UNKNOWN_FIELD/search',
+      'POST /api/v1/pii-test (fake name) · POST /api/v1/pii-test/NAME/search {"value":"<that fake name>","limit":10,"include_values":false} · /NAME/search {"value":"<never-saved fake name>",…} · /PHONE/search {"value":"<fake email>",…} · /QA_AUTOMATION_UNKNOWN_FIELD/search',
     validation: [
       'Exact NAME → 200, field NAME, the fake user is found',
-      'Never-saved value on NAME → 200, no matches',
+      'Never-saved fake name on NAME → 200, no matches',
       'PHONE → 400 VALIDATION_ERROR, no data',
       'Made-up field → 403, no data',
     ],
@@ -279,5 +281,25 @@ export const SEARCH_CASES: TestCaseCatalog = {
     type: 'Positive',
     priority: 'Medium',
     preconditions: SEARCH_ACCESS,
+  },
+  'AISLE-SR-017': {
+    what: 'Saves three fake names for three new fake users: one with a space between two words, one ending in a digit and one ending in “@”. Searches the NAME field with each exact name, then with a never-saved fake email.',
+    why: 'Real names contain spaces, and people paste digits or symbols. A name search must find the right person by the exact text, and must never return someone for a value nobody saved.',
+    steps: [
+      'Save the three fake names, each for a new fake user',
+      'Search NAME with each exact name',
+      'Search NAME with a never-saved fake email',
+      'Check each reply',
+    ],
+    expected:
+      'Each save is 201 Created. Each exact search is 200 OK with count 1 and returns exactly the fake user who has that name. The never-saved fake email is 200 OK with count 0 (no matches). Seen on staging on 2026-11-27 (probe P-1).',
+    request:
+      'POST /api/v1/pii-test {"field":"NAME","value":"Qa<letters> Qaword"} (and "Qa<letters>1", "Qa<letters>@") · POST /api/v1/pii-test/NAME/search {"value":"<that exact name>","limit":10,"include_values":false} · {"value":"<never-saved fake email>"}',
+    validation: [
+      'Each exact NAME search → 200, count 1, the right fake user',
+      'Never-saved fake email → 200, count 0',
+    ],
+    type: 'Positive',
+    priority: 'Medium',
   },
 };

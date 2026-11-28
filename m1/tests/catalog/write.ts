@@ -14,7 +14,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       '201 Created (a new value was saved). The reply shows the same user ID, field NAME and a key version (the number of the encryption key used) of 1 or more. The name itself is not repeated in the reply.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User <letters>"}`,
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>"}`,
     validation: [
       'Status is 201',
       'Reply data has the same user ID and field NAME',
@@ -35,7 +35,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       'The first read returns name A. The second save returns 200 OK (an existing value was replaced). The second read and the bulk read both return name B, never name A.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User A"} · ${READ} {"user_id":"<same user>","field_names":["NAME"]} · ${SAVE} {… "value":"QA Automation User B"} · ${READ} (again) · POST /api/v1/pii-test/batch/read {"user_ids":["<same user>"],"fields":["NAME"]}`,
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters A>"} · ${READ} {"user_id":"<same user>","field_names":["NAME"]} · ${SAVE} {… "value":"Qa<letters B>"} · ${READ} (again) · POST /api/v1/pii-test/batch/read {"user_ids":["<same user>"],"fields":["NAME"]}`,
     validation: [
       'First read returns name A',
       'Replace returns 200',
@@ -56,7 +56,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       'Each broken request gets 422 (refused: the request format is invalid) with a list naming the wrong part (“must be text”). Reading afterwards still returns the original fake name. (Requests that leave a part out are not tested: the facade rebuilds the body, so that result cannot be attributed to the PII service.)',
-    request: `${SAVE} {"user_id":"<fake user>","field":"NAME","value":12345} · {"user_id":12345,"field":"NAME","value":"QA Automation User"}`,
+    request: `${SAVE} {"user_id":"<fake user>","field":"NAME","value":12345} · {"user_id":12345,"field":"NAME","value":"Qa<letters>"}`,
     validation: [
       'Number as value → 422 naming value',
       'Number as user ID → 422 naming user_id',
@@ -81,18 +81,18 @@ export const WRITE_CASES: TestCaseCatalog = {
     priority: 'Medium',
   },
   'AISLE-WR-005': {
-    what: 'Saves a fake name of exactly 1,024 characters for a fake user ID of exactly 128 characters, then reads it back.',
+    what: 'Saves a fake name of exactly 1,024 plain English letters for a fake user ID of exactly 128 characters, then reads it back.',
     why: 'Real users can have long names. The service must accept everything up to the allowed maximum.',
     steps: [
-      'Make a 128-character fake user ID and a 1,024-character fake name',
+      'Make a 128-character fake user ID and a 1,024-letter fake name',
       'Save the name',
       'Read it back',
     ],
     expected:
-      '201 Created (a new value was saved). Reading returns the full 1,024-character name unchanged. Limit observed from the service’s own validation message (2026-09-29).',
-    request: `${SAVE} {"user_id":"<128-character fake user>","field":"NAME","value":"<1,024-character fake name>"} · ${READ} {"user_id":"<same user>","field_names":["NAME"]}`,
+      '201 Created (a new value was saved). Reading returns the full 1,024-letter name unchanged. Seen on staging: user ID limit on 2026-09-29; 1,024 letters → 201 and 1,025 → 422 on 2026-11-26.',
+    request: `${SAVE} {"user_id":"<128-character fake user>","field":"NAME","value":"<1,024 fake letters>"} · ${READ} {"user_id":"<same user>","field_names":["NAME"]}`,
     validation: [
-      'The generated user ID is exactly 128 characters and the name exactly 1,024',
+      'The generated user ID is exactly 128 characters and the name exactly 1,024 letters',
       'Save status is 201',
       'Reading returns the full name unchanged',
     ],
@@ -110,7 +110,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       'Both saves get 422 (refused: the request format is invalid), naming the user ID and the value as too long. The first user’s name is unchanged. Limit observed from the service’s own validation message (2026-09-29).',
-    request: `${SAVE} {"user_id":"<129-character fake user>","field":"NAME","value":"QA Automation User"} · ${SAVE} {"user_id":"<fake user>","field":"NAME","value":"<1,025-character fake name>"}`,
+    request: `${SAVE} {"user_id":"<129-character fake user>","field":"NAME","value":"Qa<letters>"} · ${SAVE} {"user_id":"<fake user>","field":"NAME","value":"<1,025-character fake name>"}`,
     validation: [
       '129-character user ID → 422 naming user_id',
       '1,025-character name → 422 naming value',
@@ -125,7 +125,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     steps: ['Send a save with a made-up field name and a fake value', 'Check the reply'],
     expected:
       '403 Forbidden (refused: access denied) with the error code AUTHORIZATION_DENIED, as seen on staging (2026-09-29).',
-    request: `${SAVE} {"user_id":"<fake user>","field":"QA_AUTOMATION_UNKNOWN_FIELD","value":"QA Automation User"}`,
+    request: `${SAVE} {"user_id":"<fake user>","field":"QA_AUTOMATION_UNKNOWN_FIELD","value":"Qa<letters>"}`,
     validation: ['Status is 403', 'Error code is AUTHORIZATION_DENIED', 'Reply data is empty'],
     type: 'Negative',
     priority: 'Medium',
@@ -210,43 +210,52 @@ export const WRITE_CASES: TestCaseCatalog = {
     priority: 'High',
   },
   'AISLE-WR-013': {
-    what: 'Saves fake names that look like attacks (a <script> tag, a database query trick) and fake user IDs that contain SQL, script, database-query and folder-path tricks, then reads each one back.',
-    why: 'If such text were run as code instead of stored as text, an attacker could steal or destroy data (an “injection” attack).',
+    what: 'Saves four fake names that look like attacks, each for a new fake user: a <script> tag (code a web page would run), a database-query trick, an SQL command trick (SQL is the language databases use) and a folder-path trick (“../../”). Then saves a normal fake name under four fake user IDs that contain the same kinds of tricks. Reads every value back.',
+    why: 'If such text were run as code instead of handled as plain data, an attacker could steal or destroy data (an “injection” attack). Names may hold any text, so the service must store tricky text safely and give it back unchanged.',
     steps: [
-      'Save each attack-looking name for a new fake user and read it back',
-      'Save a fake name under each attack-looking user ID and read it back',
-      'Compare what was read with what was sent',
+      'Save each attack-looking fake name for a new fake user',
+      'Read each name back and compare it with what was sent',
+      'Save a normal fake name under each attack-looking fake user ID',
+      'Read each of those back',
     ],
     expected:
-      'Every save is 201 Created and every read returns exactly what was sent; the user IDs are stored exactly as sent. Seen on 2026-10-01. Names containing SQL-like or folder-path-like text cannot be tested: the edge firewall (a filter in front of the facade) refuses them with 403 before they reach the PII service (question BQ-35).',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA <script>alert(1)</script>"} · {"user_id":"<fake user>' OR '1'='1",…}`,
+      'Every save is 201 Created (a new value was saved). Every read is 200 OK and returns exactly the text that was sent; the reply to each user-ID save shows that user ID unchanged. Nothing is run as code and there is no server error. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA <script>alert(1)</script>"} · {"value":"QA {\\"$ne\\":null}"} · {"value":"QA '); DROP TABLE"} · {"value":"QA ../../"} · {"user_id":"<fake user>' OR '1'='1","field":"NAME","value":"Qa<letters>"} · ${READ}`,
     validation: [
-      'Each save is 201',
-      'Each read returns the exact text that was sent',
-      'The reply shows the attack-looking user ID unchanged',
+      'Each attack-looking name: save 201, read returns it exactly',
+      'Each save under an attack-looking user ID is 201 and the reply shows the user ID unchanged',
+      'Each read returns the saved name',
     ],
     type: 'Security',
     priority: 'Critical',
   },
   'AISLE-WR-014': {
-    what: 'Saves five fake names written with accents (Ünïcödé), Chinese characters, emoji, Arabic (written right to left) and Nordic letters, and reads each back.',
-    why: 'Real people’s names use every alphabet. A service that damages such characters stores wrong personal data.',
-    steps: ['Save each fake name for a new fake user', 'Read each one back', 'Compare with what was sent'],
+    what: 'Saves six fake names, each for a new fake user: five with accented letters (José, Zoë, Müller, Ørsted, Ågård) and one in Devanagari, the script used for Hindi (राहुल). Reads each one back.',
+    why: 'Many real names have accents or are written in Indian scripts. NAME accepts any text (Dev / product decision of 2026-11-26), so these names must be saved and shown back exactly, never damaged or refused.',
+    steps: [
+      'Save each fake name for a new fake user',
+      'Read each user’s NAME',
+      'Compare it with what was sent',
+    ],
     expected:
-      'Every save is 201 Created and every read returns exactly the same characters. Seen on 2026-10-01.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA 测试用户"} (and the other four)`,
-    validation: ['Each save is 201', 'Each read returns the identical name'],
+      'Each save is 201 Created (a new value was saved). Each read is 200 OK and returns exactly the name that was sent, with every accent and character unchanged. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"José"} (and Zoë, Müller, Ørsted, Ågård, राहुल) · ${READ} {"field_names":["NAME"]}`,
+    validation: ['Each save is 201', 'Each read returns exactly the saved name'],
     type: 'Positive',
     priority: 'High',
   },
   'AISLE-WR-015': {
-    what: 'Saves a fake name of exactly 1,024 Chinese characters, and one of exactly 1,024 emoji, and reads both back.',
-    why: 'These characters take 3–4 bytes each. If the limit counted bytes instead of characters, real long names in such alphabets would be refused.',
-    steps: ['Save 1,024 Chinese characters as a NAME', 'Save 1,024 emoji as a NAME', 'Read both back'],
+    what: 'Saves a fake name of exactly 1,024 Chinese characters (the most a value may hold) for a new fake user, then reads it back.',
+    why: 'Each Chinese character takes 3 bytes (units of computer storage), so 1,024 of them are 3,072 bytes. The 1,024 limit must count characters, not bytes, or long names in other scripts would be cut or refused.',
+    steps: [
+      'Save 1,024 Chinese characters as the NAME of a new fake user',
+      'Read the NAME back',
+      'Check that all 1,024 characters came back',
+    ],
     expected:
-      'Both saves are 201 Created and the reads return the full text: the 1,024 limit counts characters, not bytes. Seen on 2026-10-01.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"测测…(1,024)"}`,
-    validation: ['Both saves are 201', 'Both reads return the full 1,024 characters'],
+      '201 Created (a new value was saved). The read is 200 OK and returns all 1,024 characters unchanged. Seen on staging on 2026-11-27 (probe P-1). One character more is refused (see AISLE-WR-016).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"测测…(1,024)"} · ${READ} {"field_names":["NAME"]}`,
+    validation: ['The save is 201', 'The read returns the full 1,024-character name unchanged'],
     type: 'Positive',
     priority: 'Medium',
   },
@@ -291,7 +300,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       'The saves are 201 Created and the replies show the field as NAME and EMAIL. The read and bulk read with “name” return the saved name. Seen on 2026-10-01.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"name","value":"QA Automation User <letters>"} · ${READ} {"user_id":"<same user>","field_names":["name"]}`,
+    request: `${SAVE} {"user_id":"<new fake user>","field":"name","value":"Qa<letters>"} · ${READ} {"user_id":"<same user>","field_names":["name"]}`,
     validation: [
       'Saves are 201 with field NAME / EMAIL in the reply',
       'Read and bulk read with “name” return the fake name',
@@ -311,7 +320,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       'First save 201 Created; the same value again is 200 OK; the replace is 200 OK. The key version is 1 every time. Seen on 2026-10-01; what the key version means is still open (question BQ-29).',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User A"} (twice) · {… "value":"QA Automation User B"}`,
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters A>"} (twice) · {… "value":"Qa<letters B>"}`,
     validation: [
       'First save key version 1',
       'Repeat save 200 with key version 1',
@@ -326,7 +335,7 @@ export const WRITE_CASES: TestCaseCatalog = {
     steps: ['Send five saves for one fake user at the same time', 'Check every reply', 'Read the name'],
     expected:
       'Every save succeeds (201 Created or 200 OK). The read returns exactly one name, and it is one of the five sent. Seen on 2026-10-01 (one 201 and four 200).',
-    request: `${SAVE} ×5 in parallel {"user_id":"<same fake user>","field":"NAME","value":"QA Automation User <A…E>"}`,
+    request: `${SAVE} ×5 in parallel {"user_id":"<same fake user>","field":"NAME","value":"Qa<letters A…E>"}`,
     validation: [
       'All five saves are 201 or 200',
       'Exactly one stored name',
@@ -454,9 +463,148 @@ export const WRITE_CASES: TestCaseCatalog = {
     ],
     expected:
       'All ten saves are 201 Created, and the bulk read returns each user’s own name (count 10). Seen on 2026-10-01.',
-    request: `${SAVE} ×10 in parallel {"user_id":"<fake user N>","field":"NAME","value":"QA Automation User <N>"}`,
+    request: `${SAVE} ×10 in parallel {"user_id":"<fake user N>","field":"NAME","value":"Qa<letters N>"}`,
     validation: ['All ten saves are 201', 'Bulk read count is 10', 'Each user has their own name'],
     type: 'Positive',
     priority: 'Medium',
+  },
+  'AISLE-WR-030': {
+    what: 'Saves a fake name made of two words with one space between them for a new fake user, then reads it back.',
+    why: 'Most real names have a space (first and last name). NAME accepts any text (Dev / product decision of 2026-11-26), so a two-word name must be saved and shown back as typed.',
+    steps: ['Make a new fake user and a two-word fake name', 'Save the NAME', 'Read the NAME back'],
+    expected:
+      '201 Created (a new value was saved). The read is 200 OK and returns exactly the two-word name, with its space. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters> Qaword"} · ${READ} {"field_names":["NAME"]}`,
+    validation: ['The save is 201', 'The read returns exactly the two-word name'],
+    type: 'Positive',
+    priority: 'High',
+  },
+  'AISLE-WR-031': {
+    what: 'Saves a fake name made of two parts joined by a hyphen (“-”, as in “Anne-Marie”) for a new fake user, then reads it back.',
+    why: 'Double-barrelled names are common. The hyphen must be kept, not removed or refused.',
+    steps: ['Save the hyphenated fake name for a new fake user', 'Read the NAME back'],
+    expected:
+      '201 Created (a new value was saved). The read is 200 OK and returns exactly the name, hyphen included. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>-Qaword"} · ${READ}`,
+    validation: ['The save is 201', 'The read returns exactly the hyphenated name'],
+    type: 'Positive',
+    priority: 'High',
+  },
+  'AISLE-WR-032': {
+    what: "Saves a fake name with an apostrophe between its letters (as in “O’Brien”) for two new fake users: once with the straight keyboard apostrophe (') and once with the curly one (’) that phones often insert automatically. Reads each back.",
+    why: 'Phones swap one apostrophe for the other without asking. The service must keep whichever one was typed, or the name would change and a search for it could fail.',
+    steps: [
+      'Save the fake name with the straight apostrophe for a new fake user',
+      'Save it with the curly apostrophe for another new fake user',
+      'Read both names back',
+    ],
+    expected:
+      'Both saves are 201 Created (a new value was saved). Each read is 200 OK and returns exactly the name that was sent, with its own apostrophe (not swapped for the other kind). Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>'Qaword"} and {"value":"Qa<letters>’Qaword"} · ${READ}`,
+    validation: ['Both saves are 201', 'Each read returns its own apostrophe unchanged'],
+    type: 'Positive',
+    priority: 'High',
+  },
+  'AISLE-WR-033': {
+    what: 'Saves three fake names containing numbers, each for a new fake user: letters followed by the digit 1, only digits sent as text (“12345”), and letters followed by Hindi digits (१२३). Reads each back.',
+    why: 'NAME accepts any text (Dev / product decision of 2026-11-26). Numbers, including digits from other number systems, must be stored and returned exactly as sent.',
+    steps: [
+      'Save each value as the NAME of a new fake user',
+      'Read each NAME back',
+      'Compare each with what was sent',
+    ],
+    expected:
+      'Each save is 201 Created (a new value was saved). Each read is 200 OK and returns exactly the value that was sent. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>1"} · {"value":"12345"} · {"value":"Qa<letters>१२३"} · ${READ}`,
+    validation: ['Each save is 201', 'Each read returns exactly the saved value'],
+    type: 'Positive',
+    priority: 'High',
+  },
+  'AISLE-WR-034': {
+    what: 'Saves four fake names, each with one special character between its letters: @ (at sign), . (full stop), _ (underscore) and ! (exclamation mark). Each goes to a new fake user and is read back.',
+    why: 'Names pasted from emails or usernames often carry these characters. NAME accepts any text, so they must be kept exactly, never dropped or changed.',
+    steps: [
+      'Save each fake name for a new fake user',
+      'Read each NAME back',
+      'Compare each with what was sent',
+    ],
+    expected:
+      'Each save is 201 Created (a new value was saved). Each read is 200 OK and returns exactly the name that was sent. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>@Qaword"} (and with . _ !) · ${READ}`,
+    validation: ['Each save is 201', 'Each read returns exactly the saved name'],
+    type: 'Positive',
+    priority: 'Medium',
+  },
+  'AISLE-WR-035': {
+    what: 'Saves two fake names with emoji (small pictures such as 😀), each for a new fake user: letters followed by one emoji, and a name of 1,024 emoji. Reads each back.',
+    why: 'Users add emoji to names. Each emoji takes 4 bytes (units of computer storage), so 1,024 emoji also check that the 1,024 limit counts characters, not bytes.',
+    steps: [
+      'Save each value as the NAME of a new fake user',
+      'Read each NAME back',
+      'Compare each with what was sent',
+    ],
+    expected:
+      'Both saves are 201 Created (a new value was saved). Each read is 200 OK and returns exactly what was sent — all 1,024 emoji for the long one. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>😀"} · {"value":"😀😀…(1,024)"} · ${READ}`,
+    validation: ['Both saves are 201', 'Each read returns exactly the saved value, in full'],
+    type: 'Positive',
+    priority: 'Medium',
+  },
+  'AISLE-WR-036': {
+    what: 'Saves a fake name for a new fake user. Then replaces it twice: first with a two-word fake name, then with a fake name ending in a digit. Reads the name at the end.',
+    why: 'Users change their names. A new name with spaces or numbers must replace the old one completely, so the app always shows the latest name.',
+    steps: [
+      'Save a fake name for a new fake user',
+      'Replace it with a two-word fake name',
+      'Replace it with a fake name ending in a digit',
+      'Read the user’s NAME',
+    ],
+    expected:
+      'Both replacements are 200 OK (an existing value was replaced). The read is 200 OK and returns the last name sent (the one ending in a digit). Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>"} · {… "value":"Qa<letters> Qaword"} · {… "value":"Qa<letters>1"} · ${READ}`,
+    validation: ['Both replacements are 200', 'The read returns the newest name'],
+    type: 'Positive',
+    priority: 'High',
+  },
+  'AISLE-WR-037': {
+    what: 'Saves the shortest possible fake names, “A” (one letter) and “Ab” (two letters), for two new fake users and reads each back.',
+    why: 'Short real names, such as initials or short first names, must never be refused or changed.',
+    steps: ['Save “A” for a new fake user', 'Save “Ab” for another new fake user', 'Read both back'],
+    expected:
+      'Both saves are 201 Created and both reads (200 OK) return exactly “A” and “Ab”. Seen on staging on 2026-11-26 and 2026-11-27.',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"A"} · {"value":"Ab"} · ${READ} {"field_names":["NAME"]}`,
+    validation: ['Both saves are 201', 'Each read returns exactly the saved letters'],
+    type: 'Positive',
+    priority: 'Medium',
+  },
+  'AISLE-WR-038': {
+    what: 'Saves four fake names written in South Indian scripts (Kannada, Telugu, Tamil and Malayalam), each for a new fake user, and reads each back.',
+    why: 'Aisle’s regional apps serve users who write their names in these scripts. The names must be stored and shown back exactly, never damaged or refused.',
+    steps: [
+      'Save each fake name for a new fake user',
+      'Read each NAME back',
+      'Compare each with what was sent',
+    ],
+    expected:
+      'Each save is 201 Created (a new value was saved). Each read is 200 OK and returns exactly the name that was sent. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"ರಾಹುಲ್"} (and Telugu, Tamil, Malayalam) · ${READ}`,
+    validation: ['Each save is 201', 'Each read returns exactly the saved name'],
+    type: 'Positive',
+    priority: 'High',
+  },
+  'AISLE-WR-039': {
+    what: 'Saves a short fake name in Chinese characters and one in Arabic letters (written right to left), each for a new fake user, and reads each back.',
+    why: 'Names in any script must survive saving and reading. Right-to-left text is a common place for characters to get reordered or lost.',
+    steps: [
+      'Save each fake name for a new fake user',
+      'Read each NAME back',
+      'Compare each with what was sent',
+    ],
+    expected:
+      'Each save is 201 Created (a new value was saved). Each read is 200 OK and returns exactly the name that was sent. Seen on staging on 2026-11-27 (probe P-1).',
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"测试用户"} · {"value":"مستخدم"} · ${READ}`,
+    validation: ['Each save is 201', 'Each read returns exactly the saved name'],
+    type: 'Positive',
+    priority: 'Low',
   },
 };

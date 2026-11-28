@@ -1,7 +1,8 @@
 /**
  * Finish an interrupted vernac run: restore every team account still listed in the local restore journal
- * (reports/m2fn-vn/restore-journal.json) — name through the CMS (POST /admin/update_profile with the saved originals)
- * and the hide setting through the user’s own toggle — then verify and drop the entry.
+ * (reports/m2fn-vn/restore-journal.json) — the hide setting through the user’s own toggle, the name with the SAME
+ * shared restore as the test teardown (src/vn/restore.ts restoreName: fresh PII read, one rename or a two-step rename,
+ * verified with a second fresh PII read, Postgres and the PII row update time) — then drop the entry.
  *
  *   npm run m2fn:vn:restore
  *
@@ -16,7 +17,7 @@ import { CmsAdmins } from '../src/cms-admin';
 import { VN, VnClient } from '../src/vn/client';
 import { loadVnConfig } from '../src/vn/config';
 import { VnDb } from '../src/vn/db';
-import { editBody, journalDone, readJournal } from '../src/vn/restore';
+import { journalDone, readJournal, restoreName } from '../src/vn/restore';
 import { discoverTeam, TeamSessions } from '../src/vn/team';
 
 dotenv.config({ path: path.resolve(__dirname, '../..', process.env.ENV_FILE ?? '.env'), quiet: true });
@@ -49,7 +50,23 @@ async function main() {
   );
   const auth = await cms.admin();
   if (auth.kind !== 'secret') throw new Error('no CMS admin token');
+  const admin = auth.secret;
   const client = new VnClient(cfg.baseUrl, log);
+  const env = {
+    client,
+    admin: async () => admin,
+    db,
+    team,
+    scope: {
+      runId: m2.runId,
+      env: cfg.redisEnv,
+      callerId: cfg.piiCallerId,
+      tenants: new Set(Object.values(team.tenants)),
+      userIds: new Set(team.users.map((u) => u.userId)),
+      refs: new Set(team.users.flatMap((u) => (u.ref ? [u.ref] : []))),
+      conversations: new Set(team.conversations.map((c) => c.id)),
+    },
+  };
   let failed = 0;
   for (const o of entries) {
     const u = team.users.find((x) => x.app === o.app && x.userId === o.userId);
@@ -61,25 +78,19 @@ async function main() {
     const st = (await db.appQuery<Record<string, unknown>>('profileState', [[...db.suite], u.userId]))[0];
     if ((st?.hide_first_name === true) !== o.hide)
       await client.call(VN.toggleHide, { app: u.app, auth: await sessions.token(u), body: {} });
-    await client.call(VN.cmsUpdateProfile, { app: u.app, auth: auth.secret, body: editBody(o, o.firstName) });
-    const view = await client.call(VN.cmsUser, { app: u.app, auth: auth.secret, pathParams: { ref: o.ref } });
-    const okName =
-      (view.json() as { user?: { first_name?: unknown } } | undefined)?.user?.first_name === o.firstName;
-    const okDb =
-      (await db.appQuery<Record<string, unknown>>('profileNameIs', [[...db.suite], u.userId, o.firstName]))[0]
-        ?.is_value === true;
+    const name = await restoreName(env, u, o);
     const okHide =
       ((await db.appQuery<Record<string, unknown>>('profileState', [[...db.suite], u.userId]))[0]
         ?.hide_first_name ===
         true) ===
       o.hide;
-    if (okName && okDb && okHide) {
+    if (name.ok && okHide) {
       journalDone(o.key);
-      console.log(`${o.app} ${o.label}: restored and verified`);
+      console.log(`${o.app} ${o.label}: restored and verified with a fresh PII read (${name.plan})`);
     } else {
       failed++;
       console.log(
-        `${o.app} ${o.label}: NOT restored (name ${okName}, Postgres ${okDb}, hide ${okHide}) — left in the journal`,
+        `${o.app} ${o.label}: NOT restored / verified (name: ${name.detail}; hide ${okHide}) — left in the journal`,
       );
     }
   }

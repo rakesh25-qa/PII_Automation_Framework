@@ -267,6 +267,22 @@ test.describe('M2 PII First Name — Aisle CMS', () => {
     await expectDbName(fx, userIdOf(p), z, 'Aisle DB = Z');
   });
 
+  scenario('M2FN-CMW-007', async (fx) => {
+    const p = await fx.accounts.throwaway('M2FN-CMW-007');
+    requireOwnAccount(fx, p);
+    const trimmed = `${uniqueName(fx, 'Qa')} ${uniqueName(fx, 'Zy')}. 😀`;
+    const res = await call(fx, 'API-140', await adminCaller(fx, p), {
+      body: adminEditBody(fx, p, ` ${trimmed} `),
+    });
+    expect(res.status, `update_profile: HTTP ${res.status}`).toBe(200);
+    expect(bodyOf(res).status, 'status true').toBe(true);
+    expect((await piiRead(fx, userIdOf(p))).name === trimmed, 'PII holds the name without outer spaces').toBe(
+      true,
+    );
+    expect((await ownName(fx, p)).name === trimmed, 'the own profile shows the trimmed name').toBe(true);
+    await expectDbName(fx, userIdOf(p), trimmed, 'the Aisle DB holds the trimmed name');
+  });
+
   for (const [id, why] of [
     ['M2FN-CMW-004', 'Needs an own account in the VIP / curation queue'],
     ['M2FN-CMW-005', 'Needs an own account in the HNI queue'],

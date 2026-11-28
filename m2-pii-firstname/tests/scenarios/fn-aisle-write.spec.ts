@@ -1,7 +1,8 @@
 /**
- * M2 PII First Name — Aisle write paths and cross-path cases: A-W1 name write, A-W2 reset profile, A-R8 chat-list
- * cache, A-H1 unhide vs chat list, read / write gate windows and PII errors.
- * Design: m2-pii-firstname/scripts/m2fn-firstname-cases.data.ts (approved 2026-11-11).
+ * M2 PII First Name — Aisle write paths and cross-path cases: A-W1 name write (member edit and the two CMS write
+ * paths for the length / null-byte cases), A-W2 reset profile, A-R8 chat-list cache, read / write gate windows and PII
+ * errors. Design: m2-pii-firstname/scripts/m2fn-firstname-cases.data.ts (approved 2026-11-11; R4 2026-11-27: names
+ * are saved as typed since the 26-Nov revert, reset copies the PII name, the hide cases are NOT APPLICABLE).
  *
  * Synthetic accounts only (+91 10…, never the 106 series); every rename targets the case’s own throwaway account.
  * Gate / outage cases run only inside a Dev window (M2FN_FLAG_WINDOW, M2FN_PII_OUTAGE_WINDOW) — QA never changes
@@ -11,41 +12,105 @@
 import { expect } from '@playwright/test';
 import { blockPrereq } from '../../../m2/src/prereq';
 import { asTestToken, asUser, call, deepFind, INTERNALS } from '../../../m2/src/scenarios/helpers';
-import { scenario } from '../../src/define';
+import { scenario, type Fx } from '../../src/define';
+import type { ApiResponse } from '../../../core/http/api-response';
+import type { Profile } from '../../../m2/src/accounts/accounts';
 import {
   adminCaller,
+  adminEditBody,
   cachedProfileName,
   clearPiiKey,
   divergent,
   expectDbName,
   getKey,
-  noPii,
   ownName,
   piiRead,
   profileInfo,
   profileSource,
   record,
   refFor,
+  requireOwnAccount,
+  resetAccount,
   uniqueName,
   userIdOf,
 } from '../../src/first-name';
 import { test } from '../../src/fixtures';
 import { bodyOf, piiFirstNameKey } from '../../src/redis-keys';
 
-const CLEANUP: [string, string][] = [
-  ['Anne-Marie', 'AnneMarie'],
-  ['José', 'Jos'],
-  ['José', 'Jose'],
-  [' Ravi ', 'Ravi'],
-  ['O’Neil', 'ONeil'],
-  ['Mary Ann', 'MaryAnn'],
-  ['Ravi2', 'Ravi'],
-  ['123', '123'],
-  ['देवी', 'देवी'],
-  ['李', '李'],
-  ['😀', '😀'],
-  ['Q', 'Q'],
+/** M2FN-WRT-002: fake names a member edit must save exactly as typed (26-Nov revert; seen on staging 27-Nov). */
+const AS_TYPED: string[] = [
+  'Anne-Marie',
+  'Jos\u00e9', // é as one character
+  'Jose\u0301', // e + combining accent
+  ' Ravi ', // outer spaces are kept by the member edit
+  'O’Neil',
+  'Mary Ann',
+  'Dr. Ravi',
+  'Ravi2',
+  '123',
+  'देवी',
+  '李',
+  '😀',
+  'Ra\u200bvi', // a hidden zero-width space
+  'Q',
 ];
+
+/** The three name-write paths of M2FN-WRT-007 / 008 / 009. */
+const WRITE_PATHS = [
+  'member edit (API-058)',
+  'CMS update_profile (API-140)',
+  'CMS approve_and_edit (API-139)',
+] as const;
+type WritePath = (typeof WRITE_PATHS)[number];
+
+async function writeName(fx: Fx, path: WritePath, p: Profile, name: string): Promise<ApiResponse> {
+  if (path === 'member edit (API-058)')
+    return call(fx, 'API-058', asUser(fx, p, undefined, 'owner'), { synthetic: { firstName: name } });
+  requireOwnAccount(fx, p);
+  const api = path === 'CMS update_profile (API-140)' ? 'API-140' : 'API-139';
+  return call(fx, api, await adminCaller(fx, p), { body: adminEditBody(fx, p, name) });
+}
+
+/** A run-unique fake name made only of letters, exactly `n` characters long. */
+function longName(fx: Fx, n: number): string {
+  const base = uniqueName(fx, 'Qa');
+  return (base + 'abcdefghijklmnopqrstuvwxyz'.repeat(Math.ceil(n / 26) + 1)).slice(0, n);
+}
+
+/** Rename with a normal short fake name so PII and the Aisle DB agree again before the next variant. */
+async function realign(fx: Fx, p: Profile): Promise<string> {
+  const z = uniqueName(fx, 'Zk');
+  const res = await writeName(fx, 'member edit (API-058)', p, z);
+  expect(res.status, `re-align with a short fake name: HTTP ${res.status}`).toBe(200);
+  expect((await piiRead(fx, userIdOf(p))).name === z, 're-align: PII holds the short name').toBe(true);
+  await expectDbName(fx, userIdOf(p), z, 're-align: the Aisle DB holds the short name');
+  return z;
+}
+
+/** Soft check: the PII name equals the Aisle-DB name (a null byte can never be stored by the Aisle DB). */
+async function expectPiiEqualsDb(fx: Fx, userId: string, label: string): Promise<void> {
+  const pii = (await piiRead(fx, userId)).name;
+  if (typeof pii !== 'string') {
+    expect.soft(false, `${label}: the PII service has a name`).toBe(true);
+    return;
+  }
+  if (pii.includes('\u0000')) {
+    expect
+      .soft(false, `${label}: PII = Aisle DB (PII holds a null byte, which the Aisle DB cannot store)`)
+      .toBe(true);
+    return;
+  }
+  await expectDbName(fx, userId, pii, `${label}: PII = Aisle DB (nothing half-saved)`);
+}
+
+const shapeOf = (res: ApiResponse) => {
+  const j = res.json();
+  return j && typeof j === 'object'
+    ? `{${Object.keys(j as object).join(', ')}}`
+    : res.rawText().trim()
+      ? 'text'
+      : 'empty';
+};
 
 test.describe('M2 PII First Name — Aisle writes, reset, chat list and gates', () => {
   test.describe.configure({ timeout: 300_000 });
@@ -77,25 +142,14 @@ test.describe('M2 PII First Name — Aisle writes, reset, chat list and gates', 
   scenario('M2FN-WRT-002', async (fx) => {
     const p = await fx.accounts.throwaway('M2FN-WRT-002');
     const userId = userIdOf(p);
-    const notes: string[] = [];
-    for (const [input, rule] of CLEANUP) {
-      const edit = await call(fx, 'API-058', asUser(fx, p, undefined, 'owner'), {
-        synthetic: { firstName: input },
-      });
+    for (const [i, input] of AS_TYPED.entries()) {
+      const label = `value ${i + 1}`;
+      const edit = await writeName(fx, 'member edit (API-058)', p, input);
+      expect.soft(edit.status, `${label}: user/edit HTTP ${edit.status}`).toBe(200);
       const pii = await piiRead(fx, userId);
-      const label = `value ${CLEANUP.findIndex((c) => c[0] === input) + 1}`;
-      if (edit.status >= 300) {
-        notes.push(`${label}: edit HTTP ${edit.status}`);
-        continue;
-      }
-      if (typeof pii.name === 'string') {
-        const db = await expectDbName(fx, userId, pii.name, `${label}: PII = Aisle DB`);
-        notes.push(
-          `${label}: ${pii.name === rule ? 'matches the code rule' : 'differs from the code rule'}${db === undefined ? '' : db ? ', PII = DB' : ', PII ≠ DB'}`,
-        );
-      } else notes.push(`${label}: no PII name after the edit`);
+      expect.soft(pii.name === input, `${label}: PII holds the name exactly as typed`).toBe(true);
+      await expectDbName(fx, userId, input, `${label}: the Aisle DB holds the name exactly as typed`);
     }
-    record(`Clean-up results (M2FNQ-17): ${notes.join('; ')}`);
   });
 
   scenario('M2FN-WRT-003', async (fx) => {
@@ -107,10 +161,12 @@ test.describe('M2 PII First Name — Aisle writes, reset, chat list and gates', 
       const edit = await call(fx, 'API-058', asUser(fx, p, undefined, 'owner'), {
         synthetic: { firstName: v },
       });
-      record(
-        `edit with a ${v === '' ? 'blank' : v.trim() === '' ? 'spaces-only' : 'unchanged'} name: HTTP ${edit.status}`,
+      const kind = v === '' ? 'blank' : v.trim() === '' ? 'spaces-only' : 'unchanged';
+      if (kind === 'blank') expect.soft(edit.status, `blank edit: HTTP ${edit.status}`).toBe(200);
+      else record(`edit with a ${kind} name: HTTP ${edit.status}`);
+      expect((await piiRead(fx, userId)).name === known, `${kind} edit: the PII name is unchanged`).toBe(
+        true,
       );
-      expect((await piiRead(fx, userId)).name === known, 'the PII name is unchanged').toBe(true);
     }
   });
 
@@ -162,27 +218,78 @@ test.describe('M2 PII First Name — Aisle writes, reset, chat list and gates', 
     );
   });
 
+  scenario('M2FN-WRT-007', async (fx) => {
+    const p = await fx.accounts.throwaway('M2FN-WRT-007');
+    const userId = userIdOf(p);
+    await realign(fx, p);
+    const r255 = await writeName(fx, 'member edit (API-058)', p, longName(fx, 255));
+    record(`member edit with 255 characters: HTTP ${r255.status} (recorded only)`);
+    for (const path of WRITE_PATHS)
+      for (const n of [256, 1024]) {
+        await realign(fx, p);
+        const label = `${path}, ${n} characters`;
+        const res = await writeName(fx, path, p, longName(fx, n));
+        record(`${label}: HTTP ${res.status}`);
+        expect.soft(res.status, `${label}: no server error (bug 14zmk4dp3m8)`).toBeLessThan(500);
+        expect.soft(INTERNALS.test(res.rawText()), `${label}: no stack trace or file path`).toBe(false);
+        await expectPiiEqualsDb(fx, userId, label);
+      }
+    await realign(fx, p);
+  });
+
+  scenario('M2FN-WRT-008', async (fx) => {
+    const p = await fx.accounts.throwaway('M2FN-WRT-008');
+    const userId = userIdOf(p);
+    for (const path of WRITE_PATHS) {
+      await realign(fx, p);
+      const res = await writeName(fx, path, p, `${uniqueName(fx, 'Qa')}\u0000${uniqueName(fx, 'Zy')}`);
+      record(`${path}, null byte: HTTP ${res.status}`);
+      expect.soft(res.status, `${path}: no server error (bug 14zmk4dphky)`).toBeLessThan(500);
+      expect.soft(INTERNALS.test(res.rawText()), `${path}: no stack trace or file path`).toBe(false);
+      await expectPiiEqualsDb(fx, userId, `${path}, null byte`);
+    }
+    await realign(fx, p);
+  });
+
+  scenario('M2FN-WRT-009', async (fx) => {
+    const p = await fx.accounts.throwaway('M2FN-WRT-009');
+    const userId = userIdOf(p);
+    const known = await realign(fx, p);
+    for (const path of WRITE_PATHS)
+      for (const n of [1025, 5000]) {
+        const label = `${path}, ${n} characters`;
+        const res = await writeName(fx, path, p, longName(fx, n));
+        record(`${label}: HTTP ${res.status}, body ${shapeOf(res)}`);
+        expect.soft(res.status, `${label}: refused with 422`).toBe(422);
+        expect
+          .soft((await piiRead(fx, userId)).name === known, `${label}: the PII name is unchanged`)
+          .toBe(true);
+        await expectDbName(fx, userId, known, `${label}: the Aisle-DB name is unchanged`);
+      }
+  });
+
   // ---- A-W2 reset ------------------------------------------------------------------------------------------------
   scenario('M2FN-RST-001', async (fx) => {
-    const { n, x } = await noPii(fx, 'M2FN-RST-001');
+    const p = await fx.accounts.throwaway('M2FN-RST-001');
+    const oldId = userIdOf(p);
+    const before = (await piiRead(fx, oldId)).name;
+    expect(typeof before === 'string', 'the account has a PII name before the reset').toBe(true);
+    const { n } = await resetAccount(fx, 'M2FN-RST-001');
     const userId = userIdOf(n);
-    const pii = await piiRead(fx, userId);
-    expect(pii.name, 'no PII name for the new account').toBeNull();
-    if (x) await expectDbName(fx, userId, x, 'Aisle DB holds the copied name');
-    const own = await ownName(fx, n);
-    expect.soft(own.res.status, `own profile: HTTP ${own.res.status}`).toBeLessThan(500);
-    const a = await fx.accounts.onboarded(0);
-    const other = await profileInfo(fx, a, n);
-    record(
-      `after reset: own name ${own.name == null ? 'null' : 'present'}, A’s view ${other.name == null ? 'null' : 'present'} (M2FNQ-12)`,
+    expect(userId !== oldId, 'the reset gives a new user id').toBe(true);
+    expect((await piiRead(fx, userId)).name === before, 'PII holds the old name for the new account').toBe(
+      true,
     );
-    expect
-      .soft(x === undefined || (own.name !== x && other.name !== x), 'no view shows the Aisle-DB copy')
-      .toBe(true);
+    await expectDbName(fx, userId, before as string, 'the Aisle DB holds the old name for the new account');
+    const own = await ownName(fx, n);
+    expect.soft(own.res.status, `own profile: HTTP ${own.res.status}`).toBe(200);
+    expect.soft(own.name === before, 'the own profile shows the old name').toBe(true);
+    const a = await fx.accounts.onboarded(0);
+    expect.soft((await profileInfo(fx, a, n)).name === before, 'A sees the old name').toBe(true);
   });
 
   scenario('M2FN-RST-002', async (fx) => {
-    const { n } = await noPii(fx, 'M2FN-RST-002');
+    const { n } = await resetAccount(fx, 'M2FN-RST-002');
     const userId = userIdOf(n);
     const z = uniqueName(fx, 'Zr');
     const edit = await call(fx, 'API-058', asUser(fx, n, undefined, 'owner'), {
@@ -193,10 +300,11 @@ test.describe('M2 PII First Name — Aisle writes, reset, chat list and gates', 
     expect((await ownName(fx, n)).name === z, 'own profile shows Z').toBe(true);
     const a = await fx.accounts.onboarded(0);
     expect((await profileInfo(fx, a, n)).name === z, 'A sees Z').toBe(true);
+    await expectDbName(fx, userId, z, 'Aisle DB = Z');
   });
 
-  // ---- A-R8 chat list / A-H1 unhide (Blocked until M2FNQ-10) ---------------------------------------------------------
-  for (const id of ['M2FN-CHT-001', 'M2FN-CHT-002', 'M2FN-CHT-003', 'M2FN-CHT-004', 'M2FN-HID-003'])
+  // ---- A-R8 chat list (Blocked until M2FNQ-10; CHT-004 / HID-003 are hide cases, NOT APPLICABLE) ---------------------
+  for (const id of ['M2FN-CHT-001', 'M2FN-CHT-002', 'M2FN-CHT-003'])
     scenario(id, async () => {
       blockPrereq(
         'M2FNQ-10',

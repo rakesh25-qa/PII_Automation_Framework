@@ -15,7 +15,7 @@ export const BATCH_READ_CASES: TestCaseCatalog = {
     ],
     expected:
       'Both bulk reads return 200 OK. The first has count 1 with user A’s name. The second has count 2, and each user’s item carries exactly that user’s name.',
-    request: `${SAVE} {"user_id":"<fake user A>","field":"NAME","value":"QA Automation User A"} · ${SAVE} (user B) · ${BULK} {"user_ids":["<A>"],"fields":["NAME"]} · ${BULK} {"user_ids":["<A>","<B>"],"fields":["NAME"]}`,
+    request: `${SAVE} {"user_id":"<fake user A>","field":"NAME","value":"Qa<letters A>"} · ${SAVE} (user B) · ${BULK} {"user_ids":["<A>"],"fields":["NAME"]} · ${BULK} {"user_ids":["<A>","<B>"],"fields":["NAME"]}`,
     validation: [
       'Both bulk reads: status 200',
       'User A alone: count 1, item for user A with user A’s name',
@@ -34,7 +34,7 @@ export const BATCH_READ_CASES: TestCaseCatalog = {
     ],
     expected:
       '404 Not Found with the error code PII_NOT_FOUND for the whole request. No values are returned.',
-    request: `${SAVE} {"user_id":"<fake user A>","field":"NAME","value":"QA Automation User"} · ${BULK} {"user_ids":["<A>","<never-saved fake user>"],"fields":["NAME"]}`,
+    request: `${SAVE} {"user_id":"<fake user A>","field":"NAME","value":"Qa<letters>"} · ${BULK} {"user_ids":["<A>","<never-saved fake user>"],"fields":["NAME"]}`,
     validation: ['Status is 404', 'Error code is PII_NOT_FOUND', 'Reply data is empty'],
     type: 'Negative',
     priority: 'Medium',
@@ -60,7 +60,7 @@ export const BATCH_READ_CASES: TestCaseCatalog = {
     ],
     expected:
       '200 OK. Every item belongs to that user and carries the saved name. On staging the same item came back twice (count 2). Whether duplicates should be removed is not decided, so the count is only recorded, not checked.',
-    request: `${SAVE} {"user_id":"<fake user>","field":"NAME","value":"QA Automation User"} · ${BULK} {"user_ids":["<same user>","<same user>"],"fields":["NAME"]}`,
+    request: `${SAVE} {"user_id":"<fake user>","field":"NAME","value":"Qa<letters>"} · ${BULK} {"user_ids":["<same user>","<same user>"],"fields":["NAME"]}`,
     validation: [
       'Status is 200',
       'At least one item is returned',

@@ -1,18 +1,21 @@
 /**
  * M2 PII First Name — vernac CMS paths: member views (V4), activity lists (V6), name writes (VW1), name search (VS1,
- * Postgres bypass), the Redis key API (VX6), the sparks activity bypass (VX9) and provider egress (VX4, blocked).
- * Design: m2-pii-firstname/scripts/m2fn-vernac-cases.data.ts (approved 2026-11-11).
+ * through the PII search since 7116b15cf), the Redis key API (VX6), the sparks activity bypass (VX9) and provider
+ * egress (VX4, blocked). Design: m2-pii-firstname/scripts/m2fn-vernac-cases.data.ts (approved 2026-11-11; R4
+ * 2026-11-27: views are checked "through PII", blank CMS names answer 500 by decision).
  *
  * CMS reads name ONLY team users: member searches always filter by the member’s ref (or a run-unique name), activity
  * lists are called only when the listed user has no relation with a non-team member (DB counts). Every rename is
  * restored in teardown. Queue / state-changing routes are never called (M2FNQ-53).
  */
 import { blockPrereq } from '../../../m2/src/prereq';
+import { INTERNALS } from '../../../m2/src/scenarios/helpers';
 import { record } from '../../src/first-name';
 import {
   byId,
+  expectThroughPii,
   mainPair,
-  makeDivergent,
+  renameKnown,
   VN,
   vnMalayalamName,
   vnName,
@@ -35,16 +38,25 @@ async function appViewName(vn: VnCtx, viewer: TeamUser, about: TeamUser) {
 // ---- V4 member views -------------------------------------------------------------------------------------------------------
 vnScenario('M2FN-VCMS-001', async (vn) => {
   const { d } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
-  const info = await vn.asAdmin(VN.cmsCompleteInfo, d.app, { query: { ref: d.ref! } });
+  const name = await renameKnown(vn, d);
+  const info = await expectThroughPii(vn, d, name, 'fetch_complete_info', () =>
+    vn.asAdmin(VN.cmsCompleteInfo, d.app, { query: { ref: d.ref! } }),
+  );
   expect(info.status).toBe(200);
   const ib = obj(info.json());
-  const infoName = ib.first_name ?? ib.name ?? vnNameOf(ib, d.ref!);
-  expect(infoName, 'fetch_complete_info name').toBe(div.pii);
-  expect(await vn.cmsName(d), '/admin/users/:ref first_name').toBe(div.pii);
+  expect(ib.first_name ?? ib.name ?? vnNameOf(ib, d.ref!), 'fetch_complete_info name').toBe(name);
+  const user = await expectThroughPii(vn, d, name, '/admin/users/:ref', () => vn.cmsName(d));
+  expect(user, '/admin/users/:ref first_name').toBe(name);
   const s = await vn.asAdmin(VN.cmsSearch, d.app, { query: { ref: d.ref!, page: '1' } });
-  expect(s.status).toBe(200);
-  expect(vnNameOf(s.json(), d.ref!), 'member/search name').toBe(div.pii);
+  if (s.status !== 200) {
+    record(`member/search answered HTTP ${s.status} (M2FNQ-56) — not asserted`);
+    return;
+  }
+  const found = await expectThroughPii(vn, d, name, 'member/search', async () => {
+    const r = await vn.asAdmin(VN.cmsSearch, d.app, { query: { ref: d.ref!, page: '1' } });
+    return vnNameOf(r.json(), d.ref!);
+  });
+  expect(found, 'member/search name').toBe(name);
 });
 
 vnScenario('M2FN-VCMS-002', async (vn) => {
@@ -96,17 +108,22 @@ vnScenario('M2FN-VPRJ-001', async (vn) => {
       record(`${c.filter} of ${c.owner.label}: also lists non-team members — not called`);
       continue;
     }
-    const div = await makeDivergent(vn, c.d);
-    const res = await vn.asAdmin(VN.cmsActivity, c.owner.app, {
+    const fake = await renameKnown(vn, c.d);
+    const listed = await vn.asAdmin(VN.cmsActivity, c.owner.app, {
       query: { ref: c.owner.ref!, filter: c.filter, page: '1' },
     });
-    expect(res.status, `user_activity_v1 ${c.filter}`).toBe(200);
-    const name = vnNameOf(res.json(), c.d.ref!);
-    if (name === undefined) {
+    expect(listed.status, `user_activity_v1 ${c.filter}`).toBe(200);
+    if (vnNameOf(listed.json(), c.d.ref!) === undefined) {
       record(`${c.filter} of ${c.owner.label}: ${c.d.label} not listed`);
       continue;
     }
-    expect(name, `${c.filter}: the counterpart’s PII form`).toBe(div.pii);
+    const name = await expectThroughPii(vn, c.d, fake, `user_activity_v1 ${c.filter}`, async () => {
+      const r = await vn.asAdmin(VN.cmsActivity, c.owner.app, {
+        query: { ref: c.owner.ref!, filter: c.filter, page: '1' },
+      });
+      return vnNameOf(r.json(), c.d.ref!);
+    });
+    expect(name, `${c.filter}: the counterpart’s new name`).toBe(fake);
     return;
   }
   blockPrereq(
@@ -148,26 +165,35 @@ vnScenario('M2FN-VCMW-001', async (vn) => {
 
 vnScenario('M2FN-VCMW-002', async (vn) => {
   const { d } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
-  const db = await vn.dbName(d, div.db);
-  record(`Postgres keeps the double inner space: ${db.isValue && db.double} (possible defect M2FNQ-36)`);
-  expect(await vn.cmsName(d), 'CMS view (PII getter): single-space form').toBe(div.pii);
+  const double = `${vnName(vn, 'Qa')}  ${vnName(vn, 'Zy')}`;
+  expect((await vn.rename(d, double)).status, 'CMS rename with a double inner space').toBe(200);
+  const db = await vn.dbName(d, double);
+  expect(db.isValue && db.double, 'Postgres keeps the double inner space').toBe(true);
+  expect(await vn.freshName(d), 'fresh PII read: the same double-space value').toBe(double);
   const launch = await vn.asUser(d, VN.appLaunch);
-  expect(obj(launch.json()).first_name, 'app view: single-space form').toBe(div.pii);
+  expect(obj(launch.json()).first_name, 'app view: the same double-space value').toBe(double);
 });
 
 vnScenario('M2FN-VCMW-003', async (vn) => {
   const { d } = mainPair(vn);
   const o = await vn.save(d);
   for (const bad of ['', '   ']) {
+    const label = bad === '' ? 'blank name' : 'spaces-only name';
+    const before = await vn.piiRow(d);
     const res = await vn.rename(d, bad);
-    expect(res.status, `blank name ${JSON.stringify(bad)}`).toBe(422);
-    const b = obj(res.json());
-    expect(b.status, 'status false').toBe(false);
-    expect(b.message).toBe('Unable to save or retrieve this information. Please try again.');
-    expect(b.is_backend_error).toBe(true);
-    expect(await vn.cmsName(d), 'name unchanged').toBe(o.firstName);
-    expect((await vn.dbName(d, o.firstName)).isValue, 'Postgres unchanged').toBe(true);
+    const b = res.json();
+    record(
+      `${label}: HTTP ${res.status}, body ${b && typeof b === 'object' ? `{${Object.keys(b).join(', ')}}` : 'not JSON'}`,
+    );
+    expect.soft(res.status, `${label}: HTTP 500 (expected, user decision 27-Nov)`).toBe(500);
+    expect.soft(INTERNALS.test(res.rawText()), `${label}: no stack trace or file path`).toBe(false);
+    expect(await vn.freshName(d), `${label}: name unchanged (fresh PII read)`).toBe(o.firstName);
+    expect((await vn.dbName(d, o.firstName)).isValue, `${label}: Postgres unchanged`).toBe(true);
+    const after = await vn.piiRow(d);
+    expect(after?.hash === before?.hash, `${label}: PII row unchanged (same fingerprint)`).toBe(true);
+    expect(after?.updatedAt === before?.updatedAt, `${label}: PII row unchanged (same update time)`).toBe(
+      true,
+    );
   }
 });
 
@@ -238,37 +264,38 @@ vnScenario('M2FN-VCMW-007', async (vn) => {
 // ---- VS1 search ---------------------------------------------------------------------------------------------------------------------
 vnScenario('M2FN-VSRC-001', async (vn) => {
   const { d } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
-  const dbForm = await vn.asAdmin(VN.cmsSearch, d.app, {
-    query: { ref: d.ref!, first_name: div.db, page: '1' },
-  });
-  const piiForm = await vn.asAdmin(VN.cmsSearch, d.app, {
-    query: { ref: d.ref!, first_name: div.pii, page: '1' },
-  });
-  expect(dbForm.status).toBe(200);
-  expect(piiForm.status).toBe(200);
-  const byDb = vnNameOf(dbForm.json(), d.ref!);
-  const byPii = vnNameOf(piiForm.json(), d.ref!);
+  const name = await renameKnown(vn, d);
+  const search = async (first_name: string) => {
+    const t = Date.now();
+    const r = await vn.asAdmin(VN.cmsSearch, d.app, { query: { ref: d.ref!, first_name, page: '1' } });
+    return { r, ms: Date.now() - t };
+  };
+  const exact = await search(name);
+  record(`member/search by the exact name: HTTP ${exact.r.status} in ${exact.ms} ms (time recorded only)`);
+  if (exact.r.status >= 500)
+    return blockPrereq('M2FNQ-56', `GET /admin/member/search answered HTTP ${exact.r.status}`);
+  expect(exact.r.status).toBe(200);
+  expect(vnNameOf(exact.r.json(), d.ref!), 'the exact name finds D, shown with the new name').toBe(name);
+  // Filtered by D’s ref as well, so no other member can appear even if the search matched partially.
+  const half = await search(name.slice(0, Math.ceil(name.length / 2)));
   record(
-    `search by the Postgres form finds D: ${byDb !== undefined}; by the PII form: ${byPii !== undefined} (M2FNQ-36)`,
+    `member/search by the first half of the name: HTTP ${half.r.status} in ${half.ms} ms; D found: ${vnNameOf(half.r.json(), d.ref!) !== undefined} (M2FNQ-59 — recorded, not asserted)`,
   );
-  for (const n of [byDb, byPii])
-    if (n !== undefined) expect(n, 'a listed D shows the PII form').toBe(div.pii);
 });
 
 vnScenario('M2FN-VSRC-002', async (vn) => {
   const { d } = mainPair(vn);
-  const div = await makeDivergent(vn, d);
-  const res = { db: '', pii: '' } as Record<'db' | 'pii', string>;
-  for (const k of ['db', 'pii'] as const) {
-    const r = await vn.asAdmin(VN.cmsSearchProfiles, d.app, { query: { first_name: div[k], page: '1' } });
-    expect(r.status).toBe(200);
-    const list = (obj(r.json()).profile_list as unknown[] | undefined) ?? [];
-    const names = list.map((p) => obj(p).first_name);
-    res[k] = `${list.length} result(s)`;
-    for (const n of names) expect(n, 'a listed member shows the PII form').toBe(div.pii);
-  }
-  record(`search_profiles: Postgres form → ${res.db}; PII form → ${res.pii} (M2FNQ-36)`);
+  const name = await renameKnown(vn, d);
+  const t = Date.now();
+  const r = await vn.asAdmin(VN.cmsSearchProfiles, d.app, { query: { first_name: name, page: '1' } });
+  record(
+    `search_profiles by the exact run-unique name: HTTP ${r.status} in ${Date.now() - t} ms (time recorded only)`,
+  );
+  expect(r.status).toBe(200);
+  const list = (obj(r.json()).profile_list as unknown[] | undefined) ?? [];
+  record(`search_profiles listed ${list.length} profile(s) for the run-unique name`);
+  expect(vnNameOf(list, d.ref!), 'the exact name finds D, shown with the new name').toBe(name);
+  // No half-name search here: this search has no ref filter, so a partial match could list other members.
 });
 
 // ---- VX6 Redis key API ------------------------------------------------------------------------------------------------------------

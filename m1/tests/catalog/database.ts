@@ -22,7 +22,7 @@ export const DATABASE_CASES: TestCaseCatalog = {
     expected:
       'Exactly one record for that user and NAME, under the same tenant as the save reply. The key version matches the save reply (if the database stores one). The name is not readable in the stored value. This alone does not prove encryption; the encryption format is waiting on Dev (question BQ-04).',
     request:
-      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User"} · read-only database query “findPiiRecords” (tenant, user, NAME)',
+      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>"} · read-only database query “findPiiRecords” (tenant, user, NAME)',
     validation: [
       'Exactly one stored record',
       'Stored user, field and tenant match the save reply',

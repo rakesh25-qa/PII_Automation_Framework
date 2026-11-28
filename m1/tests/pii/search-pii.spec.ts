@@ -242,12 +242,15 @@ test.describe('Aisle facade — search PII', () => {
     ).toContain(userId);
   });
 
-  test('AISLE-SR-009 An email-looking text saved as a NAME is not found by an EMAIL search', async ({
+  test('AISLE-SR-009 A fake email-looking text saved as a NAME is not found by an EMAIL search', async ({
     aisle,
     data,
     cleanup,
   }) => {
-    noteObserved('2026-10-01', 'EMAIL search only looks at EMAIL values');
+    noteObserved(
+      '2026-11-27',
+      'an email-looking NAME → 201; EMAIL search with the same text → 200, count 0 (probe P-1, requestIds db5a974f-049b-4fee-ac1f-3bfaced085a8, c2f51f2a-ff06-4f1d-8faa-42c4ec2b1ae4)',
+    );
     const userId = data.userId('sr9');
     const emailLike = data.email('sr9');
     await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: emailLike });
@@ -404,13 +407,10 @@ test.describe('Aisle facade — search PII', () => {
       'exact NAME search finds the user',
     ).toContain(userId);
 
+    const noMatch = expectSuccess(await nameSearch(data.name()), 200, searchIdsOnlyDataSchema);
+    expect(noMatch.matches, 'a never-saved fake name finds nobody').toEqual([]);
+
     const body = { value: data.email('sr15-no-match'), limit: 10, include_values: false };
-    const noMatch = expectSuccess(
-      await aisle.call('searchPii', body, { pathParams: { field: PII_FIELDS.NAME } }),
-      200,
-      searchIdsOnlyDataSchema,
-    );
-    expect(noMatch.matches).toEqual([]);
 
     const phone = await aisle.call('searchPii', body, { pathParams: { field: PII_FIELDS.PHONE } });
     expectError(phone, 400, ERROR_CODES.VALIDATION_ERROR);
@@ -447,5 +447,33 @@ test.describe('Aisle facade — search PII', () => {
     );
     expect(found.count).toBe(2);
     expect(found.truncated).toBe(false);
+  });
+
+  test('AISLE-SR-017 A NAME search finds a fake name that has a space, a digit or “@” by its exact text, and a never-saved fake email finds nobody', async ({
+    aisle,
+    data,
+    cleanup,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'NAMEs "<letters> Qaword", "<letters>1", "<letters>@" → 201; each exact NAME search → 200, count 1, that user; a never-saved fake email → 200, count 0 (probe P-1, requestIds 10792cc2-b748-4829-bd7b-034e9713d02d, b2d8d51d-ef1f-47da-8598-8f9309541a05, f7668419-a866-4122-9dcd-73c32d100c8c, 91b2123f-e0a2-4eb2-a4c2-ffd32f11a684)',
+    );
+    const nameSearch = (value: string) =>
+      aisle.call(
+        'searchPii',
+        { value, limit: 10, include_values: false },
+        { pathParams: { field: PII_FIELDS.NAME } },
+      );
+    for (const suffix of [' Qaword', '1', '@']) {
+      const userId = data.userId('sr17');
+      const name = `${data.name()}${suffix}`;
+      await seedField(aisle, cleanup, { userId, field: PII_FIELDS.NAME, value: name });
+      const found = expectSuccess(await nameSearch(name), 200, searchIdsOnlyDataSchema);
+      expect(found.count, 'exact NAME search finds one user').toBe(1);
+      expect(found.matches.map((m) => m.user_id)).toEqual([userId]);
+    }
+    const none = expectSuccess(await nameSearch(data.email('sr17-no-match')), 200, searchIdsOnlyDataSchema);
+    expect(none.count, 'a never-saved fake email finds nobody').toBe(0);
+    expect(none.matches).toEqual([]);
   });
 });

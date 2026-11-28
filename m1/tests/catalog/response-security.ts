@@ -34,7 +34,7 @@ export const RESPONSE_SECURITY_CASES: TestCaseCatalog = {
     expected:
       'The replies are 403, 404 and 422. None contains a stack trace, an exception name, a private network address, “localhost”, an internal host name such as “pii-service”, a server name with a version (for example nginx or uvicorn) or a database driver name. Whether tenant and key version belong in success replies is a separate open question and is not judged here (question BQ-29).',
     request:
-      'POST /api/v1/pii-test {"user_id":"<fake user>","field":"QA_AUTOMATION_UNKNOWN_FIELD","value":"QA Automation User"} · POST /api/v1/pii-test/read {"user_id":"<never-saved fake user>","field_names":["NAME"]} · POST /api/v1/pii-test {"user_id":"<fake user>","field":"NAME","value":""}',
+      'POST /api/v1/pii-test {"user_id":"<fake user>","field":"QA_AUTOMATION_UNKNOWN_FIELD","value":"Qa<letters>"} · POST /api/v1/pii-test/read {"user_id":"<never-saved fake user>","field_names":["NAME"]} · POST /api/v1/pii-test {"user_id":"<fake user>","field":"NAME","value":""}',
     validation: [
       'Statuses are 403, 404 and 422, in that order',
       'No reply contains a stack trace (“Traceback” or “File … line”) or an exception class name',

@@ -1,15 +1,16 @@
 /**
  * M2FN-VSWP-001 — the vernac sweep: one test per callable Vernac / Vernac CMS inventory row without a deep case
  * (m2-pii-firstname/scripts/m2fn-vernac-sweep.ts). The member’s name in the reply must equal its CMS view (PII getter).
- * With M2FN_VN_RUN=true and a member that already has a PII name, the member is made divergent first (and restored),
- * so a Postgres-based reply is caught. Relation rows use only relations that already exist (M2FNQ-34); a missing
+ * With M2FN_VN_RUN=true and a member that already has a PII name, the member is renamed first (and restored) and the
+ * row is called with the member’s PII name cache key deleted: the key must be filled again with the name, proof that
+ * the row read the name through the PII service (Postgres = PII since the 26-Nov revert, R4 2026-11-27). Relation rows use only relations that already exist (M2FNQ-34); a missing
  * relation blocks the row with its reason. Rows that cannot be called are listed on the workbook’s "Sweep Rows" sheet.
  */
 import { blockPrereq } from '../../../m2/src/prereq';
 import { fnRows } from '../../scripts/m2fn-design';
 import { VN_SWEEP, type VnSweepRow } from '../../scripts/m2fn-vernac-sweep';
 import { record } from '../../src/first-name';
-import { byId, mainPair, makeDivergent, vnNameOf, vnParamScenario } from '../../src/vn/define';
+import { byId, mainPair, renameKnown, throughPii, vnNameOf, vnParamScenario } from '../../src/vn/define';
 import { expect, type VnCtx } from '../../src/vn/fixtures';
 import type { VnRoute } from '../../src/vn/client';
 import { usable, writable, type TeamUser } from '../../src/vn/team';
@@ -104,15 +105,18 @@ for (const s of VN_SWEEP.filter((x) => x.cls !== 'cannot')) {
   const [method, path] = s.route!;
   vnParamScenario(ID, `${s.row} ${method} ${path}`, async (vn) => {
     const { caller, member, extra } = await parties(vn, s);
-    let div: { db: string; pii: string } | undefined;
-    if (vn.cfg.run && writable(member)) div = await makeDivergent(vn, member);
+    const renamed = vn.cfg.run && writable(member) ? await renameKnown(vn, member) : undefined;
     const expected = await vn.cmsName(member);
     const route: VnRoute = { key: r.id, method, path, ...(path.startsWith('/admin/') ? { cms: true } : {}) };
     const body = method === 'POST' ? {} : undefined;
-    const res =
+    const callRow = () =>
       s.how === 'cms-member'
-        ? await vn.asAdmin(route, member.app, { query: extra ?? { ref: member.ref! } })
-        : await vn.asUser(caller, route, { ...(body ? { body } : {}), ...(extra ? { query: extra } : {}) });
+        ? vn.asAdmin(route, member.app, { query: extra ?? { ref: member.ref! } })
+        : vn.asUser(caller, route, { ...(body ? { body } : {}), ...(extra ? { query: extra } : {}) });
+    let key: { status: number; value: unknown } | undefined;
+    let res;
+    if (renamed) ({ result: res, key } = await throughPii(vn, member, callRow));
+    else res = await callRow();
     if (res.status >= 500) throw new Error(`${s.row}: HTTP ${res.status}`);
     if (res.status >= 400) return blockPrereq('M2FN-SWEEP', `${s.row} answered HTTP ${res.status}`);
     const j = res.json();
@@ -122,6 +126,11 @@ for (const s of VN_SWEEP.filter((x) => x.cls !== 'cannot')) {
     if (name === undefined)
       return blockPrereq('M2FN-SWEEP', `${s.row}: the reply does not list the member (relation state)`);
     expect(name, `${s.row}: the member’s name = its CMS view (PII getter)`).toBe(expected);
-    if (div) expect(name === div.db, `${s.row}: never the Postgres double-space form`).toBe(false);
+    if (renamed && key) {
+      expect(key.status, `${s.row}: the member’s PII name cache key filled again (read through PII)`).toBe(
+        200,
+      );
+      expect(key.value === renamed, `${s.row}: the refilled key holds the name`).toBe(true);
+    }
   });
 }

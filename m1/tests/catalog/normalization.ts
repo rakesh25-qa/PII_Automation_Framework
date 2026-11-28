@@ -2,18 +2,18 @@ import type { TestCaseCatalog } from './types';
 
 export const NORMALIZATION_CASES: TestCaseCatalog = {
   'AISLE-NRM-001': {
-    what: 'Saves a fake name with spaces around it and several spaces between the words, then reads it back.',
-    why: 'Names cleaned up the same way every time avoid duplicates and untidy display in the app.',
-    steps: ['Save the messy fake name for a new fake user', 'Read the NAME field back'],
-    expected:
-      '200 OK. The value has the outer spaces removed and each run of inner spaces turned into one space. Capital letters are kept exactly as typed.',
-    request:
-      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"   QA   Automation   User <letters>  "} · POST /api/v1/pii-test/read {"user_id":"<same user>","field_names":["NAME"]}',
-    validation: [
-      'Save succeeds',
-      'Read status is 200',
-      'The value equals “QA Automation User <letters>”: trimmed, single spaces, capitals kept',
+    what: 'Saves a fake name twice, for two new fake users: once with one space before it and once with one space after it. Reads each back.',
+    why: 'People often type a stray space before or after their name. Removing it keeps names tidy and lets an exact search find the person.',
+    steps: [
+      'Save the fake name with one space before it for a new fake user',
+      'Save it with one space after it for another new fake user',
+      'Read both names back',
     ],
+    expected:
+      'Both saves succeed (201 Created). Both reads (200 OK) return the name without the extra space; capital letters are kept exactly as typed. Seen on staging on 2026-11-26 and 2026-11-27.',
+    request:
+      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":" Qa<letters>"} and {"value":"Qa<letters> "} · POST /api/v1/pii-test/read {"user_id":"<same user>","field_names":["NAME"]}',
+    validation: ['Both saves succeed', 'Both reads return the name without the outer space'],
     type: 'Positive',
     priority: 'High',
   },
@@ -56,44 +56,57 @@ export const NORMALIZATION_CASES: TestCaseCatalog = {
     priority: 'High',
   },
   'AISLE-NRM-004': {
-    what: 'Saves five fake names that each hide one invisible character between two words: a tab, a line break, a carriage return, a non-breaking space and a zero-width space. Reads each back.',
-    why: 'Names copied from documents often carry hidden characters. They decide whether two names look equal and whether searches match.',
+    what: 'Saves five fake names that each hide one invisible character between two words: a tab, a line break, a carriage return (another kind of line break), a non-breaking space (a space that stops a line from wrapping) and a zero-width space (a character you cannot see at all). Reads each back.',
+    why: 'Names copied from documents often carry hidden characters. They decide whether two names look equal and whether an exact search finds the person, so QA must know exactly what the service stores.',
     steps: [
-      'Save a fake name with one hidden character between two words',
-      'Read it back',
+      'Save a fake name with one hidden character between two words for a new fake user',
+      'Read it back and compare it with what was sent',
       'Repeat for each of the five hidden characters',
     ],
     expected:
-      'Tab, line break, carriage return and non-breaking space are turned into a normal space. The zero-width space is kept unchanged. Seen on 2026-10-01. Apart from this, values are kept exactly as sent (no Unicode conversion — Dev / user decision, 2026-11-19).',
+      'Each save is 201 Created (a new value was saved). Each read is 200 OK and returns exactly what was sent — the hidden character is kept, not turned into a normal space. Seen on staging on 2026-11-27 (probe P-1). NAME has no character rule since the 26-Nov revert; before that (until 23 Nov) the first four became a normal space. Keeping them is intended (user decision for Dev/product, 2026-11-27).',
     request:
-      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"QA\\tAutomation User <letters>"} (one per hidden character)',
-    validation: [
-      'Tab, line break, carriage return, non-breaking space → a normal space',
-      'Zero-width space → kept as sent',
-    ],
+      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>\\tQaword"} (one per hidden character) · POST /api/v1/pii-test/read {"field_names":["NAME"]}',
+    validation: ['Each save is 201', 'Each read returns exactly the sent text, hidden character included'],
     type: 'Positive',
     priority: 'Medium',
   },
   'AISLE-NRM-005': {
-    what: 'Saves a fake name ending in “José” with é written as one character. Then searches the NAME field with exactly that form, and with é written as “e” plus a separate accent mark (the other Unicode form, which looks the same on screen), and reads the name back.',
-    why: 'Values are stored and searched exactly as sent; there is no Unicode conversion (Dev / user decision, not a bug). Apps that let users type names must send them in the same form they were saved in, or the person will not be found.',
+    what: 'Saves a fake name ending in “José” with é written as one character, and reads it back. Then searches the NAME field with exactly that form, and with é written as “e” plus a separate accent mark (another way computers store the same letter; it looks identical on screen).',
+    why: 'Phones and keyboards store accented letters in either of these two ways. QA must know whether a person is found however their phone stored the accent.',
     steps: [
-      'Save a fake name with é written as one character',
+      'Save a fake name with é written as one character for a new fake user',
       'Read the name back',
       'Search NAME with the same one-character form',
       'Search NAME with e + accent mark',
     ],
     expected:
-      'The save is 201 Created and the read returns the name unchanged, still with é as one character. The search with the same form is 200 OK with count 1 (the fake user). The search with e + accent mark is 200 OK with count 0 (no match: it is different text). Seen on staging on 2026-11-19.',
+      'The save is 201 Created and the read (200 OK) returns the name unchanged, still with é as one character. Both searches are 200 OK with count 1 and return the fake user — the search treats the two forms as the same letter. Seen on staging on 2026-11-27 (probe P-1). This replaces the 19 Nov decision: a NAME search now finds é however it is typed (user decision for Dev/product, 2026-11-27).',
     request:
-      'POST /api/v1/pii-test {"field":"NAME","value":"QA Automation User … José"} · POST /api/v1/pii-test/read · POST /api/v1/pii-test/NAME/search {"value":"<same name, é as one character>"} and {"value":"<same name, e + accent mark>"}',
+      'POST /api/v1/pii-test {"field":"NAME","value":"Qa<letters>José"} · POST /api/v1/pii-test/read · POST /api/v1/pii-test/NAME/search {"value":"<same name, é as one character>"} and {"value":"<same name, e + accent mark>"}',
     validation: [
       'Read returns the one-character form unchanged',
       'Search with the same form → 200, count 1, the fake user',
-      'Search with e + accent mark → 200, count 0',
+      'Search with e + accent mark → 200, count 1, the same fake user',
     ],
     type: 'Positive',
     priority: 'Low',
     endpoint: 'crossEndpoint',
+  },
+  'AISLE-NRM-006': {
+    what: 'Saves a fake two-word name with three spaces between the words for a new fake user, then reads it back.',
+    why: 'Extra spaces typed by mistake change how a name looks and whether an exact search finds it, so QA must know whether the service merges them.',
+    steps: [
+      'Save a fake name with three spaces between its two words for a new fake user',
+      'Read the NAME back',
+      'Compare it with what was sent',
+    ],
+    expected:
+      '201 Created (a new value was saved). The read is 200 OK and returns exactly what was sent — all three spaces are kept, not merged into one. Capital letters are kept. Seen on staging on 2026-11-27 (probe P-1). NAME has no character rule since the 26-Nov revert; before that (until 23 Nov) the spaces were merged into one. Keeping all the spaces is intended (user decision for Dev/product, 2026-11-27).',
+    request:
+      'POST /api/v1/pii-test {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>   Qaword"} · POST /api/v1/pii-test/read {"field_names":["NAME"]}',
+    validation: ['The save is 201', 'The read returns the name with all three spaces'],
+    type: 'Positive',
+    priority: 'Medium',
   },
 };

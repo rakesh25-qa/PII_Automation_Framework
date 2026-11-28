@@ -5,7 +5,8 @@
  *  - divergent(): D — Aisle-DB name X (its onboarding name), PII name Y written with the test aid
  *    POST /V1/pii_integration/profile_first_name_source {ref, first_name} (TEST_TOKEN; PII only, clears the profile
  *    cache — pii_integration_controller.rb, develop_new bd85044, from code).
- *  - noPii(): N — a throwaway account after POST /V1/user/reset_profile (DB name copied, no PII name; user.rb:618-635).
+ *  - resetAccount(): a throwaway account after POST /V1/user/reset_profile (new user id; since ticket nge8 the PII name
+ *    is copied too — Dev 24-Nov; members without a PII name do not exist on Aisle).
  *  - approveOwn() / verifySelfieOwn(): CMS admin writes on a SUITE-CREATED account only (M2FNQ-07 / M2FNQ-06 answers,
  *    QA lead 2026-11-11). approve_and_edit also sets gender / date of birth and runs update_phone_number with the
  *    posted phone (admin_user.rb:100-127, user.rb:463-478), so the account’s OWN values are echoed — the phone update
@@ -113,7 +114,7 @@ export function refFor(p: { ref?: string | undefined }): string {
   return p.ref;
 }
 
-// ---- Fixtures D and N -----------------------------------------------------------------------------------------
+// ---- Fixture D and the reset account -----------------------------------------------------------------------------
 export interface Divergent {
   p: Profile;
   /** Aisle-DB name (the onboarding name). */
@@ -141,8 +142,8 @@ export async function divergent(fx: Fx, key: string): Promise<Divergent> {
   return { p, x, y };
 }
 
-/** N: a throwaway account after reset_profile (new user id, Aisle-DB name copied, no PII name). */
-export async function noPii(
+/** A throwaway account after reset_profile (new user id; name copied to the new account in PII and the Aisle DB). */
+export async function resetAccount(
   fx: Fx,
   key: string,
 ): Promise<{ n: Profile; x: string | undefined; reset: ApiResponse }> {

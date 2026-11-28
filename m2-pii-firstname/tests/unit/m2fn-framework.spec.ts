@@ -4,7 +4,14 @@
 import { expect, test } from '@playwright/test';
 import { maskSecretsOnly } from '../../../core/utils/redaction';
 import { listInventory } from '../../../reporting/generator/inventory';
-import { buildM2fnDesign, designProblems, scopeRows, SWEEP_CASES, titleOf } from '../../scripts/m2fn-design';
+import {
+  automatable,
+  buildM2fnDesign,
+  designProblems,
+  scopeRows,
+  SWEEP_CASES,
+  titleOf,
+} from '../../scripts/m2fn-design';
 import { SWEEP } from '../../scripts/m2fn-sweep';
 import {
   VN_APP_NAMES,
@@ -26,7 +33,20 @@ import {
   type VnKeyScope,
 } from '../../src/vn/redis';
 import { assertVnArgs, assertVnQuery, loadVnCatalog } from '../../src/vn/db';
-import { editBody, journalAdd, journalDone, readJournal, type Original } from '../../src/vn/restore';
+import {
+  editBody,
+  journalAdd,
+  journalDone,
+  readJournal,
+  restoreName,
+  restorePlan,
+  type Original,
+  type VnRestoreEnv,
+} from '../../src/vn/restore';
+import { VN, type VnClient } from '../../src/vn/client';
+import type { VnDb } from '../../src/vn/db';
+import type { Team, TeamUser } from '../../src/vn/team';
+import type { Secret } from '../../../core/utils/secret';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -105,7 +125,12 @@ test.describe('UNIT M2 PII First Name framework', () => {
     expect(tests.filter((t) => t.id === 'M2FN-VAPP-001').length, 'one per-app test per in-scope app').toBe(
       VN_APP_NAMES.length,
     );
-    const expected = d.cases.filter((c) => c.mode !== 'Manual' && !param.has(c.id)).map((c) => c.id);
+    const expected = d.cases.filter((c) => automatable(c) && !param.has(c.id)).map((c) => c.id);
+    for (const c of d.cases.filter((x) => x.outOfScope))
+      expect(
+        tests.some((t) => t.id === c.id),
+        `${c.id} is out of scope and has no test`,
+      ).toBe(false);
     expect(
       expected.filter((id) => !ids.includes(id)),
       'design cases without a test',
@@ -120,10 +145,12 @@ test.describe('UNIT M2 PII First Name framework', () => {
       'API-213 GET /admin/redis-keys',
       'API-214 DELETE /admin/redis-keys',
     ]);
-    for (const c of d.cases)
+    for (const c of d.cases) {
       expect(c.automation, `${c.id}: automation follows the status`).toBe(
-        c.mode === 'Manual' ? 'NOT AUTOMATED' : c.status === 'NOT RUN' ? 'AUTOMATED' : 'AUTOMATION BLOCKED',
+        !automatable(c) ? 'NOT AUTOMATED' : c.status === 'NOT RUN' ? 'AUTOMATED' : 'AUTOMATION BLOCKED',
       );
+      if (c.outOfScope) expect(c.status, `${c.id}: out of scope → NOT APPLICABLE`).toBe('NOT APPLICABLE');
+    }
   });
 
   test('UT-M2FN-003 The Redis key guard allows only suite accounts’ keys and run-unique absent keys', () => {
@@ -381,5 +408,103 @@ test.describe('UNIT M2 PII First Name framework', () => {
     });
     journalDone('Arike:1', file);
     expect(readJournal(file)).toEqual([]);
+  });
+
+  test('UT-M2FN-011 The vernac name restore reads PII fresh and renames twice when Postgres already holds the original', async () => {
+    expect(restorePlan({ piiIsOriginal: true, dbIsOriginal: true })).toBe('none');
+    expect(restorePlan({ piiIsOriginal: false, dbIsOriginal: false })).toBe('rename');
+    expect(restorePlan({ piiIsOriginal: true, dbIsOriginal: false })).toBe('rename');
+    expect(restorePlan({ piiIsOriginal: false, dbIsOriginal: true })).toBe('two-step');
+
+    /** A fake backend that behaves like Vernacs: PII is written only when the Postgres value changes. */
+    const fake = (state: { db: string; pii: string; cache?: string | undefined; redisStatus?: number }) => {
+      const renames: string[] = [];
+      let updated = 1;
+      const res = (status: number, body?: unknown) => ({ status, json: () => body, rawText: () => '' });
+      const client = {
+        call: async (route: { key: string }, o: { body?: { first_name?: string } }) => {
+          if (route.key === VN.redisDelete.key) {
+            if ((state.redisStatus ?? 200) === 200) state.cache = undefined;
+            return res(state.redisStatus ?? 200, {});
+          }
+          if (route.key === VN.cmsUser.key) {
+            state.cache ??= state.pii;
+            return res(200, { user: { first_name: state.cache } });
+          }
+          if (route.key === VN.cmsUpdateProfile.key) {
+            const name = String(o.body?.first_name);
+            renames.push(name);
+            if (name !== state.db) {
+              state.pii = name;
+              state.db = name;
+              state.cache = undefined;
+              updated += 1;
+            }
+            return res(200, { status: true });
+          }
+          return res(404);
+        },
+      } as unknown as VnClient;
+      const db = {
+        suite: new Set(['11']),
+        appQuery: async (_n: string, args: unknown[]) => [{ is_value: state.db === args[2] }],
+        piiQuery: async () => [{ user_id: '11', updated_at: `t${updated}` }],
+      } as unknown as VnDb;
+      const team = { tenants: { Arike: 'desiapp-arike' } } as unknown as Team;
+      const env: VnRestoreEnv = {
+        client,
+        admin: async () => ({ kind: 'secret' }) as unknown as Secret,
+        db,
+        team,
+        scope: {
+          runId: RUN,
+          env: 'staging',
+          callerId: 'desiapp-rails',
+          tenants: new Set(['desiapp-arike']),
+          userIds: new Set(['11']),
+          refs: new Set(['R11']),
+          conversations: new Set(),
+        },
+      };
+      return { env, renames };
+    };
+    const u = { app: 'Arike', userId: '11', ref: 'R11', label: '…3' } as TeamUser;
+    const o = {
+      key: 'Arike:11',
+      app: 'Arike',
+      userId: '11',
+      ref: 'R11',
+      label: '…3',
+      firstName: 'Orig',
+    } as Original;
+
+    // The 27-Nov gap: a failed save left PII changed, Postgres on the original and the PII name cache stale.
+    const gap = { db: 'Orig', pii: 'Bad', cache: 'Orig' };
+    const g = fake(gap);
+    const r1 = await restoreName(g.env, u, o);
+    expect(r1.plan, 'Postgres already holds the original → two-step').toBe('two-step');
+    expect(r1.ok, r1.detail).toBe(true);
+    expect(g.renames, 'a temporary name first, then the original').toHaveLength(2);
+    expect(g.renames[0] === 'Orig', 'the first rename is not the original').toBe(false);
+    expect(g.renames[1]).toBe('Orig');
+    expect(gap.pii, 'PII holds the original again').toBe('Orig');
+
+    const clean = fake({ db: 'Orig', pii: 'Orig' });
+    const r2 = await restoreName(clean.env, u, o);
+    expect(r2.plan).toBe('none');
+    expect(r2.ok, r2.detail).toBe(true);
+    expect(clean.renames).toEqual([]);
+
+    const changed = fake({ db: 'Fake', pii: 'Fake' });
+    const r3 = await restoreName(changed.env, u, o);
+    expect(r3.plan).toBe('rename');
+    expect(r3.ok, r3.detail).toBe(true);
+    expect(changed.renames).toEqual(['Orig']);
+
+    // Without a working fresh read the restore is never reported as verified.
+    const blind = fake({ db: 'Orig', pii: 'Orig', redisStatus: 500 });
+    const r4 = await restoreName(blind.env, u, o);
+    expect(r4.ok).toBe(false);
+    expect(r4.detail).toContain('NOT verified');
   });
 });

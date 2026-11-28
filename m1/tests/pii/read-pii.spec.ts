@@ -16,7 +16,7 @@ import {
   test,
 } from '../../src/fixtures/test-fixtures';
 import { ERROR_CODES } from '../../src/models/common.models';
-import { PII_FIELDS, readPiiDataSchema } from '../../src/models/pii.models';
+import { batchReadDataSchema, PII_FIELDS, readPiiDataSchema } from '../../src/models/pii.models';
 
 test.describe('Aisle facade — read PII', () => {
   onlyIfInScope('readPii', 'writePii');
@@ -174,4 +174,40 @@ test.describe('Aisle facade — read PII', () => {
     expectError(emptyName, 403, ERROR_CODES.AUTHORIZATION_DENIED);
     expectNoData(emptyName);
   });
+
+  test('AISLE-RD-010 A fake name with spaces saved on 23 Nov 2026 is still read and bulk read unchanged', async ({
+    aisle,
+  }) => {
+    noteObserved(
+      '2026-11-27',
+      'read and bulk read of the 23-Nov fake user → 200, count 1, the saved name unchanged (probe P-1, requestIds 40b46073-6dc6-4ea9-bf6b-df5e0f38ced8, 76cbb066-fc18-4633-89e0-db07807f2535); Dev decision 2026-11-26: names saved earlier keep working',
+    );
+    const { userId, name } = LEGACY_NAME;
+    const read = expectSuccess(
+      await aisle.readPii({ user_id: userId, field_names: [PII_FIELDS.NAME] }),
+      200,
+      readPiiDataSchema,
+    );
+    expect(read.count).toBe(1);
+    expectSecretEquals(read.items[0]?.value, name, 'pre-rule NAME read');
+
+    const bulk = expectSuccess(
+      await aisle.batchRead({ user_ids: [userId], fields: [PII_FIELDS.NAME] }),
+      200,
+      batchReadDataSchema,
+    );
+    expect(bulk.count).toBe(1);
+    expectSecretEquals(bulk.items[0]?.value, name, 'pre-rule NAME bulk read');
+  });
 });
+
+/**
+ * Fixed synthetic test data saved on 23 Nov 2026, before the short-lived letters-only NAME rule (NAME has no character
+ * rule since the 26-Nov revert): AISLE-RD-001 of the 23 Nov 2026 run
+ * (reports/archive/20261123_040751__qa-auto-20261123t040751-256b) saved this fake name (201, requestId
+ * 05faf21a-3065-4341-97ea-dc449052e08f) and read it back (200, requestId 7322683e-aa62-4783-9215-e3defe1bae38).
+ */
+const LEGACY_NAME = {
+  userId: 'qa-auto-20261123t040751-256b-w0-1-rd1',
+  name: 'QA Automation User Accfgb',
+} as const;

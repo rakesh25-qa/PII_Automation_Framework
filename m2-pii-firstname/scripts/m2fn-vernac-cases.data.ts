@@ -11,10 +11,13 @@
  * Expected results come from the vernac code (desiapp origin/develop @ f89046944, "from code — confirm with Dev"),
  * from staging observations (testapp 2026-11-11) or from answers in m2fn-questions.ts.
  *
- * The divergent fake member D: a team user that already has a PII name, renamed by the CMS admin to a run-unique
- * fake name with a DOUBLE inner space ("Qa␣␣Zy…"). Postgres keeps the double space (first_name.strip, profile.rb:3053);
- * PII collapses it to a single space (services/pii/fields.rb:13). A reply that shows the single-space form came from
- * PII; the double-space form came from Postgres.
+ * The renamed fake member D (R4, approved 2026-11-27): a team user that already has a PII name, renamed by the CMS
+ * admin to a run-unique fake name. Since the 26-Nov revert of the letters-only rule, Postgres and PII store the same
+ * value (the PII NAME normaliser only rejects blank, services/pii/fields.rb @ 420bd336c), so the old double-space
+ * trick no longer makes D divergent and a reply cannot be told apart by its value. Instead each view is checked
+ * "through PII": D’s PII name cache key is deleted, the view is called, and the key must be filled again with the
+ * name (Pii::FieldStore fills it on a miss; the Postgres-based profile cache never does). The 27-Nov manual
+ * DB-marker check (MARKER_27NOV) is the proof that the listed views never show the Postgres value.
  */
 import type { Category } from '../../m2/scripts/m2-grouping';
 import type { M2fnCase, Priority, Status, Mode } from './m2fn-test-cases.data';
@@ -26,7 +29,18 @@ const FLAGS = `pii_name_read and pii_name_write are enabled for all in-scope app
 const TEAM =
   'Fake test users: the team accounts behind the nine team numbers 1061616161 … 1069696969 (OTP 1234) — never any other number, only on testapp.koode.co, only Anbe / Arike / Neene / Neetho. Each user is picked per app by the read-only DB lookup (M2FN-VSET-001).';
 const D_DEF =
-  'Divergent fake member D: a team user that already has a PII name, renamed by the CMS admin to a run-unique fake name with a double inner space ("Qa␣␣Zy…", letters only). Postgres (account_profiles.first_name) keeps the double space, the PII service stores the single-space form.';
+  'Renamed fake member D: a team user that already has a PII name, renamed by the CMS admin to a run-unique fake name (letters only). Postgres and the PII service then hold the same value, so the case proves the source another way: it deletes D’s PII name cache key (pii:v1:…:NAME) before each view and checks afterwards that the key was filled again with the name — the view read the name through the PII service.';
+const THROUGH_PII =
+  'D’s PII name cache key is filled again with the name after the view (the view read it through the PII service; the Postgres-based profile cache never fills this key)';
+const HIDE_OUT_OF_SCOPE = 'Hide first name is not part of PII scope (user decision 27-Nov)';
+const SEEN_R4 = 'seen on staging (testapp.koode.co) 2026-11-27';
+const REF_R4 = 'desiapp develop @ 420bd336c';
+/**
+ * The 27-Nov manual DB-marker check (user-approved one-off Vernacs DB write, restored afterwards): Arike team account
+ * …3 had its Postgres first_name set to a marker while PII was unchanged. None of the views below showed the marker.
+ */
+const MARKER_27NOV = (views: string) =>
+  `Manual DB-marker check 2026-11-27 (user-approved one-off write, restored): Arike team account …3 with a marker in Postgres account_profiles.first_name and PII unchanged — ${views} showed the PII name, never the marker.`;
 const A_DEF = 'Viewer A: another team user in the same app.';
 const ADMIN = 'QA’s vernac CMS admin (login + authenticator code, webcms: true).';
 const RESTORE =
@@ -61,6 +75,8 @@ interface Spec {
   mode?: Mode;
   evidence: string;
   blockedReason?: string;
+  /** Out of scope (user / Dev decision): NOT APPLICABLE, no test. */
+  outOfScope?: string;
   /** Changes a team account (name, hide, selfie) — runs only with M2FN_VN_RUN=true. */
   writes?: boolean;
 }
@@ -123,24 +139,23 @@ export const VN_CASES: M2fnCase[] = [
     id: 'M2FN-VPRF-001',
     module: M.prf,
     apis: ['FN-VRN-002'],
-    name: 'Another member’s profile shows the PII name, not the Postgres copy',
+    name: 'Another member’s profile reads the name through the PII service',
     category: 'Integration & consistency',
     priority: 'Critical',
     pre: `${FLAGS} ${A_DEF} ${ADMIN} ${RESTORE}`,
     data: D_DEF,
     steps: [
-      'Make the fake member D divergent (double-space name in Postgres, single-space name in PII).',
-      'As A, open D’s profile with GET /v1/user/fetch_profile?ref=<D>.',
-      'Check, read-only, that Postgres still holds the double-space form.',
+      'Rename the fake member D through the CMS to a run-unique fake name.',
+      'DELETE D’s PII name cache key, then as A open D’s profile with GET /v1/user/fetch_profile?ref=<D>.',
+      'GET D’s PII name cache key; check, read-only, that Postgres holds the same name (yes / no).',
     ],
-    validate:
-      '200; user.general_information.first_name is the single-space PII form (never the double-space form); Postgres holds the double-space form.',
+    validate: `200; user.general_information.first_name is the new name; ${THROUGH_PII}; Postgres holds the same name.`,
     why: 'With the read flag on, other members must see the name from the PII service; showing the Postgres copy means the migration did not take effect on this path.',
     expected: `200 with the PII form (${CODE}: fetch_profile_details → profile_details → create_cache_response → Pii::ProfileHydrator.one, profile.rb:1537-1540, 1890-1896).`,
     db: DB,
     dbCheck: true,
     writes: true,
-    evidence: `${REF}: profile.rb:1537-1540, 1890-1904; services/pii/profile_hydrator.rb:5-20.`,
+    evidence: `${REF}: profile.rb:1537-1540, 1890-1904; services/pii/profile_hydrator.rb:5-20. ${MARKER_27NOV('the partners’ fetch_profile of …3')}`,
   }),
   vc({
     id: 'M2FN-VPRF-002',
@@ -152,17 +167,16 @@ export const VN_CASES: M2fnCase[] = [
     pre: `${FLAGS} ${A_DEF} ${ADMIN} ${REDIS} ${RESTORE}`,
     data: D_DEF,
     steps: [
-      'Make D divergent, then DELETE D’s profile cache key DESIAPP_staging_profile_<ref> and check it is gone (404).',
-      'As A, read D’s profile (cache miss), then GET the key.',
+      'Rename D (CMS), then DELETE D’s profile cache key DESIAPP_staging_profile_<ref> and D’s PII name cache key; check both are gone (404).',
+      'As A, read D’s profile (cache miss), then GET both keys.',
       'As A, read D’s profile again (cache hit).',
     ],
-    validate:
-      'Both reads show the PII form; after the first read the key exists again and its JSON general_information.first_name is the PII form.',
+    validate: `Both reads show the new name; after the first read the profile key exists again and its JSON general_information.first_name is the new name; ${THROUGH_PII}.`,
     why: 'Most profile reads come from this cache; a cache holding the Postgres copy would leak it to every viewer.',
     expected: `fill_cache! stores select_first_name through the PII getter (${CODE}: profile.rb:1898-1904, 2201); key name ${SEEN} (M2FNQ-33).`,
     deps: ['M2FNQ-33'],
     writes: true,
-    evidence: `${REF}: profile.rb:1890-1904, 2201; cache/key.rb:287-289.`,
+    evidence: `${REF}: profile.rb:1890-1904, 2201; cache/key.rb:287-289. ${MARKER_27NOV('a Redis cache miss (name key and profile card deleted, then re-read; Redis was refilled with the PII value)')}`,
   }),
   vc({
     id: 'M2FN-VPRF-003',
@@ -191,38 +205,36 @@ export const VN_CASES: M2fnCase[] = [
     data: `${D_DEF} D is the listed member (it must already have a PII name).`,
     steps: [
       'Pick an existing relation: the viewer liked D (sent-likes list) or passed D (passed list). If none lists D: as an approved team user with no relation to D and no likes to non-team members, POST /v1/like {ref: D} (setup, cannot be undone).',
-      'Make sure D’s name is not hidden (toggle off when on; put back in teardown), then make D divergent.',
-      'As the viewer, GET /v1/list_request_sent or /v1/list_all_passed and find D’s entry.',
+      'Make sure D’s name is not hidden (toggle off when on; put back in teardown), then rename D (CMS) to a run-unique fake name.',
+      'DELETE D’s PII name cache key; as the viewer, GET /v1/list_request_sent or /v1/list_all_passed and find D’s entry; GET the key.',
     ],
-    validate:
-      'D’s entry shows the PII form, never the double-space form. No such pair, the like not recorded, or D not listed → Blocked with that reason.',
+    validate: `D’s entry shows the new name; ${THROUGH_PII}. No such pair, the like not recorded, or D not listed → Blocked with that reason.`,
     why: 'Lists are built from the profile cache in one batch; a batch that skips PII would show the old name to every viewer.',
     expected: `Pii::ProfileHydrator.hydrate overwrites first_name of every listed profile (${CODE}: profile.rb:461-475, profile_hydrator.rb:5-20).`,
     deps: ['M2FNQ-34'],
     writes: true,
-    evidence: `${REF}: action/like.rb:196-203; action/pass.rb:73,139-140; profile.rb:461-475.`,
+    evidence: `${REF}: action/like.rb:196-203; action/pass.rb:73,139-140; profile.rb:461-475. ${MARKER_27NOV('the partners’ list_request_sent and list_all_passed')}`,
   }),
   vc({
     id: 'M2FN-VLST-002',
     module: M.lst,
     apis: ['FN-VRN-005', 'FN-VRN-047'],
-    name: 'A list cache miss stores the Postgres name in the cache but replies with the PII name',
+    name: 'A list cache miss replies with the name read through the PII service',
     category: 'State & idempotency',
     priority: 'High',
     pre: `As M2FN-VLST-001. ${REDIS}`,
     data: D_DEF,
     steps: [
-      'Make D divergent and DELETE D’s profile cache key.',
+      'Rename D (CMS), then DELETE D’s profile cache key and D’s PII name cache key.',
       'As the viewer, read the list that contains D (cache miss for D).',
-      'GET D’s profile cache key.',
+      'GET both keys.',
     ],
-    validate:
-      'The reply shows the PII form; the refilled cache JSON holds the double-space Postgres form (the list fill bypasses PII, VX1).',
+    validate: `The reply shows the new name; ${THROUGH_PII}. What the refilled profile cache JSON holds is recorded (with Postgres = PII it cannot show the source).`,
     why: 'Shows the bypass inside the cache: any reader that skips the hydration step would see the Postgres copy.',
-    expected: `get_cache_from_ref fills the cache inside pii_with_legacy_name (Postgres value) and the list is hydrated afterwards (${CODE}: profile.rb:461-484).`,
+    expected: `get_cache_from_ref fills the profile cache inside pii_with_legacy_name (Postgres value) and the list is hydrated through PII afterwards (${CODE}: profile.rb:461-484). Staging 2026-11-27 (manual): after a cache miss Redis was refilled with the PII value — staging wins over code, so only the reply and the PII key are asserted.`,
     deps: ['M2FNQ-34', 'M2FNQ-33'],
     writes: true,
-    evidence: `${REF}: profile.rb:461-484; concerns/pii/profile_fields.rb:15-20, 34-40.`,
+    evidence: `${REF}: profile.rb:461-484; concerns/pii/profile_fields.rb:15-20, 34-40. ${MARKER_27NOV('the partners’ list_request_sent / list_all_passed and a Redis cache miss (name key and profile card deleted)')}`,
   }),
   vc({
     id: 'M2FN-VLST-003',
@@ -265,6 +277,7 @@ export const VN_CASES: M2fnCase[] = [
     expected: `Hydration re-applies the mask from the DB hide flag (${CODE}: profile_hydrator.rb:14).`,
     deps: ['M2FNQ-34', 'M2FNQ-52'],
     writes: true,
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile_hydrator.rb:14; profile.rb:2547-2556.`,
   }),
   // ---- V3 conversations ---------------------------------------------------------------------------------------
@@ -279,15 +292,15 @@ export const VN_CASES: M2fnCase[] = [
     data: `${D_DEF} D is one member of the conversation; A is the other.`,
     steps: [
       'As A, GET /v1/combined_messages_list and find D’s conversation.',
-      'Make D divergent (CMS rename).',
-      'As A, read the list again.',
+      'Rename D (CMS) to a run-unique fake name; DELETE D’s PII name cache key.',
+      'As A, read the list again; GET the key.',
     ],
-    validate: 'The second read shows D’s new PII form, never the double-space form and never the old name.',
+    validate: `The second read shows D’s new name, never the old name; ${THROUGH_PII}.`,
     why: 'Chat lists are cached per conversation; a stale cache would keep the old name in every chat list.',
     expected: `Pii::ConversationHydrator re-hydrates profile_1 / profile_2 names on every read (${CODE}: conversation_hydrator.rb:5-20; conversation.rb:50-99).`,
     deps: ['M2FNQ-34'],
     writes: true,
-    evidence: `${REF}: chat/conversation.rb:50-99, 452-538; services/pii/conversation_hydrator.rb.`,
+    evidence: `${REF}: chat/conversation.rb:50-99, 452-538; services/pii/conversation_hydrator.rb. ${MARKER_27NOV('the partners’ combined_messages_list, active_conversation_list and linked_conversation_list')}`,
   }),
   vc({
     id: 'M2FN-VCHT-002',
@@ -309,6 +322,7 @@ export const VN_CASES: M2fnCase[] = [
     expected: `toggle_hide_name! → Chat::Conversation.update_everyone_to_refresh deletes the partners’ conversation caches (${CODE}: profile.rb:2547-2556; conversation.rb:371-382).`,
     deps: ['M2FNQ-34', 'M2FNQ-33', 'M2FNQ-52'],
     writes: true,
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:2547-2556; chat/conversation.rb:371-382.`,
   }),
   // ---- V4 own / getter ----------------------------------------------------------------------------------------
@@ -321,15 +335,18 @@ export const VN_CASES: M2fnCase[] = [
     priority: 'Critical',
     pre: `${FLAGS} ${ADMIN} ${RESTORE}`,
     data: D_DEF,
-    steps: ['Make D divergent.', 'As D, GET /v1/user/app_launch and GET /v1/user/fetch_own_profile.'],
-    validate:
-      'first_name (app_launch) and user.general_information.first_name (fetch_own_profile) are the PII form; hide_first_name is returned as a flag.',
+    steps: [
+      'Rename D (CMS) to a run-unique fake name.',
+      'DELETE D’s PII name cache key; as D, GET /v1/user/app_launch; GET the key.',
+      'DELETE the key again; as D, GET /v1/user/fetch_own_profile; GET the key.',
+    ],
+    validate: `first_name (app_launch) and user.general_information.first_name (fetch_own_profile) are the new name; after each view ${THROUGH_PII}.`,
     why: 'Members see their own name on launch and in the profile editor; it must come from PII once the read flag is on.',
     expected: `Own name through the PII getter, never masked (${CODE}: user.rb:194-274; profile.rb:3523-3525).`,
     db: DB,
     dbCheck: true,
     writes: true,
-    evidence: `${REF}: account/user.rb:194-274; profile.rb:1496-1535, 3523-3525.`,
+    evidence: `${REF}: account/user.rb:194-274; profile.rb:1496-1535, 3523-3525. ${MARKER_27NOV('the own app_launch, fetch_own_profile, fetch_own_info and the login reply (verify_number_login)')}`,
   }),
   vc({
     id: 'M2FN-VOWN-002',
@@ -370,7 +387,7 @@ export const VN_CASES: M2fnCase[] = [
     id: 'M2FN-VOWN-004',
     module: M.own,
     apis: ['FN-VRN-022', 'FN-VRN-002'],
-    name: 'A member without a PII name shows the Postgres name',
+    name: 'A member without a PII name gets a null name, not the Postgres name',
     category: 'Unmigrated data',
     priority: 'High',
     pre: 'A team user that has no PII NAME row (PII DB lookup) and a viewer in the same app.',
@@ -378,16 +395,14 @@ export const VN_CASES: M2fnCase[] = [
     steps: [
       'Find, read-only, a team user with no PII NAME row.',
       'As that user, GET /v1/user/app_launch; as the viewer, GET /v1/user/fetch_profile?ref=<user>.',
-      'Compare both names with Postgres (boolean, read-only).',
     ],
-    validate:
-      'Both replies show a name equal to the Postgres value, no error. Fallback recorded (M2FNQ-46: Aisle shows null instead).',
-    why: 'Members not yet copied to PII must still see a name; a null would break the apps.',
-    expected: `DirectFields.read returns FieldStore.fetch || legacy (${CODE}: direct_fields.rb:7-14; profile_hydrator.rb:23).`,
+    validate: 'Both replies answer without a server error and first_name is null (no Postgres fallback).',
+    why: 'Shows what members missing in PII see now that the Postgres fallback is gone.',
+    expected: `${CODE}: DirectFields.read returns FieldStore.fetch with no legacy fallback since bbc3e753c "no legacy fallback" (${REF_R4}: direct_fields.rb:7-11; profile_hydrator.rb:30-38). Whether Dev’s 24-Nov “no such members” decision also holds for Vernacs is M2FNQ-58.`,
     db: DB,
     dbCheck: true,
-    deps: ['M2FNQ-46'],
-    evidence: `${REF}: services/pii/direct_fields.rb:7-14; profile_hydrator.rb:22-35.`,
+    deps: ['M2FNQ-58'],
+    evidence: `${REF_R4}: services/pii/direct_fields.rb; profile_hydrator.rb (commit bbc3e753c). Every approved team user has a PII name (read-only DB, ${SEEN_R4}).`,
   }),
   vc({
     id: 'M2FN-VCMS-001',
@@ -399,15 +414,15 @@ export const VN_CASES: M2fnCase[] = [
     pre: `${FLAGS} ${ADMIN} ${RESTORE}`,
     data: D_DEF,
     steps: [
-      'Make D divergent.',
-      'As the admin: GET /admin/member/fetch_complete_info?ref=<D>, GET /admin/users/<D>, GET /admin/member/search?ref=<D> (app-name header).',
+      'Rename D (CMS) to a run-unique fake name.',
+      'For each view — GET /admin/member/fetch_complete_info?ref=<D>, GET /admin/users/<D>, GET /admin/member/search?ref=<D> (app-name header) — DELETE D’s PII name cache key first, call the view as the admin, then GET the key.',
     ],
-    validate: 'The name in all three replies is the PII form, never the double-space form.',
+    validate: `The name in all three replies is the new name; after each view ${THROUGH_PII}. A member/search error is recorded (M2FNQ-56).`,
     why: 'Moderators must see the same name as the members do.',
     expected: `Admin views use the PII getter (${CODE}: profile_response.rb:8-9, 39-41; members_controller.rb:2-24). Staging 2026-11-11: member/search answered 500 (M2FNQ-56).`,
     deps: ['M2FNQ-56'],
     writes: true,
-    evidence: `${REF}: admin/members_controller.rb:2-30; pending_controller.rb:29-32; concerns/profile_response.rb.`,
+    evidence: `${REF}: admin/members_controller.rb:2-30; pending_controller.rb:29-32; concerns/profile_response.rb. ${MARKER_27NOV('the CMS /admin/users/:ref and fetch_complete_info')}`,
   }),
   vc({
     id: 'M2FN-VCMS-002',
@@ -450,6 +465,7 @@ export const VN_CASES: M2fnCase[] = [
     db: DB,
     dbCheck: true,
     writes: true,
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:2547-2556; user_controller.rb:113-116.`,
   }),
   vc({
@@ -475,6 +491,7 @@ export const VN_CASES: M2fnCase[] = [
     dbCheck: true,
     deps: ['M2FNQ-52'],
     writes: true,
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: profile.rb:2201, 2547-2556; account/timer.rb:109-118.`,
   }),
   vc({
@@ -498,6 +515,7 @@ export const VN_CASES: M2fnCase[] = [
     expected: `${CODE}: chat/message.rb:49-121 (sender_name = profile_sender.first_name, no mask).`,
     deps: ['M2FNQ-34', 'M2FNQ-38', 'M2FNQ-54'],
     writes: true,
+    outOfScope: HIDE_OUT_OF_SCOPE,
     evidence: `${REF}: chat/message.rb:49-121; config/routes.rb:102.`,
   }),
   vc({
@@ -530,15 +548,15 @@ export const VN_CASES: M2fnCase[] = [
     data: `${D_DEF} D is the counterpart in the activity list of the other team user.`,
     steps: [
       'Pick the filter of the existing relation (likes_sent, likes_received, blocked_self, …).',
-      'Make D divergent.',
-      'As the admin, GET /admin/member/user_activity_v1?ref=<other>&filter=<filter> and find D’s row.',
+      'Rename D (CMS) to a run-unique fake name; DELETE D’s PII name cache key.',
+      'As the admin, GET /admin/member/user_activity_v1?ref=<other>&filter=<filter>, find D’s row; GET the key.',
     ],
-    validate: 'D’s from_name / to_name is the PII form, never the double-space form.',
+    validate: `D’s from_name / to_name is the new name; ${THROUGH_PII}.`,
     why: 'Joined admin rows can easily read the Postgres column; moderators must see the PII name.',
     expected: `Pii::ProfileNameProjection reads the PII name per row (${CODE}: concerns/pii/profile_name_projection.rb:10-14).`,
     deps: ['M2FNQ-34'],
     writes: true,
-    evidence: `${REF}: action/like.rb:430-456, 688-707; action/block.rb:52-98; admin/members_controller.rb:173-216.`,
+    evidence: `${REF}: action/like.rb:430-456, 688-707; action/block.rb:52-98; admin/members_controller.rb:173-216. ${MARKER_27NOV('the CMS user_activity_v1 filters likes_received, blocked_self, user_passed and likes_sent (team-only lists)')}`,
   }),
   // ---- VW1 writes --------------------------------------------------------------------------------------------------
   vc({
@@ -607,48 +625,49 @@ export const VN_CASES: M2fnCase[] = [
     id: 'M2FN-VCMW-002',
     module: M.cmw,
     apis: ['FN-VCM-043'],
-    name: 'A CMS rename with extra inner spaces leaves Postgres and PII different',
+    name: 'A CMS rename with a double inner space is stored the same in Postgres and PII',
     category: 'Validation',
     priority: 'High',
-    pre: `${ADMIN} ${RESTORE}`,
+    pre: `${ADMIN} ${REDIS} ${RESTORE}`,
     data: 'A run-unique fake name with a double inner space ("Qa␣␣Zy…").',
     steps: [
       'Rename the user to the double-space name.',
-      'Compare Postgres (boolean), the CMS view and the app view.',
+      'Check Postgres (yes / no: the double-space value).',
+      'DELETE the user’s PII name cache key, read the CMS view (a fresh PII read), then the app view (app_launch).',
     ],
     validate:
-      'Recorded (M2FNQ-36): Postgres keeps the double space; PII and every getter view show the single-space form.',
-    why: 'Two different stored names for one member make search and every Postgres path disagree with the apps.',
-    expected: `${CODE}: profile.rb:3053 (strip only) vs services/pii/fields.rb:13 (collapse whitespace).`,
+      'Postgres keeps the double space; the fresh CMS view and the app view show the double-space form (the same value as Postgres).',
+    why: 'Two different stored names for one member would make search and every Postgres path disagree with the apps.',
+    expected: `Postgres strips only the ends (profile.rb:3053); PII keeps the value as sent since the 26-Nov revert (${REF_R4}: services/pii/fields.rb). ${SEEN_R4}: the CMS view showed the double-space form, not the single-space one. M2FNQ-36 answered.`,
     db: DB,
     dbCheck: true,
     deps: ['M2FNQ-36'],
     writes: true,
-    evidence: `${REF}: profile.rb:3053; services/pii/fields.rb:9-18.`,
+    evidence: `${REF_R4}: profile.rb update_data_by_admin!; services/pii/fields.rb. ${SEEN_R4}.`,
   }),
   vc({
     id: 'M2FN-VCMW-003',
     module: M.cmw,
     apis: ['FN-VCM-043'],
-    name: 'A blank or spaces-only CMS name is refused and nothing changes',
+    name: 'A blank or spaces-only CMS name answers 500 and nothing changes',
     category: 'Validation',
     priority: 'High',
-    pre: `${ADMIN} ${RESTORE}`,
+    pre: `${ADMIN} PII DB read access. ${RESTORE}`,
     data: 'first_name "" and "   ".',
     steps: [
-      'POST /admin/update_profile with first_name "".',
-      'Repeat with "   ".',
-      'Read the name (CMS view and Postgres).',
+      'Note the PII NAME row (update time and ciphertext fingerprint) of the team user.',
+      'POST /admin/update_profile with first_name "", then with "   ".',
+      'Read the name (CMS view and Postgres yes / no) and the PII NAME row again.',
     ],
     validate:
-      '422 {status:false, message:"Unable to save or retrieve this information. Please try again.", is_backend_error:true}; the name is unchanged.',
-    why: 'An empty name would break every screen that shows the member.',
-    expected: `PII normalise raises ValidationError on blank → render_pii_error 422 and the save is rolled back (${CODE}: fields.rb:16; application_controller.rb:9-14). Staging 2026-11-11 answered 500 instead (M2FNQ-57).`,
+      '500 for both values (no stack trace or file path in the reply; the body is recorded); the CMS view and Postgres keep the original name; the PII NAME row is unchanged (same fingerprint and update time).',
+    why: 'An empty name would break every screen that shows the member; a refused save must change nothing.',
+    expected: `500 and nothing changed (user decision 27-Nov — M2FNQ-57 answered). ${CODE}: PII normalise rejects blank (fields.rb).`,
     db: DB,
     dbCheck: true,
     deps: ['M2FNQ-57'],
     writes: true,
-    evidence: `${REF}: services/pii/fields.rb:9-18; application_controller.rb:9-14.`,
+    evidence: `User decision 2026-11-27; ${SEEN_R4}; ${REF_R4}: services/pii/fields.rb.`,
   }),
   vc({
     id: 'M2FN-VCMW-004',
@@ -742,44 +761,44 @@ export const VN_CASES: M2fnCase[] = [
     id: 'M2FN-VSRC-001',
     module: M.src,
     apis: ['FN-VCM-045', 'FN-VCM-010'],
-    name: 'CMS member search matches the Postgres name (bypass), then shows the PII name',
+    name: 'CMS member search finds a member by the exact PII name',
     category: 'Integration & consistency',
     priority: 'High',
     pre: `${ADMIN} ${RESTORE}`,
-    data: `${D_DEF} Every search also filters by D’s ref, so no other member can appear.`,
+    data: 'A team user renamed (CMS) to a run-unique fake name. Every search also filters by the user’s ref, so no other member can appear.',
     steps: [
-      'Make D divergent.',
-      'GET /admin/member/search?ref=<D>&first_name=<double-space form>.',
-      'GET /admin/member/search?ref=<D>&first_name=<single-space form>.',
+      'Rename the user (CMS) to the run-unique fake name.',
+      'GET /admin/member/search?ref=<user>&first_name=<the exact name>.',
+      'GET /admin/member/search?ref=<user>&first_name=<the first half of the name>.',
     ],
     validate:
-      'Recorded (M2FNQ-36): the double-space search finds D and shows the single-space PII name; the single-space search finds nothing.',
-    why: 'Staff search by name; a search on the Postgres copy misses members whose PII name differs.',
-    expected: `${CODE}: filter_by_first_name = account_profiles.first_name ILIKE (profile.rb:260, 771-776); displayed name through the getter (members_controller.rb:15).`,
-    deps: ['M2FNQ-56', 'M2FNQ-36'],
+      'The exact-name search lists the user with the new name. The half-name search result is recorded (M2FNQ-59: finding nobody would confirm the exact PII search). A 500 is recorded (M2FNQ-56); the reply time is recorded, never asserted (the Member tab search is slow for common names — ticket logged 27-Nov).',
+    why: 'Staff look members up by name; the search must find the name the members actually see.',
+    expected: `${CODE}: search_user_by_params → by_pii_first_name → PII NAME search (${REF_R4}: profile.rb:772-790, commit 7116b15cf); displayed name through the getter (members_controller.rb:15).`,
+    deps: ['M2FNQ-56', 'M2FNQ-59'],
     writes: true,
-    evidence: `${REF}: profile.rb:260, 771-776; admin/members_controller.rb:2-24.`,
+    evidence: `${REF_R4}: profile.rb:772-790; admin/members_controller.rb:2-24.`,
   }),
   vc({
     id: 'M2FN-VSRC-002',
     module: M.src,
     apis: ['FN-VCM-046', 'FN-VCM-017'],
-    name: 'CMS profile search behaves the same',
+    name: 'CMS profile search finds a member by the exact PII name',
     category: 'Integration & consistency',
     priority: 'Medium',
     pre: `${ADMIN} ${RESTORE}`,
-    data: `${D_DEF} The run-unique name makes D the only possible match.`,
+    data: 'A team user renamed (CMS) to a run-unique fake name, so it is the only possible match.',
     steps: [
-      'Make D divergent.',
-      'GET /admin/members/search_profiles?first_name=<double-space form>, then with the single-space form.',
+      'Rename the user (CMS) to the run-unique fake name.',
+      'GET /admin/members/search_profiles?first_name=<the exact name> (app-name header) and find the user in the list.',
     ],
     validate:
-      'Recorded (M2FNQ-36): the double-space form lists D (shown with the PII name); the single-space form lists nobody.',
+      'The exact-name search lists the user, shown with the new name. The reply time is recorded, never asserted (the Member tab search is slow / 504 for common names — ticket logged 27-Nov; the run-unique name is not common). No half-name search here: this search has no ref filter, so a partial match could list other members (the half-name check is in M2FN-VSRC-001).',
     why: 'Same risk as the member search, on the second CMS search screen.',
-    expected: `${CODE}: profile.rb:1009-1015 (filter_by_first_name), profile_response.rb:122-124.`,
-    deps: ['M2FNQ-36'],
+    expected: `${CODE}: search_profiles_by_params → by_pii_first_name → PII NAME search (${REF_R4}: profile.rb:1022-1029, commit 7116b15cf); profile_response.rb:122-124.`,
+    deps: ['M2FNQ-59'],
     writes: true,
-    evidence: `${REF}: profile.rb:1009-1015.`,
+    evidence: `${REF_R4}: profile.rb:1022-1029. ${MARKER_27NOV('the CMS search_profiles (found by the PII name, not by the marker)')}`,
   }),
   // ---- VX2 PII field cache -----------------------------------------------------------------------------------------
   vc({
@@ -941,8 +960,11 @@ export const VN_CASES: M2fnCase[] = [
     priority: 'High',
     pre: 'Dev window: pii_name_read off for one app (M2FN_VN_FLAG_WINDOW=<App>:read_off, M2FNQ-47).',
     data: D_DEF,
-    steps: ['Make D divergent in that app.', 'Read D through fetch_profile, app_launch and the CMS view.'],
-    validate: 'Every view shows the double-space Postgres form.',
+    steps: [
+      'During the write-flag-off part of the window, rename D through the CMS (Postgres changes, PII keeps the old name — VFLG-002).',
+      'With the read flag off, read D through fetch_profile, app_launch and the CMS view.',
+    ],
+    validate: 'Every view shows the new Postgres name, not the PII name.',
     why: 'The flag is the rollback switch; it must really switch the source.',
     expected: `${CODE}: services/pii/config.rb (enabled? per call), direct_fields.rb:9.`,
     deps: ['M2FNQ-47'],
@@ -973,16 +995,16 @@ export const VN_CASES: M2fnCase[] = [
     id: 'M2FN-VERR-001',
     module: M.flg,
     apis: ['FN-VRN-022', 'FN-VCM-043'],
-    name: 'PII unavailable: reads fall back, writes fail cleanly',
+    name: 'PII unavailable: reads and writes fail cleanly, with no Postgres fallback',
     category: 'Resilience',
     priority: 'High',
     pre: 'Dev outage window for the PII service (M2FN_VN_PII_OUTAGE_WINDOW=<App>, M2FNQ-47).',
     data: 'A run-unique fake name.',
     steps: ['Read a team user’s own and others’ views.', 'Rename the user through the CMS.'],
     validate:
-      'Reads show the Postgres name; the rename answers 503 {status:false, is_backend_error:true} and Postgres is unchanged.',
+      'Reads answer an error without a stack trace and never show the Postgres name; the rename answers 503 {status:false, is_backend_error:true} and Postgres is unchanged.',
     why: 'An outage must not break the apps or half-save a name.',
-    expected: `${CODE}: direct_fields.rb:11-13 (UnavailableError → legacy); application_controller.rb:11-14 (503).`,
+    expected: `${CODE}: since bbc3e753c "no legacy fallback" UnavailableError is no longer rescued on reads (${REF_R4}: direct_fields.rb; profile_hydrator.rb); application_controller.rb:11-14 (503).`,
     deps: ['M2FNQ-47'],
     status: 'WAITING',
     writes: true,
@@ -992,20 +1014,21 @@ export const VN_CASES: M2fnCase[] = [
     id: 'M2FN-VAPP-001',
     module: M.app,
     apis: ['FN-VRN-002', 'FN-VRN-022'],
-    name: 'Every in-scope app shows the PII name',
+    name: 'Every in-scope app reads the name through the PII service',
     category: 'Regression',
     priority: 'High',
     pre: `${FLAGS} One test per app (Anbe, Arike, Neene, Neetho). The app needs a team user that already has a PII name and a second user as viewer — every in-scope app has one (seen on staging 2026-11-12), so no PII name is created. ${ADMIN} ${RESTORE}`,
     data: `${D_DEF} A D whose name is not hidden comes first; a hidden D is un-hidden for the case (put back in teardown).`,
     steps: [
-      'Make sure D’s name is not hidden (toggle off when on), then make D divergent in the app.',
-      'As the viewer, fetch_profile of D; as D, app_launch.',
+      'Make sure D’s name is not hidden (toggle off when on), then rename D (CMS) to a run-unique fake name.',
+      'DELETE D’s PII name cache key; as the viewer, fetch_profile of D; GET the key.',
+      'DELETE the key again; as D, app_launch; GET the key.',
     ],
-    validate: 'Both show the PII form. An app without such users → Blocked with that reason.',
+    validate: `Both show the new name; after each view ${THROUGH_PII}. An app without such users → Blocked with that reason.`,
     why: 'Each app has its own tenant and flag; one wrong app setting would only show in that app.',
     expected: `${CODE}: per-app tenant (app_lists.pii_tenant_id) and flag (app_features).`,
     writes: true,
-    evidence: `${REF}: services/pii/tenant_resolver.rb; config.rb.`,
+    evidence: `${REF}: services/pii/tenant_resolver.rb; config.rb. Arike only: ${MARKER_27NOV('fetch_profile and app_launch')}`,
   }),
   vc({
     id: 'M2FN-VSWP-001',
@@ -1015,18 +1038,19 @@ export const VN_CASES: M2fnCase[] = [
     category: 'Regression',
     priority: 'High',
     pre: `${FLAGS} ${TEAM} ${ADMIN}`,
-    data: 'One Playwright test per callable inventory row (m2-pii-firstname/scripts/m2fn-vernac-sweep.ts). The member is a team user; its current name is read from the CMS view (PII getter) first.',
+    data: 'One Playwright test per callable inventory row (m2-pii-firstname/scripts/m2fn-vernac-sweep.ts). The member is a team user; with M2FN_VN_RUN=true it is renamed (CMS) to a run-unique fake name first (restored afterwards); its current name is read from the CMS view (PII getter).',
     steps: [
       'Pick the row’s caller and member (own rows: the user itself; relation rows: an existing relation between team users).',
-      'Call the row’s API as its caller with the app-name header.',
-      'Find the member’s name in the reply and compare it with the CMS view.',
+      'With M2FN_VN_RUN=true: rename the member and DELETE its PII name cache key.',
+      'Call the row’s API as its caller with the app-name header; find the member’s name in the reply and compare it with the CMS view.',
+      'With M2FN_VN_RUN=true: GET the member’s PII name cache key.',
     ],
     validate:
-      'The name equals the CMS view (PII getter). A row whose relation does not exist, or whose reply does not list the member, blocks with that reason.',
+      'The name equals the CMS view (PII getter). With M2FN_VN_RUN=true the member’s PII name cache key is filled again with the name after the call (the row read it through the PII service). A row whose relation does not exist, or whose reply does not list the member, blocks with that reason.',
     why: 'Catches any route that reads another source, without a deep case per route.',
     expected: `${CODE}: per-row evidence in the inventory; flags ${SEEN}.`,
     deps: ['M2FNQ-35'],
-    evidence: `${REF}; m2-pii-firstname/docs/firstname-inventory.json, m2fn-vernac-sweep.ts.`,
+    evidence: `${REF}; m2-pii-firstname/docs/firstname-inventory.json, m2fn-vernac-sweep.ts. ${MARKER_27NOV('of the swept rows: fetch_own_info, active_conversation_list, linked_conversation_list, list_all_requests and the CMS connections fetch_messages')} The other swept rows (edit_profile, update_interests, story, fetch_connected_profiles, download_profile_details) were not part of that check.`,
   }),
 ];
 
@@ -1038,6 +1062,7 @@ export const VN_PARAM_CASES = new Set(['M2FN-VAPP-001', 'M2FN-VSWP-001']);
 // ---- Coverage matrix (vernac paths × the same edge cases as Aisle) ---------------------------------------------------
 const NA = (why: string) => `N/A – ${why}`;
 const all = (v: string) => Array(14).fill(v) as string[];
+const HIDE_NA = NA(HIDE_OUT_OF_SCOPE);
 
 /** Cells in the order of EDGES (m2fn-firstname-cases.data.ts). */
 export const VN_MATRIX_CELLS: Record<string, string[]> = {
@@ -1047,10 +1072,10 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
     'VPRF-002',
     'VPRF-002',
     'VCMW-001',
-    'VHID-002',
+    HIDE_NA,
     'VOWN-004',
     'Waiting – VERR-001',
-    'VHID-002',
+    HIDE_NA,
     NA('single read'),
     'VCMW-001',
     'VCMW-002, VCMW-006',
@@ -1063,10 +1088,10 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
     'VLST-002',
     'VLST-001',
     'VLST-002',
-    'VLST-004',
+    HIDE_NA,
     'VOWN-004',
     'Waiting – VERR-001',
-    'VLST-004',
+    HIDE_NA,
     NA('nine team numbers cannot make 51 users'),
     'VLST-002',
     'VCMW-002',
@@ -1076,13 +1101,13 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
   V3: [
     'VCHT-001',
     'Waiting – VFLG-001',
-    'VCHT-002',
-    'VCHT-002',
     'VCHT-001',
-    'VCHT-002',
+    'VCHT-001',
+    'VCHT-001',
+    HIDE_NA,
     NA('same fallback as V4 (VOWN-004)'),
     'Waiting – VERR-001',
-    'VCHT-002',
+    HIDE_NA,
     NA('one conversation per entry'),
     'VCHT-001',
     NA('display only'),
@@ -1098,7 +1123,7 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
     NA('own name is never masked (VOWN-001)'),
     'VOWN-004',
     'Waiting – VERR-001',
-    'VOWN-001',
+    HIDE_NA,
     NA('per-record reads'),
     'VCMW-001',
     'VCMW-006',
@@ -1106,21 +1131,9 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
     'VOWN-002, VOWN-003',
   ],
   V5: [
-    'VHID-002',
-    'Waiting – VFLG-001',
-    NA('no own cache'),
-    NA('no own cache'),
-    NA('resolved on each call'),
-    'VHID-002',
-    NA('initial of the fallback name'),
-    'Waiting – VERR-001',
-    'VHID-001, VHID-002',
-    NA('single user'),
-    'VHID-002',
-    NA('initial only'),
-    NA('app route'),
-    'VHID-001, Blocked – VHID-004',
-  ],
+    ...Array(13).fill(HIDE_NA),
+    'Blocked – VHID-004 (push only); the hide cases are out of PII scope (user decision 27-Nov)',
+  ] as string[],
   V6: [
     'VPRJ-001',
     'Waiting – VFLG-001',
@@ -1155,13 +1168,13 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
   ],
   VS1: [
     'VSRC-001',
-    NA('Postgres search ignores the flag'),
+    'Gap – search with the read flag off is not covered (the search goes through the PII service since 7116b15cf)',
     NA('no cache'),
     NA('no cache'),
     'VSRC-001',
     NA('search only'),
-    NA('Postgres search'),
-    NA('no PII call to match'),
+    NA('a member without a PII name: see VOWN-004 (M2FNQ-58)'),
+    'Gap – a PII outage during a search is not covered',
     NA('admin views are never masked'),
     NA('limit 100'),
     'VSRC-001',
@@ -1191,10 +1204,10 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
     'VPRF-002',
     'VPRF-002',
     'VCMW-001',
-    'VHID-002',
+    HIDE_NA,
     NA('nil is never cached'),
     NA('cache only'),
-    'VHID-002',
+    HIDE_NA,
     NA('one key per user'),
     'VCMW-001, VCAC-001',
     NA('stored as written'),
@@ -1232,22 +1245,7 @@ export const VN_MATRIX_CELLS: Record<string, string[]> = {
     'VRDK-002',
     'VRDK-001',
   ],
-  VX7: [
-    'VHID-003',
-    NA('hide bypass only'),
-    NA('no cache'),
-    NA('no cache'),
-    NA('hide bypass only'),
-    'VHID-003',
-    NA('hide bypass only'),
-    NA('hide bypass only'),
-    'VHID-003',
-    NA('10 messages per page'),
-    NA('hide bypass only'),
-    NA('display only'),
-    NA('app route'),
-    'VHID-003',
-  ],
+  VX7: all(HIDE_NA),
   VX8: all(NA('curator job; not callable through an API')),
   VX9: [
     'Blocked – VSPK-001 (M2FNQ-55)',

@@ -322,9 +322,11 @@ function casesSheet(wb: ExcelJS.Workbook, d: M2fnDesign, keep: Map<string, Recor
     { header: 'Dev Review Comments', width: 36 },
   ];
   const deps = (c: M2fnDesignCase) =>
-    c.deps
-      .map((q) => `${q} (${QUESTIONS.find((x) => x.id === q)?.answer ? 'answered' : 'open'})`)
-      .join('\n') || '—';
+    [
+      ...(c.outOfScope ? [`Out of scope: ${c.outOfScope}`] : []),
+      ...(c.blockedReason ? [`Blocked (decision): ${c.blockedReason}`] : []),
+      ...c.deps.map((q) => `${q} (${QUESTIONS.find((x) => x.id === q)?.answer ? 'answered' : 'open'})`),
+    ].join('\n') || '—';
   const rows = d.cases.map((c, i) => {
     const refs = c.apis.map((a) => d.refs.get(a)!);
     const k = keep.get(c.id) ?? {};

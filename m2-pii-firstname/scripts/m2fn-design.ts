@@ -119,7 +119,9 @@ const slug = (s: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
 
-export const automatable = (c: { mode: string }) => c.mode !== 'Manual';
+/** A case gets a test unless it is manual or out of scope (NOT APPLICABLE rows have no test). */
+export const automatable = (c: { mode: string; outOfScope?: string | undefined }) =>
+  c.mode !== 'Manual' && !c.outOfScope;
 
 export function buildM2fnDesign(root: string = ROOT): M2fnDesign {
   const apis = parseM2fnInventory(root);
@@ -140,11 +142,13 @@ export function buildM2fnDesign(root: string = ROOT): M2fnDesign {
     const accessOpen = c.deps.some(
       (d) => OPEN.has(d) && QUESTIONS.find((q) => q.id === d)?.kind === 'Access / environment',
     );
-    const status: Status = c.blockedReason
-      ? 'BLOCKED'
-      : c.status === 'NOT RUN' && !accessOpen
-        ? 'NOT RUN'
-        : statusFromDeps(c.deps);
+    const status: Status = c.outOfScope
+      ? 'NOT APPLICABLE'
+      : c.blockedReason
+        ? 'BLOCKED'
+        : c.status === 'NOT RUN' && !accessOpen
+          ? 'NOT RUN'
+          : statusFromDeps(c.deps);
     const automation: Automation = !automatable(c)
       ? 'NOT AUTOMATED'
       : status === 'NOT RUN'

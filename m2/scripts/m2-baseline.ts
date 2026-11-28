@@ -616,7 +616,7 @@ const RULES: Record<string, Rule> = {
       pre: `${GATE_OFF_PRE} ${accountPre(a)}`,
       data: writes
         ? `A new fake ${fields(a.id === 'API-060' ? ['PHONE'] : input)} written through this API; otherwise the fake values the account was onboarded with.`
-        : 'The fake first name, email and phone the suite’s own account was onboarded with (letters-only name, lower-case email on the test domain, +91 10xxxxxxxx number).',
+        : 'The fake first name, email and phone the suite’s own account was onboarded with (a letters-only fake name — the suite’s choice; NAME has no character rule since the 26-Nov revert — lower-case email on the test domain, +91 10xxxxxxxx number).',
       steps: [
         'Log in as a fake test account the suite created (+91 10xxxxxxxx, never 106…; OTP 1234).',
         writes
@@ -630,7 +630,7 @@ const RULES: Record<string, Rule> = {
       validate:
         'Gate off (today): the value read back equals the value written / onboarded; no 5xx; no other test account’s data; no unlisted personal-data field. A reply that carries no own first name is noted "value part not checkable" (not value-verified — only the anchor and the own-profile read-back decide). Gate on → PII value: waiting (M2Q-43).',
       why: 'Read gates (switches that make the app read personal data from the PII service instead of its own database) are OFF on staging today. Writes must still land correctly and nothing else may leak, otherwise users would see wrong or other people’s data.',
-      expected: `Gate OFF (staging today, M2Q-02): no server error (5xx); the value read back is exactly the fake value written or onboarded (first name exact — fake names are letters only; email exact — plain lower-case fake email; phone shown to the owner = the login number in an accepted form); no other test account’s name, email or phone; no personal-data field with a real-looking value that the Dev inventory does not list for this API (${fields(a.fields)}). Gate ON → PII value: waiting for Dev to enable the read gates (M2Q-43).${a.fields.includes('EMAIL') ? ' Email reads also need a local email_id (Dev doc).' : ''}`,
+      expected: `Gate OFF (staging today, M2Q-02): no server error (5xx); the value read back is exactly the fake value written or onboarded (first name exact — the suite’s fake names are letters only, although NAME has no character rule since the 26-Nov revert; email exact — plain lower-case fake email; phone shown to the owner = the login number in an accepted form); no other test account’s name, email or phone; no personal-data field with a real-looking value that the Dev inventory does not list for this API (${fields(a.fields)}). Gate ON → PII value: waiting for Dev to enable the read gates (M2Q-43).${a.fields.includes('EMAIL') ? ' Email reads also need a local email_id (Dev doc).' : ''}`,
       evidence: `QA lead answer M2Q-02 (2026-10-24); Dev doc "Field behavior"${isTestRoute(a) ? '; M2Q-35 answer (test-route write updates PII and the app profile — from code, confirm with Dev)' : ''}.`,
       db: 'API-level only. Storage checks are separate DB cases (currently on hold).',
       priority: ['G2', 'G3', 'G4'].includes(g(a)) ? 'High' : 'Medium',

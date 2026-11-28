@@ -9,7 +9,7 @@ export const READ_CASES: TestCaseCatalog = {
     why: 'Reading back exactly what was saved is the basic promise of the service.',
     steps: ['Save a fake name for a new fake user', 'Send a read request asking for NAME', 'Check the reply'],
     expected: '200 OK. Count is 1. The single item has that user ID, field NAME and exactly the saved name.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User <letters>"} · ${READ} {"user_id":"<same user>","field_names":["NAME"]}`,
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>"} · ${READ} {"user_id":"<same user>","field_names":["NAME"]}`,
     validation: [
       'Status is 200',
       'Reply data has the same user ID and count 1',
@@ -29,7 +29,7 @@ export const READ_CASES: TestCaseCatalog = {
     ],
     expected:
       '200 OK. Count is 1 and only the NAME item is returned, with the saved name. Seen on staging on 2026-10-01.',
-    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"QA Automation User"} · ${READ} {"user_id":"<same user>","field_names":["NAME","EMAIL"]}`,
+    request: `${SAVE} {"user_id":"<new fake user>","field":"NAME","value":"Qa<letters>"} · ${READ} {"user_id":"<same user>","field_names":["NAME","EMAIL"]}`,
     validation: [
       'Status is 200 and count is 1',
       'Only a NAME item is returned',
@@ -50,7 +50,7 @@ export const READ_CASES: TestCaseCatalog = {
     ],
     expected:
       'The first read gets 404 Not Found with the message “PII value not found” and the error code PII_NOT_FOUND (seen on staging). After the save, the read returns 200 with the saved name.',
-    request: `${READ} {"user_id":"<new fake user>","field_names":["NAME"]} · ${SAVE} {"user_id":"<same user>","field":"NAME","value":"QA Automation User"} · ${READ} (again)`,
+    request: `${READ} {"user_id":"<new fake user>","field_names":["NAME"]} · ${SAVE} {"user_id":"<same user>","field":"NAME","value":"Qa<letters>"} · ${READ} (again)`,
     validation: [
       'First read: status 404, error code PII_NOT_FOUND, message “PII value not found”, no data',
       'Save succeeds (201)',
@@ -132,5 +132,26 @@ export const READ_CASES: TestCaseCatalog = {
     ],
     type: 'Negative',
     priority: 'Medium',
+  },
+  'AISLE-RD-010': {
+    what: 'Reads and bulk reads the NAME of one fake user that an earlier QA run saved on 23 Nov 2026, before the short-lived letters-only rule (NAME has no character rule since the 26-Nov revert). That fake name contains spaces (“QA Automation User Accfgb”).',
+    why: 'Aisle already stores many names with spaces. Dev decided on 2026-11-26 that names saved earlier must keep working; if they were hidden, changed or broken, existing profiles would lose their names.',
+    steps: [
+      'Read the old fake user’s NAME',
+      'Bulk read (read many users in one request) the same user and field',
+      'Compare both values with the name saved on 23 Nov 2026',
+    ],
+    expected:
+      '200 OK with count 1 on both the read and the bulk read, each returning exactly “QA Automation User Accfgb”, the name saved on 23 Nov 2026. Seen on staging on 2026-11-27 (probe P-1); Dev decision of 2026-11-26: names saved earlier keep working.',
+    request: `${READ} {"user_id":"qa-auto-20261123t040751-256b-w0-1-rd1","field_names":["NAME"]} · POST /api/v1/pii-test/batch/read {"user_ids":["<same user>"],"fields":["NAME"]}`,
+    validation: [
+      'Read: 200, count 1, the old name unchanged',
+      'Bulk read: 200, count 1, the old name unchanged',
+    ],
+    type: 'Positive',
+    priority: 'High',
+    preconditions:
+      'Uses fixed fake test data from the 23 Nov 2026 run (AISLE-RD-001 of qa-auto-20261123t040751-256b).',
+    endpoint: 'crossEndpoint',
   },
 };

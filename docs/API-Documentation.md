@@ -2,7 +2,7 @@
 
 # Aisle API Documentation
 
-Every Aisle API: what it does, how to call it, the path a request takes through the code, and which data it reads and writes. 590 endpoints · staging `https://testa2.aisle.co` · generated 2026-11-20.
+Every Aisle API: what it does, how to call it, the path a request takes through the code, and which data it reads and writes. 590 endpoints · staging `https://testa2.aisle.co` · generated 2026-11-27.
 
 The same content is published as a website from the [API_Guide](https://github.com/vidheybhogadi/API_Guide) repository.
 
@@ -239,7 +239,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** Read · **Code** `app/controllers/v1/pii_integration_controller.rb; config/routes.rb#L18`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -289,7 +289,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** Write / update PII · **Code** `app/controllers/v1/pii_integration_controller.rb; config/routes.rb#L19`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -336,7 +336,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** Batch read · **Code** `app/controllers/v1/pii_integration_controller.rb; config/routes.rb#L21`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -388,7 +388,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** Batch read · **Code** `app/controllers/v1/pii_integration_controller.rb; config/routes.rb#L20`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -439,7 +439,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** Read (name source diagnostic) · **Code** `app/controllers/v1/pii_integration_controller.rb; config/routes.rb#L22`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -533,7 +533,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (hide/unhide name) · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L94`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -577,7 +577,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Write / update PII · **Code** `app/controllers/v1/sessions_controller.rb; config/routes.rb#L153`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -691,7 +691,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Write / update PII · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L154`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -756,7 +756,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Delete account (reads PII for cleanup) · **Code** `app/controllers/v1/sessions_controller.rb; config/routes.rb#L155`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -811,7 +811,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app (before login) · **Auth** None — provider signature · **Operation** Write / update PII · **Code** `app/controllers/v1/sessions_controller.rb; config/routes.rb#L160`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-23) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-23) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -865,7 +865,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Write / update PII · **Code** `app/controllers/v1/sessions_controller.rb; config/routes.rb#L161`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -923,7 +923,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app (before login) · **Auth** None — provider signature · **Operation** Login (reads/writes PII) · **Code** `app/controllers/v1/sessions_controller.rb; config/routes.rb#L164`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-23) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-23) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -970,7 +970,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Write / update PII · **Code** `app/controllers/web/sessions_controller.rb; config/routes.rb#L365`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1083,7 +1083,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Write / update PII · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L366`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1144,7 +1144,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Delete account (reads PII for cleanup) · **Code** `app/controllers/web/sessions_controller.rb; config/routes.rb#L367`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1196,7 +1196,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Delete account (reads PII for cleanup) · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L98`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1240,7 +1240,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Delete account (reads PII for cleanup) · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L99`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1278,7 +1278,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Write / update PII · **Code** `app/controllers/v1/sessions_controller.rb; config/routes.rb#L156`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1408,7 +1408,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L68`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1457,7 +1457,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** None — provider signature · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L69`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1496,7 +1496,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L70`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1610,7 +1610,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L73`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1667,7 +1667,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L75`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1772,7 +1772,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L76`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1816,7 +1816,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L83`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1878,7 +1878,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/app_releases_controller.rb; config/routes.rb#L275`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -1964,7 +1964,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read (POST) · **Code** `app/controllers/v1/app_releases_controller.rb; config/routes.rb#L276`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2046,7 +2046,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/app_releases_controller.rb; config/routes.rb#L277`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2150,7 +2150,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L350`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2207,7 +2207,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L351`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2249,7 +2249,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Partner system (InfoEdge) · **Auth** INFOEDGE_PROFILE_API_TOKEN · **Operation** Read · **Code** `app/controllers/api/external_controller.rb; config/routes.rb#L672`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2324,7 +2324,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L58`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2383,7 +2383,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L59`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2436,7 +2436,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L60`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2502,7 +2502,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L61`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2568,7 +2568,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L71`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2620,7 +2620,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L72`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2672,7 +2672,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L77`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2731,7 +2731,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L78`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2778,7 +2778,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L133`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2826,7 +2826,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L134`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2878,7 +2878,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L135`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2924,7 +2924,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read (POST) · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L141`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -2973,7 +2973,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L173`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3039,7 +3039,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L184`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3097,7 +3097,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read (POST) · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L188`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-23) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-23) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3141,7 +3141,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/speed_dating_controller.rb; config/routes.rb#L302`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3176,7 +3176,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/advertisement_controller.rb; config/routes.rb#L310`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3222,7 +3222,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L312`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3270,7 +3270,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Batch read · **Code** `app/controllers/web/invites_controller.rb; config/routes.rb#L343`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3325,7 +3325,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/web/like_controller.rb; config/routes.rb#L359`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3377,7 +3377,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** Read · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L16`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3485,7 +3485,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L57`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3527,7 +3527,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L62`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3573,7 +3573,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/invites_controller.rb; config/routes.rb#L63`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3617,7 +3617,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L132`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3661,7 +3661,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L136`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3705,7 +3705,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L137`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3747,7 +3747,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L138`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3789,7 +3789,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L140`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3831,7 +3831,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L142`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3875,7 +3875,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/like_controller.rb; config/routes.rb#L143`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3919,7 +3919,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L176`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3962,7 +3962,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L177`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -3997,7 +3997,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L181`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4043,7 +4043,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Read · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L183`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4089,7 +4089,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/report_controller.rb; config/routes.rb#L296`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4131,7 +4131,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/speed_dating_controller.rb; config/routes.rb#L304`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4184,7 +4184,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L313`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4218,7 +4218,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L314`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4252,7 +4252,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L315`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4287,7 +4287,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L316`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4329,7 +4329,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L317`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4363,7 +4363,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/invites_controller.rb; config/routes.rb#L344`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4407,7 +4407,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/invites_controller.rb; config/routes.rb#L345`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4451,7 +4451,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/like_controller.rb; config/routes.rb#L358`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4495,7 +4495,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/like_controller.rb; config/routes.rb#L360`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4539,7 +4539,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/like_controller.rb; config/routes.rb#L361`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4581,7 +4581,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/messages_controller.rb; config/routes.rb#L377`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4624,7 +4624,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/report_controller.rb; config/routes.rb#L397`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4668,7 +4668,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/v1/messages_controller.rb; config/routes.rb#L171`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4725,7 +4725,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Action → reads name · **Code** `app/controllers/web/messages_controller.rb; config/routes.rb#L372`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4826,7 +4826,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L84`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4884,7 +4884,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L85`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4927,7 +4927,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L86`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -4983,7 +4983,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L87`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5039,7 +5039,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L88`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5095,7 +5095,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L89`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5151,7 +5151,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L90`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5207,7 +5207,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L91`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5255,7 +5255,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L92`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5305,7 +5305,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L93`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5354,7 +5354,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L95`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5399,7 +5399,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L96`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5447,7 +5447,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L97`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5490,7 +5490,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L101`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5546,7 +5546,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L102`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5602,7 +5602,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L103`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5658,7 +5658,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L104`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5700,7 +5700,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L106`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5762,7 +5762,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L108`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5820,7 +5820,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L113`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5868,7 +5868,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L114`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5918,7 +5918,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/setting_controller.rb; config/routes.rb#L128`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -5965,7 +5965,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/setting_controller.rb; config/routes.rb#L129`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6005,7 +6005,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/users_controller.rb; config/routes.rb#L272`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6052,7 +6052,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/app_releases_controller.rb; config/routes.rb#L278`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6110,7 +6110,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/images_controller.rb; config/routes.rb#L282`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6156,7 +6156,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/images_controller.rb; config/routes.rb#L285`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6214,7 +6214,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/subscription_controller.rb; config/routes.rb#L292`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6258,7 +6258,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/introduction_controller.rb; config/routes.rb#L299`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6306,7 +6306,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/introduction_controller.rb; config/routes.rb#L300`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6370,7 +6370,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/v1/advertisement_controller.rb; config/routes.rb#L309`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6413,7 +6413,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L352`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6481,7 +6481,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L353`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6527,7 +6527,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L354`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6573,7 +6573,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L355`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6619,7 +6619,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Update (non-PII) → profile response · **Code** `app/controllers/web/users_controller.rb; config/routes.rb#L388`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6702,7 +6702,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L211`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6753,7 +6753,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L213`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6800,7 +6800,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L220`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6851,7 +6851,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L226`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6898,7 +6898,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L227`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6944,7 +6944,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L235`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -6979,7 +6979,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L241`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7024,7 +7024,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** Web JWT · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L247`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7059,7 +7059,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** Web JWT · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/speed_dating_controller.rb; config/routes.rb#L307`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7106,7 +7106,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** Web JWT · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L214`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7149,7 +7149,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L225`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7190,7 +7190,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Outbound payload (reads PII) · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L228`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7290,7 +7290,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L199`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7336,7 +7336,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L208`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7374,7 +7374,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L210`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7420,7 +7420,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L215`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7469,7 +7469,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/subscription_controller.rb; config/routes.rb#L287`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7523,7 +7523,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/subscription_controller.rb; config/routes.rb#L288`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7571,7 +7571,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/subscription_controller.rb; config/routes.rb#L291`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7609,7 +7609,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/speed_dating_controller.rb; config/routes.rb#L303`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7659,7 +7659,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/freebie_controller.rb; config/routes.rb#L329`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7706,7 +7706,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Web app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/web/payment_controller.rb; config/routes.rb#L384`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7742,7 +7742,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Mobile app · **Auth** User JWT (app) · **Operation** Payment verify → cache rebuild · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L217`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7821,7 +7821,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L236`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7871,7 +7871,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L239`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7913,7 +7913,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L240`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -7955,7 +7955,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L289`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8005,7 +8005,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/payment_controller.rb; config/routes.rb#L290`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8053,7 +8053,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L320`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8103,7 +8103,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Outside provider (callback) · **Auth** None — provider signature · **Operation** Callback / webhook · **Code** `app/controllers/v1/live_audio_controller.rb; config/routes.rb#L321`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8257,7 +8257,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS (browser session) · **Auth** Admin browser session cookie · **Operation** Read (admin) · **Code** `app/controllers/users_controller.rb; config/routes.rb#L418`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8295,7 +8295,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS (browser session) · **Auth** Admin browser session cookie · **Operation** Admin action · **Code** `app/controllers/users_controller.rb; config/routes.rb#L420`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8347,7 +8347,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L569`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8385,7 +8385,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L570`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8432,7 +8432,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/updated_controller.rb; config/routes.rb#L571`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8481,7 +8481,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L572`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8525,7 +8525,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L573`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8559,7 +8559,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L574`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8593,7 +8593,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L575`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8627,7 +8627,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L576`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8673,7 +8673,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L577`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8711,7 +8711,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/pending_controller.rb; config/routes.rb#L580`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8749,7 +8749,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L585`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8783,7 +8783,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L586`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8821,7 +8821,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L587`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8859,7 +8859,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L588`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8901,7 +8901,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L590`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8935,7 +8935,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L591`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -8983,7 +8983,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L592`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9032,7 +9032,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/images_controller.rb; config/routes.rb#L593`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9076,7 +9076,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/reviews_controller.rb; config/routes.rb#L600`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9122,7 +9122,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/reviews_controller.rb; config/routes.rb#L601`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9174,7 +9174,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/reviews_controller.rb; config/routes.rb#L602`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9222,7 +9222,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/reviews_controller.rb; config/routes.rb#L605`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9270,7 +9270,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Search · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L607`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9333,7 +9333,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L608`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9379,7 +9379,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L609`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9426,7 +9426,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Batch read · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L610`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9472,7 +9472,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Batch read · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L615`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9522,7 +9522,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Batch read · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L616`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9556,7 +9556,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L617`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9596,7 +9596,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L619`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9642,7 +9642,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L620`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9688,7 +9688,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L621`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9737,7 +9737,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L622`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9785,7 +9785,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L624`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9819,7 +9819,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L625`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9855,7 +9855,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L626`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9892,7 +9892,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L628`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9939,7 +9939,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L631`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -9990,7 +9990,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L633`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10035,7 +10035,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Batch read · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L634`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10085,7 +10085,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Search · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L636`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10123,7 +10123,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L637`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10170,7 +10170,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L639`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10217,7 +10217,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/connections_controller.rb; config/routes.rb#L645`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10253,7 +10253,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/payments_controller.rb; config/routes.rb#L650`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10290,7 +10290,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/payments_controller.rb; config/routes.rb#L651`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10326,7 +10326,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/stories_controller.rb; config/routes.rb#L661`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10376,7 +10376,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/reports_controller.rb; config/routes.rb#L662`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10454,7 +10454,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** CMS admin panel · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Write / update PII · **Code** `app/controllers/admin/members_controller.rb; config/routes.rb#L623`
 
-**Branch** `master` @c7cbf6b, `staging` @f8beee0, `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `master` @b2de62f, `staging` @b7a0855, `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `jup/pii` @84f32d2, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10494,7 +10494,7 @@ _Last verified 2026-11-09 · seen on staging 2026-11-09_
 
 **Called by** Testers (Postman) / CMS admin tooling · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Read (admin) · **Code** `app/controllers/admin/redis_keys_controller.rb (develop_new @ bd85044)`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-11-09) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-11-09) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10538,7 +10538,7 @@ _Last verified 2026-11-09 · seen on staging 2026-11-09_
 
 **Called by** Testers (Postman) / CMS admin tooling · **Auth** CMS admin JWT + webcms + admin OTP · **Operation** Admin action · **Code** `app/controllers/admin/redis_keys_controller.rb (develop_new @ bd85044)`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-11-09) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-11-09) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10602,7 +10602,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct)
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10662,7 +10662,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct)
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 · **Env** Staging (testa2.aisle.co, seen 2026-10-25) _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10722,7 +10722,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct)
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10769,7 +10769,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `config/routes.rb`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10807,7 +10807,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `config/routes.rb`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10845,7 +10845,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `config/routes.rb`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10883,7 +10883,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `app/controllers/v1/pii_test_controller.rb; config/routes.rb#L29`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10921,7 +10921,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `app/controllers/v1/pii_test_controller.rb; config/routes.rb#L30`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10959,7 +10959,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `app/controllers/v1/pii_test_controller.rb; config/routes.rb#L31`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -10997,7 +10997,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `Aisle PII facade (Milestone 1) — see m1/docs/aisle-api.md`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -11029,7 +11029,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `Aisle PII facade (Milestone 1) — see m1/docs/aisle-api.md`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -11066,7 +11066,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII proxy (direct) · **Code** `Aisle PII facade (Milestone 1) — see m1/docs/aisle-api.md`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 
@@ -11103,7 +11103,7 @@ _Last verified 2026-10-29 · code @ 004e72c_
 
 **Called by** Internal / test tooling · **Auth** TEST_TOKEN (Bearer) · **Operation** PII service (direct) · **Code** `PII service route (Aisle facade)`
 
-**Branch** `develop_new` @371d361, `saurabh/pii-changes` @f387765, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
+**Branch** `develop_new` @27f263b, `saurabh/pii-changes` @6924cf7, `saurabh/pii-email` @b473513, `saurabh/pii-phone` @403e229, `jup/free_text_pii` @405cbc5, `jup/cms_pii` @9ac944d, `fix-pii-m2-first-name` @016e881 _(from code — confirm with Dev)_
 
 **Request**
 

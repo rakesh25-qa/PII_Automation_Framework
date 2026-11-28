@@ -1,15 +1,17 @@
 /**
  * One Playwright test per vernac design case (titled with its workbook ID and name), blocked exactly as the design
  * says (blockIfOpen), plus the vernac write gate: a case that changes a team account runs only with
- * M2FN_VN_RUN=true. Helpers to pick team users from the discovery and to build the divergent member D.
+ * M2FN_VN_RUN=true. Helpers to pick team users from the discovery, to rename the member D and to prove that a view
+ * read D’s name through the PII service.
  */
 import { automatable, caseById, titleOf, type M2fnDesignCase } from '../../scripts/m2fn-design';
 import { VN_WRITE_CASES } from '../../scripts/m2fn-vernac-cases.data';
 import { blockPrereq } from '../../../m2/src/prereq';
 import { blockIfOpen } from '../define';
 import { VN } from './client';
-import { test, VN_BLOCK, type VnCtx } from './fixtures';
+import { expect, test, VN_BLOCK, type VnCtx } from './fixtures';
 import type { VnApp } from './guard';
+import { vnRedis } from './redis';
 import { usable, userById, writable, type TeamUser } from './team';
 
 function gate(c: M2fnDesignCase, vn: VnCtx): void {
@@ -99,31 +101,53 @@ export function vnMalayalamName(vn: VnCtx): string {
     .join('');
 }
 
-export interface Divergent {
-  /** The double-space form kept by Postgres. */
-  db: string;
-  /** The single-space form the PII service stores and every getter view shows. */
-  pii: string;
+/**
+ * Rename D through the CMS to a run-unique fake name (letters only) and check that Postgres holds it. Since the 26-Nov
+ * revert Postgres and PII store the same value, so D is not divergent: the cases prove the source with
+ * expectThroughPii instead (R4, approved 2026-11-27).
+ */
+export async function renameKnown(vn: VnCtx, d: TeamUser, first = 'Qa'): Promise<string> {
+  const name = vnName(vn, first);
+  const res = await vn.rename(d, name);
+  if (res.status !== 200) throw new Error(`CMS rename of D: HTTP ${res.status}`);
+  if (!(await vn.dbName(d, name)).isValue)
+    throw new Error('CMS rename of D: Postgres does not hold the new name');
+  return name;
 }
 
 /**
- * Make D divergent: CMS rename to "Qa<run>␣␣Zy<run>" (QA lead 2026-11-11). Blocks when the rename does not produce
- * the divergence (then nothing in the case would tell PII from Postgres).
+ * Run `view` with D’s PII name cache key deleted first, then GET the key: Pii::FieldStore fills it again on a miss,
+ * so a refilled key proves the view read D’s name through the PII service (the Postgres-based profile cache never
+ * fills it).
  */
-export async function makeDivergent(vn: VnCtx, d: TeamUser): Promise<Divergent> {
-  const left = vnName(vn, 'Qa');
-  const right = vnName(vn, 'Zy');
-  const div = { db: `${left}  ${right}`, pii: `${left} ${right}` };
-  const res = await vn.rename(d, div.db);
-  if (res.status !== 200) throw new Error(`CMS rename of D: HTTP ${res.status}`);
-  const db = await vn.dbName(d, div.db);
-  const cms = await vn.cmsName(d);
-  if (!db.isValue || cms !== div.pii)
-    blockPrereq(
-      VN_BLOCK.state,
-      `The CMS rename did not make D divergent (Postgres keeps the double space: ${db.isValue}; CMS view is the single-space form: ${cms === div.pii})`,
-    );
-  return div;
+export async function throughPii<T>(
+  vn: VnCtx,
+  d: TeamUser,
+  view: () => Promise<T>,
+): Promise<{ result: T; key: { status: number; value: unknown } }> {
+  const key = vn.piiNameKey(d);
+  const del = await vnRedis(vn.client, 'delete', await vn.admin(), key, vn.keyScope(), d.app);
+  if (del.status !== 200) throw new Error(`DELETE of D’s PII name cache key: HTTP ${del.status}`);
+  const result = await view();
+  const get = await vnRedis(vn.client, 'get', await vn.admin(), key, vn.keyScope(), d.app);
+  const value = get.status === 200 ? (get.json() as { value?: unknown } | undefined)?.value : undefined;
+  return { result, key: { status: get.status, value } };
+}
+
+/** throughPii + the checks: the key was filled again and holds `name`. Returns the view’s result. */
+export async function expectThroughPii<T>(
+  vn: VnCtx,
+  d: TeamUser,
+  name: string,
+  label: string,
+  view: () => Promise<T>,
+): Promise<T> {
+  const { result, key } = await throughPii(vn, d, view);
+  expect(key.status, `${label}: D’s PII name cache key filled again (read through the PII service)`).toBe(
+    200,
+  );
+  expect(key.value === name, `${label}: the refilled key holds the name`).toBe(true);
+  return result;
 }
 
 // ---- Reading names from replies -----------------------------------------------------------------------------------------
