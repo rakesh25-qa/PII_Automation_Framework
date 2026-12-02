@@ -103,5 +103,33 @@ export default defineConfig({
       name: 'm2fn-unit',
       testDir: './m2-pii-firstname/tests/unit',
     },
+    // ---- M5 PII free-text smoke suite (m5-pii-freetext/) — tagged @m5ft @smoke ----------------------------------
+    {
+      // Live free-text write / read checks on testa2 (npm run m5ft:test, one worker): QA's 1071 accounts only; the
+      // READ cases' single dummy DB write runs only with M5FT_DB_DUMMY_WRITE=true.
+      name: 'm5ft-api',
+      testDir: './m5-pii-freetext/tests',
+      testIgnore: ['unit/**'],
+      fullyParallel: false,
+    },
+    {
+      // M5 free-text self-tests: no network, no .env needed (part of npm run verify).
+      name: 'm5ft-unit',
+      testDir: './m5-pii-freetext/tests/unit',
+    },
+    // ---- M3 PII personal-email smoke suite (m3-pii-personal-email/) — tagged @m3pe @smoke ------------------------
+    {
+      // Live personal-email write / read checks on testa2 (npm run m3pe:test, one worker): QA's 1071 accounts only
+      // (reset only with M3PE_ACCOUNT_RESET=true); the READ cases' dummy DB write runs only with M3PE_DB_DUMMY_WRITE=true.
+      name: 'm3pe-api',
+      testDir: './m3-pii-personal-email/tests',
+      testIgnore: ['unit/**'],
+      fullyParallel: false,
+    },
+    {
+      // M3 personal-email self-tests: no network, no .env needed (part of npm run verify).
+      name: 'm3pe-unit',
+      testDir: './m3-pii-personal-email/tests/unit',
+    },
   ],
 });

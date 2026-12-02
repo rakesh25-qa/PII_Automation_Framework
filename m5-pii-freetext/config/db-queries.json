@@ -1,0 +1,30 @@
+{
+  "$comment": "Read-only SQL of the M5 PII free-text suite. aislewebQueries run on the Aisle app DB (aisleweb) through m2/src/db/app-db.ts: first parameter suite_user_ids, main WHERE user_id = ANY($1::bigint[]) — only the suite's own 1071 accounts; any conversation_id must be the suite pair's. Plain columns are compared with the typed text IN SQL and come back only as booleans; the row id and the ENCRYPTED envelope (ciphertext, decrypted in memory and never logged or attached) are the only values read back. Table / column names from db/schema.rb (aisle_new origin/develop_new 972fa06) — from code, confirm with Dev. The one dummy write of the READ cases is NOT here (m5-pii-freetext/src/db-dummy-writer.ts).",
+  "aislewebQueries": {
+    "m5ftStoryRow": {
+      "$comment": "Bio: account_stories row of the owner (user_id is unique). plain_matches = about equals the expected text.",
+      "sql": "SELECT s.id::text AS id, (s.about = $2::text) AS plain_matches, s.encrypted_free_text_about AS envelope FROM account_stories s WHERE s.user_id = ANY($1::bigint[])",
+      "params": ["suite_user_ids", "text"]
+    },
+    "m5ftIcebreakerRow": {
+      "$comment": "Icebreaker: intro_answers row of the owner (edit_icebreaker_v1 deletes and re-creates it, so the id changes per save).",
+      "sql": "SELECT a.id::text AS id, (a.answer = $2::text) AS plain_matches, a.encrypted_free_text_answer AS envelope FROM intro_answers a WHERE a.user_id = ANY($1::bigint[])",
+      "params": ["suite_user_ids", "text"]
+    },
+    "m5ftChatLatestRow": {
+      "$comment": "Chat: the newest chat_messages row the sender wrote in the suite pair's conversation (written by ChatMessageWorker, async).",
+      "sql": "SELECT m.id::text AS id, (m.content = $3::text) AS content_matches, (m.previous_message IS NOT DISTINCT FROM $4::text) AS previous_matches, m.encrypted_free_text_content AS content_envelope, m.encrypted_free_text_previous_message AS previous_envelope FROM chat_messages m WHERE m.conversation_id = $2::integer AND m.user_id = ANY($1::bigint[]) ORDER BY m.id DESC LIMIT 1",
+      "params": ["suite_user_ids", "conversation_id", "text", "previous_message"]
+    },
+    "m5ftConversationRow": {
+      "$comment": "Chat: chat_conversations has no user_id — scoped by a chat_members row of a suite account. plain_matches = last_message equals the text.",
+      "sql": "SELECT c.id::text AS id, (c.last_message = $3::text) AS plain_matches, c.encrypted_free_text_last_message AS envelope FROM chat_conversations c JOIN chat_members cm ON cm.conversation_id = c.id WHERE c.id = $2::integer AND cm.user_id = ANY($1::bigint[]) LIMIT 1",
+      "params": ["suite_user_ids", "conversation_id", "text"]
+    },
+    "m5ftPairConversation": {
+      "$comment": "Chat pair: the newest conversation that BOTH suite accounts (owner + partner) are members of. Used instead of list_connected_profiles, which returned no conversations for the suite pair on testa2 (2026-12-02, M5FTQ-13).",
+      "sql": "SELECT cm.conversation_id::text AS id FROM chat_members cm WHERE cm.user_id = ANY($1::bigint[]) GROUP BY cm.conversation_id HAVING count(DISTINCT cm.user_id) = 2 ORDER BY cm.conversation_id DESC LIMIT 1",
+      "params": ["suite_user_ids"]
+    }
+  }
+}

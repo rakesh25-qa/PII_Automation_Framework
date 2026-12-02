@@ -21,6 +21,8 @@
     "m1/**/*.ts",
     "m2/**/*.ts",
     "m2-pii-firstname/**/*.ts",
+    "m5-pii-freetext/**/*.ts",
+    "m3-pii-personal-email/**/*.ts",
     "scripts/**/*.ts",
     "reporting/**/*.ts",
     "playwright.config.ts"
